@@ -1,0 +1,40 @@
+{
+  "version": "fakeddit-zs-descriptors-v3",
+  "source": "https://aclanthology.org/2020.lrec-1.755/",
+  "provenance": "Project-authored observable-subtype descriptions; exploratory after prior dev audits, not independently validated.",
+  "review_status": "source_taxonomy_reviewed_not_independent_validation",
+  "limitations": ["Visual appearance cannot establish truth or bot provenance.", "Image observability mask is a declared design hypothesis, not a learned reliability probability."],
+  "image_observability": [true, true, true, false, true, true],
+  "classes": [
+    {"label": 0, "name": "True", "pairs": [
+      {"image": "An ordinary photograph of people, animals, buildings or daily activities.", "title": "A straightforward caption naming an object, person, place or activity."},
+      {"image": "A documentary photograph of an event or a natural scene.", "title": "A report describing who did what and where it happened."},
+      {"image": "A realistic photograph showing a plausible everyday scene.", "title": "A literal observation about something in a photograph."}
+    ]},
+    {"label": 1, "name": "Satire/Parody", "pairs": [
+      {"image": "A designed album cover with typography, an artist name and an album name.", "title": "A made-up band name followed by a made-up album title."},
+      {"image": "An illustration or news screenshot accompanying a deliberately absurd joke.", "title": "An absurd fictional news story written as a humorous headline."},
+      {"image": "A comic or parody illustration making a political or social joke.", "title": "A satirical headline with an exaggerated and ridiculous premise."}
+    ]},
+    {"label": 2, "name": "False Connection", "pairs": [
+      {"image": "A face-like pattern accidentally formed by a cloud, tree, rock or ordinary object.", "title": "A caption saying an ordinary object looks like a face, animal or creature."},
+      {"image": "A confusing photograph whose perspective makes an object look like something else.", "title": "A playful description assigning an unexpected identity to the pictured object."},
+      {"image": "A modern photograph or movie scene with a historical meme caption.", "title": "A historical event and date used as a joke caption for a modern scene."}
+    ]},
+    {"label": 3, "name": "Imposter Content", "pairs": [
+      {"image": "An ordinary photograph reused with an automatically assembled caption.", "title": "A rambling sentence that jumps between unrelated topics and people."},
+      {"image": "An ordinary picture attached to a simulated Reddit discussion.", "title": "A strange first-person comment mixing disconnected thoughts and references."},
+      {"image": "A generic picture attached to an automated subreddit simulation post.", "title": "A sentence with awkward connections between subjects, actions and objects."}
+    ]},
+    {"label": 4, "name": "Manipulated Content", "pairs": [
+      {"image": "A Photoshop composite with a person or animal pasted into an unexpected scene.", "title": "A short humorous caption for a creative Photoshop edit."},
+      {"image": "A digitally edited photograph with swapped faces, altered bodies or added objects.", "title": "A comment describing a visually altered person, animal or object."},
+      {"image": "A surreal photomontage combining photographic objects in an impossible arrangement.", "title": "A playful title for a surreal edited photograph."}
+    ]},
+    {"label": 5, "name": "Misleading Content", "pairs": [
+      {"image": "A vintage propaganda poster with large slogans and persuasive political artwork.", "title": "A description of a propaganda poster, its country and its historical period."},
+      {"image": "An illustrated political campaign poster or wartime recruitment advertisement.", "title": "A political slogan or a title describing campaign propaganda."},
+      {"image": "An article thumbnail or screenshot of a sensational online story.", "title": "A sensational curiosity-gap headline withholding the main detail."}
+    ]}
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "task": "2way",
+    "candidate": 2,
+    "family": "baseline_C",
+    "params": {
+      "c": 0.3
+    },
+    "mean": 0.7872699231157194,
+    "std": 0.014377131961984578,
+    "dev_mean": 0.7891044861491727,
+    "dev_std": 0.005216839807060009
+  },
+  {
+    "task": "2way",
+    "candidate": 13,
+    "family": "relation_prior",
+    "params": {
+      "c": 1,
+      "relation_multiplier": 1,
+      "prior_strength": 30
+    },
+    "mean": 0.7767508206091016,
+    "std": 0.02130679269640783,
+    "dev_mean": 0.794607016628144,
+    "dev_std": 0.009934024640498414
+  },
+  {
+    "task": "2way",
+    "candidate": 22,
+    "family": "covariance_mix",
+    "params": {
+      "c": 1,
+      "covariance_shrinkage": 1,
+      "covariance_weight": 0.1
+    },
+    "mean": 0.7865300428368893,
+    "std": 0.0186742242243417,
+    "dev_mean": 0.7908835140918905,
+    "dev_std": 0.011634805795507202
+  },
+  {
+    "task": "6way",
+    "candidate": 6,
+    "family": "baseline_C",
+    "params": {
+      "c": 30
+    },
+    "mean": 0.7588683361781495,
+    "std": 0.021236868046537988,
+    "dev_mean": 0.7647405414931739,
+    "dev_std": 0.00800907568434596
+  },
+  {
+    "task": "6way",
+    "candidate": 11,
+    "family": "relation_prior",
+    "params": {
+      "c": 10,
+      "relation_multiplier": 0.5,
+      "prior_strength": 30
+    },
+    "mean": 0.7591586426156591,
+    "std": 0.01610784009308527,
+    "dev_mean": 0.7646251956560195,
+    "dev_std": 0.00968721791241151
+  },
+  {
+    "task": "6way",
+    "candidate": 18,
+    "family": "covariance_mix",
+    "params": {
+      "c": 10,
+      "covariance_shrinkage": 0.3,
+      "covariance_weight": 0.1
+    },
+    "mean": 0.7579762048354717,
+    "std": 0.01516938594373364,
+    "dev_mean": 0.7664970202934526,
+    "dev_std": 0.006784033081815746
+  }
+]

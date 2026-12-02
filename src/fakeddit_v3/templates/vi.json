@@ -1,0 +1,7 @@
+{
+  "version": "vi-v1",
+  "prediction": "Mô hình dự đoán lớp {label}. Trạng thái dự đoán: {status}.",
+  "available": "Các cụm/vùng hiển thị có ảnh hưởng đo được lên điểm của lớp dự đoán. Đây không phải xác nhận vùng giả mạo hoặc sự thật của sự kiện.",
+  "unavailable": "Hiện chưa đủ bằng chứng giải thích. Mã lý do: {reasons}.",
+  "invalid": "Chưa thể dự đoán do đầu vào không hợp lệ. Mã lý do: {reasons}."
+}

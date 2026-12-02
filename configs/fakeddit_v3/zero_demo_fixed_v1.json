@@ -1,0 +1,14 @@
+{
+  "version": "zero-demo-fixed-v1",
+  "tasks": [
+    "2way",
+    "6way"
+  ],
+  "image_weight": 0.75,
+  "labels_used_for_fit": false,
+  "prototypes": "artifacts/fakeddit_v3/studies/20261130T153245Z_fakeddit_zs_v3/prototypes",
+  "prototypes_sha256": "31d1ca86083bb54250577f9aaad9c58f8b3b482ca3d3a60f6e38966df66c1c08",
+  "runtime_lock": "artifacts/fakeddit_v3/assets/runtime-lock.json",
+  "text_parity_artifact": "results/zero_shot/taxonomy_prompts/dev_n2997/taxonomy_transfer_v1",
+  "text_parity_sha256": "be4358806344836cf9599efd6967b26e8d411d214f23b6e0e7ccdb3101e30295"
+}

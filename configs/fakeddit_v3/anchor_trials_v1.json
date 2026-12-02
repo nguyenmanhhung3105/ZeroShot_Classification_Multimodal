@@ -1,0 +1,10 @@
+{
+  "version": "support-crossfit-class-interaction-v1",
+  "source_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "C": [1, 10, 100],
+  "weights": [0.1, 1.0],
+  "folds": 4,
+  "quota": 64,
+  "test_enabled": false,
+  "note": "Third exploratory round; support-only anchors, cross-fitted training features, additive control and 6x6 image-title class-evidence interactions. No semantic alignment labels are inferred."
+}

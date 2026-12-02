@@ -1,0 +1,159 @@
+{
+  "tasks": [
+    {
+      "task": "2way",
+      "candidates": [
+        {
+          "task": "2way",
+          "candidate": 0,
+          "kind": "identity",
+          "penalty": 0.1,
+          "mean": 0.7767508206091016,
+          "std": 0.02130679269640783
+        },
+        {
+          "task": "2way",
+          "candidate": 1,
+          "kind": "temperature",
+          "penalty": 0.1,
+          "mean": 0.7767508206091016,
+          "std": 0.02130679269640783
+        },
+        {
+          "task": "2way",
+          "candidate": 2,
+          "kind": "bias",
+          "penalty": 0.01,
+          "mean": 0.7262744758644504,
+          "std": 0.04160482382379676
+        },
+        {
+          "task": "2way",
+          "candidate": 3,
+          "kind": "bias",
+          "penalty": 0.1,
+          "mean": 0.7398876329928654,
+          "std": 0.032280282714110875
+        },
+        {
+          "task": "2way",
+          "candidate": 4,
+          "kind": "diagonal",
+          "penalty": 0.01,
+          "mean": 0.7431475655899022,
+          "std": 0.030916198212847964
+        },
+        {
+          "task": "2way",
+          "candidate": 5,
+          "kind": "diagonal",
+          "penalty": 0.1,
+          "mean": 0.7524467766669073,
+          "std": 0.03202039836672777
+        },
+        {
+          "task": "2way",
+          "candidate": 6,
+          "kind": "full",
+          "penalty": 0.01,
+          "mean": 0.7440394860363236,
+          "std": 0.030917628107669144
+        },
+        {
+          "task": "2way",
+          "candidate": 7,
+          "kind": "full",
+          "penalty": 0.1,
+          "mean": 0.7512924671403927,
+          "std": 0.029949684829460026
+        }
+      ],
+      "selected": {
+        "task": "2way",
+        "candidate": 0,
+        "kind": "identity",
+        "penalty": 0.1,
+        "mean": 0.7767508206091016,
+        "std": 0.02130679269640783
+      }
+    },
+    {
+      "task": "6way",
+      "candidates": [
+        {
+          "task": "6way",
+          "candidate": 0,
+          "kind": "identity",
+          "penalty": 0.1,
+          "mean": 0.7577928863099894,
+          "std": 0.015538374814097202
+        },
+        {
+          "task": "6way",
+          "candidate": 1,
+          "kind": "temperature",
+          "penalty": 0.1,
+          "mean": 0.7577928863099894,
+          "std": 0.015538374814097202
+        },
+        {
+          "task": "6way",
+          "candidate": 2,
+          "kind": "bias",
+          "penalty": 0.01,
+          "mean": 0.759199997483258,
+          "std": 0.013429602229460175
+        },
+        {
+          "task": "6way",
+          "candidate": 3,
+          "kind": "bias",
+          "penalty": 0.1,
+          "mean": 0.7602177973035464,
+          "std": 0.01745344886447344
+        },
+        {
+          "task": "6way",
+          "candidate": 4,
+          "kind": "diagonal",
+          "penalty": 0.01,
+          "mean": 0.7597754827545189,
+          "std": 0.01650487494665387
+        },
+        {
+          "task": "6way",
+          "candidate": 5,
+          "kind": "diagonal",
+          "penalty": 0.1,
+          "mean": 0.7559205051827906,
+          "std": 0.014882810719094457
+        },
+        {
+          "task": "6way",
+          "candidate": 6,
+          "kind": "full",
+          "penalty": 0.01,
+          "mean": 0.7609940369628648,
+          "std": 0.02230902872766382
+        },
+        {
+          "task": "6way",
+          "candidate": 7,
+          "kind": "full",
+          "penalty": 0.1,
+          "mean": 0.7602643983839935,
+          "std": 0.013136272981519703
+        }
+      ],
+      "selected": {
+        "task": "6way",
+        "candidate": 6,
+        "kind": "full",
+        "penalty": 0.01,
+        "mean": 0.7609940369628648,
+        "std": 0.02230902872766382
+      }
+    }
+  ],
+  "selected_on": "train_selection_only"
+}

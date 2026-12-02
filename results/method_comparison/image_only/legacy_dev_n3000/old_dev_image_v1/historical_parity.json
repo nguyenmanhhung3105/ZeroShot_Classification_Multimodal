@@ -1,0 +1,7 @@
+{
+  "binary_clip_max_error": 1.1444091796875e-05,
+  "binary_stata_g0_max_error": 5.8489759284297005e-05,
+  "binary_stata_g1_max_error": 4.6130183201986696e-05,
+  "binary_stata_g2_max_error": 2.962350845336914e-05,
+  "historical_six_raw_predictions_identical": true
+}

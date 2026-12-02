@@ -1,0 +1,410 @@
+{
+  "samples": [
+    {
+      "id": "8klg54",
+      "target": 0,
+      "rival": 5,
+      "configs": [
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 4,
+            "mask_mode": "mean"
+          },
+          "status": "insufficient",
+          "calls": 35,
+          "controls_compared": 16,
+          "candidate_pairs_above_control": 4,
+          "mean_excess_margin": -0.037176474928855896,
+          "mean_common_logit_shift": -0.0038237517663076816,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        },
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 4,
+            "mask_mode": "blur"
+          },
+          "status": "insufficient",
+          "calls": 35,
+          "controls_compared": 16,
+          "candidate_pairs_above_control": 2,
+          "mean_excess_margin": -0.039950378239154816,
+          "mean_common_logit_shift": -0.0026031615687351598,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        },
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 2,
+            "mask_mode": "mean"
+          },
+          "status": "insufficient",
+          "calls": 11,
+          "controls_compared": 4,
+          "candidate_pairs_above_control": 1,
+          "mean_excess_margin": -0.11353643238544464,
+          "mean_common_logit_shift": -0.002473680178324383,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        }
+      ],
+      "mean_blur_rank_correlation": 0.5705882352941177,
+      "latency_seconds": 56.991422874853015
+    },
+    {
+      "id": "ax7nwq",
+      "target": 1,
+      "rival": 0,
+      "configs": [
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 4,
+            "mask_mode": "mean"
+          },
+          "status": "insufficient",
+          "calls": 35,
+          "controls_compared": 16,
+          "candidate_pairs_above_control": 1,
+          "mean_excess_margin": -0.01557091623544693,
+          "mean_common_logit_shift": 0.01758528077134899,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        },
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 4,
+            "mask_mode": "blur"
+          },
+          "status": "insufficient",
+          "calls": 35,
+          "controls_compared": 16,
+          "candidate_pairs_above_control": 2,
+          "mean_excess_margin": 0.07435594499111176,
+          "mean_common_logit_shift": 0.01658196148334765,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        },
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 2,
+            "mask_mode": "mean"
+          },
+          "status": "insufficient",
+          "calls": 11,
+          "controls_compared": 4,
+          "candidate_pairs_above_control": 0,
+          "mean_excess_margin": -0.2500169426202774,
+          "mean_common_logit_shift": 0.026271397868792217,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        }
+      ],
+      "mean_blur_rank_correlation": 0.36176470588235293,
+      "latency_seconds": 45.1390537081752
+    },
+    {
+      "id": "8b6lia",
+      "target": 2,
+      "rival": 0,
+      "configs": [
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 4,
+            "mask_mode": "mean"
+          },
+          "status": "insufficient",
+          "calls": 35,
+          "controls_compared": 17,
+          "candidate_pairs_above_control": 2,
+          "mean_excess_margin": 0.03152125547913944,
+          "mean_common_logit_shift": 0.02378270789688709,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        },
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 4,
+            "mask_mode": "blur"
+          },
+          "status": "insufficient",
+          "calls": 35,
+          "controls_compared": 17,
+          "candidate_pairs_above_control": 1,
+          "mean_excess_margin": 0.08752272760166842,
+          "mean_common_logit_shift": 0.0206271613053247,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        },
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 2,
+            "mask_mode": "mean"
+          },
+          "status": "insufficient",
+          "calls": 11,
+          "controls_compared": 5,
+          "candidate_pairs_above_control": 1,
+          "mean_excess_margin": 0.33094399571418764,
+          "mean_common_logit_shift": 0.029041884839534758,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        }
+      ],
+      "mean_blur_rank_correlation": -0.1176470588235294,
+      "latency_seconds": 35.83293866715394
+    },
+    {
+      "id": "3umnoi",
+      "target": 3,
+      "rival": 2,
+      "configs": [
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 4,
+            "mask_mode": "mean"
+          },
+          "status": "insufficient",
+          "calls": 35,
+          "controls_compared": 17,
+          "candidate_pairs_above_control": 5,
+          "mean_excess_margin": -0.04481340725632275,
+          "mean_common_logit_shift": -0.0030292462119284797,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        },
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 4,
+            "mask_mode": "blur"
+          },
+          "status": "insufficient",
+          "calls": 35,
+          "controls_compared": 17,
+          "candidate_pairs_above_control": 4,
+          "mean_excess_margin": -0.05649116328533958,
+          "mean_common_logit_shift": -0.0031389008623127846,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        },
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 2,
+            "mask_mode": "mean"
+          },
+          "status": "insufficient",
+          "calls": 11,
+          "controls_compared": 5,
+          "candidate_pairs_above_control": 3,
+          "mean_excess_margin": -0.13368180394172668,
+          "mean_common_logit_shift": -0.0037333657344182343,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        }
+      ],
+      "mean_blur_rank_correlation": 0.8517905410169662,
+      "latency_seconds": 29.883503792108968
+    },
+    {
+      "id": "enlk6rj",
+      "target": 4,
+      "rival": 1,
+      "configs": [
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 4,
+            "mask_mode": "mean"
+          },
+          "status": "insufficient",
+          "calls": 33,
+          "controls_compared": 16,
+          "candidate_pairs_above_control": 9,
+          "mean_excess_margin": 0.12308377586305141,
+          "mean_common_logit_shift": 0.0023518317999939122,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE",
+            "UNSUPPORTED_SPAN_SEGMENTATION"
+          ]
+        },
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 4,
+            "mask_mode": "blur"
+          },
+          "status": "insufficient",
+          "calls": 33,
+          "controls_compared": 16,
+          "candidate_pairs_above_control": 8,
+          "mean_excess_margin": 0.09097708575427532,
+          "mean_common_logit_shift": 0.004219479393213987,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE",
+            "UNSUPPORTED_SPAN_SEGMENTATION"
+          ]
+        },
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 2,
+            "mask_mode": "mean"
+          },
+          "status": "insufficient",
+          "calls": 9,
+          "controls_compared": 4,
+          "candidate_pairs_above_control": 3,
+          "mean_excess_margin": 0.30561552941799164,
+          "mean_common_logit_shift": -0.002289603153864543,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE",
+            "UNSUPPORTED_SPAN_SEGMENTATION"
+          ]
+        }
+      ],
+      "mean_blur_rank_correlation": 0.14411764705882352,
+      "latency_seconds": 33.91034987499006
+    },
+    {
+      "id": "bi8yig",
+      "target": 5,
+      "rival": 3,
+      "configs": [
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 4,
+            "mask_mode": "mean"
+          },
+          "status": "insufficient",
+          "calls": 35,
+          "controls_compared": 17,
+          "candidate_pairs_above_control": 1,
+          "mean_excess_margin": -0.31024376434438367,
+          "mean_common_logit_shift": -0.00267371507909368,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        },
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 4,
+            "mask_mode": "blur"
+          },
+          "status": "insufficient",
+          "calls": 35,
+          "controls_compared": 17,
+          "candidate_pairs_above_control": 3,
+          "mean_excess_margin": -0.1385593484429752,
+          "mean_common_logit_shift": 0.0009745137729481154,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        },
+        {
+          "rules": {
+            "version": "margin-pilot-v1",
+            "score_kind": "fixed_rival_margin",
+            "min_delta": 0.1,
+            "audit_passed": false,
+            "grid_size": 2,
+            "mask_mode": "mean"
+          },
+          "status": "insufficient",
+          "calls": 11,
+          "controls_compared": 5,
+          "candidate_pairs_above_control": 0,
+          "mean_excess_margin": -0.04502415657043457,
+          "mean_common_logit_shift": -0.010154151505169769,
+          "reason_codes": [
+            "NO_STABLE_LOCAL_EVIDENCE"
+          ]
+        }
+      ],
+      "mean_blur_rank_correlation": 0.1411764705882353,
+      "latency_seconds": 36.17485404200852
+    }
+  ],
+  "interventions_replayed": 462,
+  "test_opened": false,
+  "audit_passed": false,
+  "reported_available_rate": 0.0,
+  "deletion_insertion_curves": "not_computed_in_this_micro_pilot",
+  "multi_seed_stability": "not_computed_single_seed_only",
+  "conclusion": "Engineering and perturbation audit only; no validated evidence coverage claim."
+}

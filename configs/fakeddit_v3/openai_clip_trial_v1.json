@@ -1,0 +1,19 @@
+{
+  "version": "openai-clip-l14-vs-metaclip2-v1",
+  "reference_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "checkpoint": "~/.cache/huggingface/hub/models--timm--vit_large_patch14_clip_224.openai/snapshots/18d0535469bb561bf468d76c1d73aa35156c922b/open_clip_model.safetensors",
+  "six_source": "artifacts/fakeddit_v3/classifiers/semantic_covariance_v1",
+  "two_source": "artifacts/fakeddit_v3/diagnostics/two_tasks_v1",
+  "baseline_scores": "artifacts/fakeddit_v3/diagnostics/full_frame_dev_v1",
+  "expected_dev_count": 1497,
+  "expected_support_union": 1771,
+  "tasks": ["2way", "6way"],
+  "seeds": [11, 23, 37, 53, 71],
+  "batch_size": 4,
+  "threads": 4,
+  "C": [1, 10, 100],
+  "methods": ["vt_raw", "vtr_raw", "semantic_covariance"],
+  "zero_methods": ["image", "title", "vt_equal", "weighted_vt"],
+  "test_enabled": false,
+  "note": "Same cohort,1497 dev IDs, original titles, prompt bank and task-specific support IDs for both backbones. OpenAI CLIP ViT-L/14 QuickGELU224 and its BPE tokenizer. No truncation, replacement, model ensemble, remote job or test. Three C values per method per backbone, identical selection budget; report fixed-C primary and exploratory selected-C separately. New768dim vs Meta1024dim changes head parameter count, disclose it. Existing verified safetensors reused read-only; no download needed."
+}

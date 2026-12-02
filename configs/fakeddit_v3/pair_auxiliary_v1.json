@@ -1,0 +1,19 @@
+{
+  "version": "source-pair-auxiliary-and-descriptor-interaction-v1",
+  "reference_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "base_source": "results/few_shot/learned_relation/dev_n1497/relation_learning_v1",
+  "seeds": [11,23,37,53,71],
+  "tasks": ["2way","6way"],
+  "few_modes": ["none","source_pair","random_target_control"],
+  "rank": 8,
+  "epochs": 120,
+  "lr": 0.01,
+  "regularization": [0.1,1.0],
+  "auxiliary_weight": 0.25,
+  "zero_beta": 30,
+  "zero_correction_weight": 0.25,
+  "maximum_parameters": 20000,
+  "test_enabled": false,
+  "promotion": {"minimum_mean_gain":0.01,"required_seed_wins":5,"maximum_recall_drop":0.03},
+  "note": "Frozen MetaCLIP2, same existing support per task; original source-pair identity is weak auxiliary provenance, not semantic matching or truth. Every label is used only on original support pairs for classification; swapped pairs enter only the independent auxiliary loss. Base teacher is saved grouped support-OOF; saved base fit only support. No extra samples/labels for few-shot. Three matched-parameter modes, equal epochs/two regularizers; comparisons must include no-aux and random auxiliary labels. Zero-shot adds class-dependent joint-minus-independent descriptor pooling on cached prompt vectors; paired-descriptor cyclic permutation is a control, not validated ground truth. No weights/raw/test/remote actions. Exploratory on inspected dev, no automatic promotion; calibration and actual explanation interventions not computed. ALBEF inspires auxiliary objective only; no ALBEF architecture, pretraining, momentum or claimed reproduction."
+}

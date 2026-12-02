@@ -1,0 +1,467 @@
+{
+  "version": "zero_candidate_v3",
+  "status": "exploratory_not_main_promoted",
+  "backbone": "MetaCLIP2 Worldwide frozen",
+  "human_task_labels_used_for_fit": 0,
+  "reference_samples": 2999,
+  "query_samples": 2997,
+  "reference_fingerprint": "b66ce244b45ea52a68363d6c14a8285a6877845a17c0d80eb26d0ab94c5ce64a",
+  "query_fingerprint": "68172da90b5865355644b922bd2be4888e9b49e7dcaf5cf4908d5f754d70f13e",
+  "main_reference_free_baseline_unchanged": true,
+  "test_opened": false,
+  "selection_screen": {
+    "min_macro_f1_gain": 0.01,
+    "max_per_class_recall_drop": 0.03
+  },
+  "six_way": {
+    "regime": "inductive_unlabeled_reference_pseudo_label_adaptation",
+    "predictor": "fakeddit_v3.zero_adapt.predict_refined_memory",
+    "state": "results/zero_shot/pipeline_search/dev_n2997/zero_memory_confirmation_v1/states/full.npz",
+    "state_sha256": "a0e1c99cb1a5141e777c75e67233a10436d205992722c53c362e78174acbc56c",
+    "image_weight": 0.75,
+    "title_weight": 0.25,
+    "memory_weight": 0.25,
+    "proxy_steps": 200,
+    "proxy_temperature": 0.04,
+    "pseudo_teacher_temperature": 0.01,
+    "top_k_per_class": 50,
+    "memory_beta": 30,
+    "memory_cosine_blend": 0.5,
+    "memory_score_scale": 100,
+    "refinement_state": "results/zero_shot/pipeline_search/dev_n2997/refined_mix_confirmation_v1/states/full.npz",
+    "refinement_state_sha256": "d1b6ec7be769294c5d8e9f1f7c00a0c1f2fa1d5eba9a248a049e933426193d69",
+    "reference_cache": "artifacts/fakeddit_v3/studies/20261130T153245Z_fakeddit_zs_v3/train_cache",
+    "reference_fingerprint": "b66ce244b45ea52a68363d6c14a8285a6877845a17c0d80eb26d0ab94c5ce64a",
+    "refinement_temperature": 0.01,
+    "refinement_steps": 3,
+    "refinement_damping": 0.5,
+    "refinement_density_weight": 0.75,
+    "refined_score_scale": 100,
+    "final_refined_weight": 0.5,
+    "hub_state": "results/zero_shot/pipeline_search/dev_n2997/hub_correction_v1/hub_state.npz",
+    "hub_power": 0.5,
+    "hub_state_sha256": "21fb14026c05bde7c6e689a016ba79b11bbad796d803fcd1e33c5bd53113b1b1"
+  },
+  "two_way": {
+    "regime": "transductive_query_batch_unlabeled_adaptation",
+    "score_rule": ".75 * softmax(100 * main_binary_cosine) + .25 * ensemble_StatA_posterior",
+    "batch_size": 75,
+    "max_iter": 10,
+    "neighbors": 3,
+    "grouping_seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "results": "results/zero_shot/pipeline_search/dev_n2997/zero_memory_mix_v1",
+    "warning": "Batch-dependent; these seeds are batch-grouping seeds, not support seeds. No best seed selected."
+  },
+  "results": [
+    {
+      "name": "6way_main_baseline",
+      "task": "6way",
+      "metrics": {
+        "macro_f1": 0.4445508057169359,
+        "accuracy": 0.4387721054387721,
+        "balanced_accuracy": 0.438693386773547,
+        "recall": [
+          0.24248496993987975,
+          0.328,
+          0.23446893787575152,
+          0.636,
+          0.588,
+          0.6032064128256514
+        ],
+        "f1": [
+          0.24769703172978505,
+          0.4379172229639519,
+          0.3046875,
+          0.38686131386861317,
+          0.5909547738693467,
+          0.6991869918699187
+        ],
+        "support": [
+          499,
+          500,
+          499,
+          500,
+          500,
+          499
+        ],
+        "confusion": [
+          [
+            121,
+            10,
+            62,
+            249,
+            44,
+            13
+          ],
+          [
+            67,
+            164,
+            26,
+            143,
+            81,
+            19
+          ],
+          [
+            62,
+            16,
+            117,
+            252,
+            39,
+            13
+          ],
+          [
+            64,
+            30,
+            49,
+            318,
+            25,
+            14
+          ],
+          [
+            137,
+            10,
+            2,
+            55,
+            294,
+            2
+          ],
+          [
+            27,
+            19,
+            13,
+            127,
+            12,
+            301
+          ]
+        ]
+      }
+    },
+    {
+      "name": "2way_main_baseline",
+      "task": "2way",
+      "metrics": {
+        "label_order": [
+          "Real",
+          "Fake"
+        ],
+        "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+        "macro_f1": 0.5664334288894384,
+        "accuracy": 0.7374040707374041,
+        "balanced_accuracy": 0.5738562794123074,
+        "recall": [
+          0.3286573146292585,
+          0.8190552441953562
+        ],
+        "f1": [
+          0.29417040358744395,
+          0.8386964541914327
+        ],
+        "support": [
+          499,
+          2498
+        ],
+        "confusion": [
+          [
+            164,
+            335
+          ],
+          [
+            452,
+            2046
+          ]
+        ],
+        "task": "2way"
+      }
+    },
+    {
+      "name": "proxy_memory_0.25",
+      "task": "6way",
+      "metrics": {
+        "macro_f1": 0.5123544917881188,
+        "accuracy": 0.5051718385051719,
+        "balanced_accuracy": 0.5050748162992652,
+        "recall": [
+          0.2605210420841683,
+          0.392,
+          0.3587174348697395,
+          0.68,
+          0.734,
+          0.6052104208416834
+        ],
+        "f1": [
+          0.28322440087145967,
+          0.5268817204301075,
+          0.4266984505363528,
+          0.4257983719474014,
+          0.7050912584053795,
+          0.7064327485380117
+        ],
+        "support": [
+          499,
+          500,
+          499,
+          500,
+          500,
+          499
+        ],
+        "confusion": [
+          [
+            130,
+            4,
+            86,
+            237,
+            34,
+            8
+          ],
+          [
+            61,
+            196,
+            24,
+            129,
+            77,
+            13
+          ],
+          [
+            37,
+            4,
+            179,
+            232,
+            29,
+            18
+          ],
+          [
+            55,
+            25,
+            43,
+            340,
+            24,
+            13
+          ],
+          [
+            107,
+            3,
+            0,
+            21,
+            367,
+            2
+          ],
+          [
+            29,
+            12,
+            8,
+            138,
+            10,
+            302
+          ]
+        ]
+      },
+      "reference_subset_macro_f1_mean": 0.5088607838655081,
+      "reference_subset_macro_f1_std": 0.0022628854335503394
+    },
+    {
+      "name": "proxy_memory_0.5",
+      "task": "6way",
+      "metrics": {
+        "macro_f1": 0.5274333563714008,
+        "accuracy": 0.5245245245245245,
+        "balanced_accuracy": 0.5244455577822311,
+        "recall": [
+          0.280561122244489,
+          0.384,
+          0.4649298597194389,
+          0.608,
+          0.818,
+          0.591182364729459
+        ],
+        "f1": [
+          0.3076923076923077,
+          0.5224489795918368,
+          0.4594059405940594,
+          0.4383561643835616,
+          0.7409420289855072,
+          0.6957547169811321
+        ],
+        "support": [
+          499,
+          500,
+          499,
+          500,
+          500,
+          499
+        ],
+        "confusion": [
+          [
+            140,
+            3,
+            151,
+            161,
+            36,
+            8
+          ],
+          [
+            65,
+            192,
+            37,
+            112,
+            81,
+            13
+          ],
+          [
+            30,
+            5,
+            232,
+            178,
+            36,
+            18
+          ],
+          [
+            57,
+            22,
+            76,
+            304,
+            28,
+            13
+          ],
+          [
+            80,
+            2,
+            0,
+            7,
+            409,
+            2
+          ],
+          [
+            39,
+            11,
+            15,
+            125,
+            14,
+            295
+          ]
+        ]
+      },
+      "reference_subset_macro_f1_mean": 0.5258834010081227,
+      "reference_subset_macro_f1_std": 0.004705315876817688
+    },
+    {
+      "name": "binary_stata_blend_0.25",
+      "task": "2way",
+      "grouping_seed_mean": {
+        "macro_f1": 0.6076991475940208,
+        "accuracy": 0.7451451451451451,
+        "recall": [
+          0.46012024048096195,
+          0.8020816653322658
+        ]
+      },
+      "grouping_seed_std_macro_f1": 0.005740626411973403
+    },
+    {
+      "name": "refined_memory_v2",
+      "task": "6way",
+      "metrics": {
+        "macro_f1": 0.529195778681775,
+        "accuracy": 0.5255255255255256,
+        "balanced_accuracy": 0.525436873747495,
+        "recall": [
+          0.2545090180360721,
+          0.384,
+          0.4248496993987976,
+          0.64,
+          0.818,
+          0.6312625250501002
+        ],
+        "f1": [
+          0.2825361512791991,
+          0.5210312075983717,
+          0.4608695652173913,
+          0.43039677202420984,
+          0.7595171773444754,
+          0.7208237986270023
+        ],
+        "support": [
+          499,
+          500,
+          499,
+          500,
+          500,
+          499
+        ],
+        "confusion": [
+          [
+            127,
+            4,
+            126,
+            204,
+            29,
+            9
+          ],
+          [
+            68,
+            192,
+            19,
+            130,
+            77,
+            14
+          ],
+          [
+            36,
+            3,
+            212,
+            197,
+            31,
+            20
+          ],
+          [
+            56,
+            28,
+            58,
+            320,
+            23,
+            15
+          ],
+          [
+            78,
+            2,
+            0,
+            9,
+            409,
+            2
+          ],
+          [
+            35,
+            8,
+            6,
+            127,
+            8,
+            315
+          ]
+        ]
+      },
+      "reference_subset_mean": 0.5296495741980318,
+      "reference_subset_std": 0.003252172984135599
+    },
+    {
+      "name": "hub_corrected_density",
+      "task": "6way",
+      "full_macro_f1": 0.5360085700868612,
+      "reference_subset_mean": 0.5353580396524863,
+      "reference_subset_std": 0.0017859038003700848,
+      "maximum_recall_drop_vs_original": 0.028
+    }
+  ],
+  "limitations": [
+    "Repeated dev screening; not independent validation",
+    "Reference cohort quota design used labels upstream; adaptation receives no labels",
+    "Pseudo-label proxy weights are fitted; not parameter-free inference",
+    "Normalized scores are not calibrated confidence",
+    "Image-title influence does not establish factual verification",
+    "Explanation and serving integration for this candidate not executed"
+  ]
+}

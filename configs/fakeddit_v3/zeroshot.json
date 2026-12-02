@@ -1,0 +1,29 @@
+{
+  "version": "fakeddit-zs-v1",
+  "bank": "zeroshot_bank.json",
+  "methods": [
+    "class_name",
+    "image",
+    "title",
+    "fixed_vt",
+    "fixed_vtr",
+    "adaptive_vtr",
+    "relation_abs",
+    "relation_product",
+    "relation_cosine",
+    "shuffled_relation",
+    "random_prompt"
+  ],
+  "control_seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "routing_scale": 10.0,
+  "routing_floor": 0.1,
+  "query_role": "dev_model",
+  "test_enabled": false,
+  "selection": "development_comparison_no_automatic_claim_of_superiority"
+}

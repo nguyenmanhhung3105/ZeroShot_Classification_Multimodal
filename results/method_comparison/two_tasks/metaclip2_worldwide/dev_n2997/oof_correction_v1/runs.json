@@ -1,0 +1,6262 @@
+[
+  {
+    "key": "2way_0_11",
+    "task": "2way",
+    "candidate": 0,
+    "kind": "identity",
+    "penalty": 0.1,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7553414536741214,
+      "accuracy": 0.8620689655172413,
+      "balanced_accuracy": 0.7522435897435897,
+      "recall": [
+        0.5846153846153846,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.59375,
+        0.9169329073482428
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_1_11",
+    "task": "2way",
+    "candidate": 1,
+    "kind": "temperature",
+    "penalty": 0.1,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7553414536741214,
+      "accuracy": 0.8620689655172413,
+      "balanced_accuracy": 0.7522435897435897,
+      "recall": [
+        0.5846153846153846,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.59375,
+        0.9169329073482428
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_2_11",
+    "task": "2way",
+    "candidate": 2,
+    "kind": "bias",
+    "penalty": 0.01,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.6896529888551165,
+      "accuracy": 0.8620689655172413,
+      "balanced_accuracy": 0.6548076923076923,
+      "recall": [
+        0.3384615384615385,
+        0.9711538461538461
+      ],
+      "f1": [
+        0.4583333333333333,
+        0.9209726443768997
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          22,
+          43
+        ],
+        [
+          9,
+          303
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_3_11",
+    "task": "2way",
+    "candidate": 3,
+    "kind": "bias",
+    "penalty": 0.1,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.744052348004449,
+      "accuracy": 0.8753315649867374,
+      "balanced_accuracy": 0.7115384615384616,
+      "recall": [
+        0.46153846153846156,
+        0.9615384615384616
+      ],
+      "f1": [
+        0.5607476635514018,
+        0.9273570324574961
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          30,
+          35
+        ],
+        [
+          12,
+          300
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_4_11",
+    "task": "2way",
+    "candidate": 4,
+    "kind": "diagonal",
+    "penalty": 0.01,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7323076923076923,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.6977564102564102,
+      "recall": [
+        0.4307692307692308,
+        0.9647435897435898
+      ],
+      "f1": [
+        0.5384615384615384,
+        0.9261538461538461
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          28,
+          37
+        ],
+        [
+          11,
+          301
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_5_11",
+    "task": "2way",
+    "candidate": 5,
+    "kind": "diagonal",
+    "penalty": 0.1,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7445511010728402,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.716025641025641,
+      "recall": [
+        0.47692307692307695,
+        0.9551282051282052
+      ],
+      "f1": [
+        0.5636363636363636,
+        0.9254658385093167
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          31,
+          34
+        ],
+        [
+          14,
+          298
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_6_11",
+    "task": "2way",
+    "candidate": 6,
+    "kind": "full",
+    "penalty": 0.01,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7323076923076923,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.6977564102564102,
+      "recall": [
+        0.4307692307692308,
+        0.9647435897435898
+      ],
+      "f1": [
+        0.5384615384615384,
+        0.9261538461538461
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          28,
+          37
+        ],
+        [
+          11,
+          301
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_7_11",
+    "task": "2way",
+    "candidate": 7,
+    "kind": "full",
+    "penalty": 0.1,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7445511010728402,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.716025641025641,
+      "recall": [
+        0.47692307692307695,
+        0.9551282051282052
+      ],
+      "f1": [
+        0.5636363636363636,
+        0.9254658385093167
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          31,
+          34
+        ],
+        [
+          14,
+          298
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_0_23",
+    "task": "2way",
+    "candidate": 0,
+    "kind": "identity",
+    "penalty": 0.1,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7921287049857253,
+      "accuracy": 0.8806366047745358,
+      "balanced_accuracy": 0.7939102564102565,
+      "recall": [
+        0.6615384615384615,
+        0.9262820512820513
+      ],
+      "f1": [
+        0.6564885496183206,
+        0.92776886035313
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          43,
+          22
+        ],
+        [
+          23,
+          289
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_1_23",
+    "task": "2way",
+    "candidate": 1,
+    "kind": "temperature",
+    "penalty": 0.1,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7921287049857253,
+      "accuracy": 0.8806366047745358,
+      "balanced_accuracy": 0.7939102564102565,
+      "recall": [
+        0.6615384615384615,
+        0.9262820512820513
+      ],
+      "f1": [
+        0.6564885496183206,
+        0.92776886035313
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          43,
+          22
+        ],
+        [
+          23,
+          289
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_2_23",
+    "task": "2way",
+    "candidate": 2,
+    "kind": "bias",
+    "penalty": 0.01,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7348318042813455,
+      "accuracy": 0.8779840848806366,
+      "balanced_accuracy": 0.6948717948717948,
+      "recall": [
+        0.4153846153846154,
+        0.9743589743589743
+      ],
+      "f1": [
+        0.54,
+        0.9296636085626911
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          27,
+          38
+        ],
+        [
+          8,
+          304
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_3_23",
+    "task": "2way",
+    "candidate": 3,
+    "kind": "bias",
+    "penalty": 0.1,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7323076923076923,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.6977564102564102,
+      "recall": [
+        0.4307692307692308,
+        0.9647435897435898
+      ],
+      "f1": [
+        0.5384615384615384,
+        0.9261538461538461
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          28,
+          37
+        ],
+        [
+          11,
+          301
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_4_23",
+    "task": "2way",
+    "candidate": 4,
+    "kind": "diagonal",
+    "penalty": 0.01,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7323076923076923,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.6977564102564102,
+      "recall": [
+        0.4307692307692308,
+        0.9647435897435898
+      ],
+      "f1": [
+        0.5384615384615384,
+        0.9261538461538461
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          28,
+          37
+        ],
+        [
+          11,
+          301
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_5_23",
+    "task": "2way",
+    "candidate": 5,
+    "kind": "diagonal",
+    "penalty": 0.1,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7586942607211435,
+      "accuracy": 0.8806366047745358,
+      "balanced_accuracy": 0.726923076923077,
+      "recall": [
+        0.49230769230769234,
+        0.9615384615384616
+      ],
+      "f1": [
+        0.5871559633027523,
+        0.9302325581395349
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          32,
+          33
+        ],
+        [
+          12,
+          300
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_6_23",
+    "task": "2way",
+    "candidate": 6,
+    "kind": "full",
+    "penalty": 0.01,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7399809230317704,
+      "accuracy": 0.8753315649867374,
+      "balanced_accuracy": 0.705448717948718,
+      "recall": [
+        0.4461538461538462,
+        0.9647435897435898
+      ],
+      "f1": [
+        0.5523809523809524,
+        0.9275808936825886
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          29,
+          36
+        ],
+        [
+          11,
+          301
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_7_23",
+    "task": "2way",
+    "candidate": 7,
+    "kind": "full",
+    "penalty": 0.1,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7517408543847113,
+      "accuracy": 0.8753315649867374,
+      "balanced_accuracy": 0.7237179487179488,
+      "recall": [
+        0.49230769230769234,
+        0.9551282051282052
+      ],
+      "f1": [
+        0.5765765765765766,
+        0.926905132192846
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          32,
+          33
+        ],
+        [
+          14,
+          298
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_0_37",
+    "task": "2way",
+    "candidate": 0,
+    "kind": "identity",
+    "penalty": 0.1,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7871259175607002,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.8012820512820513,
+      "recall": [
+        0.6923076923076923,
+        0.9102564102564102
+      ],
+      "f1": [
+        0.6521739130434783,
+        0.922077922077922
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          45,
+          20
+        ],
+        [
+          28,
+          284
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_1_37",
+    "task": "2way",
+    "candidate": 1,
+    "kind": "temperature",
+    "penalty": 0.1,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7871259175607002,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.8012820512820513,
+      "recall": [
+        0.6923076923076923,
+        0.9102564102564102
+      ],
+      "f1": [
+        0.6521739130434783,
+        0.922077922077922
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          45,
+          20
+        ],
+        [
+          28,
+          284
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_2_37",
+    "task": "2way",
+    "candidate": 2,
+    "kind": "bias",
+    "penalty": 0.01,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7278960664020209,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.6916666666666667,
+      "recall": [
+        0.4153846153846154,
+        0.967948717948718
+      ],
+      "f1": [
+        0.5294117647058824,
+        0.9263803680981595
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          27,
+          38
+        ],
+        [
+          10,
+          302
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_3_37",
+    "task": "2way",
+    "candidate": 3,
+    "kind": "bias",
+    "penalty": 0.1,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7222695691112107,
+      "accuracy": 0.8647214854111406,
+      "balanced_accuracy": 0.6929487179487179,
+      "recall": [
+        0.4307692307692308,
+        0.9551282051282052
+      ],
+      "f1": [
+        0.5233644859813084,
+        0.9211746522411128
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          28,
+          37
+        ],
+        [
+          14,
+          298
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_4_37",
+    "task": "2way",
+    "candidate": 4,
+    "kind": "diagonal",
+    "penalty": 0.01,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7255706964826462,
+      "accuracy": 0.8673740053050398,
+      "balanced_accuracy": 0.694551282051282,
+      "recall": [
+        0.4307692307692308,
+        0.9583333333333334
+      ],
+      "f1": [
+        0.5283018867924528,
+        0.9228395061728395
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          28,
+          37
+        ],
+        [
+          13,
+          299
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_5_37",
+    "task": "2way",
+    "candidate": 5,
+    "kind": "diagonal",
+    "penalty": 0.1,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7232636928289102,
+      "accuracy": 0.8620689655172413,
+      "balanced_accuracy": 0.6974358974358974,
+      "recall": [
+        0.4461538461538462,
+        0.9487179487179487
+      ],
+      "f1": [
+        0.5272727272727272,
+        0.9192546583850931
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          29,
+          36
+        ],
+        [
+          16,
+          296
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_6_37",
+    "task": "2way",
+    "candidate": 6,
+    "kind": "full",
+    "penalty": 0.01,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7255706964826462,
+      "accuracy": 0.8673740053050398,
+      "balanced_accuracy": 0.694551282051282,
+      "recall": [
+        0.4307692307692308,
+        0.9583333333333334
+      ],
+      "f1": [
+        0.5283018867924528,
+        0.9228395061728395
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          28,
+          37
+        ],
+        [
+          13,
+          299
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_7_37",
+    "task": "2way",
+    "candidate": 7,
+    "kind": "full",
+    "penalty": 0.1,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7209703947368421,
+      "accuracy": 0.8567639257294429,
+      "balanced_accuracy": 0.7003205128205128,
+      "recall": [
+        0.46153846153846156,
+        0.9391025641025641
+      ],
+      "f1": [
+        0.5263157894736842,
+        0.915625
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          30,
+          35
+        ],
+        [
+          19,
+          293
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_0_53",
+    "task": "2way",
+    "candidate": 0,
+    "kind": "identity",
+    "penalty": 0.1,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7521736434108528,
+      "accuracy": 0.8594164456233422,
+      "balanced_accuracy": 0.7506410256410256,
+      "recall": [
+        0.5846153846153846,
+        0.9166666666666666
+      ],
+      "f1": [
+        0.5891472868217055,
+        0.9152
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          26,
+          286
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_1_53",
+    "task": "2way",
+    "candidate": 1,
+    "kind": "temperature",
+    "penalty": 0.1,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7521736434108528,
+      "accuracy": 0.8594164456233422,
+      "balanced_accuracy": 0.7506410256410256,
+      "recall": [
+        0.5846153846153846,
+        0.9166666666666666
+      ],
+      "f1": [
+        0.5891472868217055,
+        0.9152
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          26,
+          286
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_2_53",
+    "task": "2way",
+    "candidate": 2,
+    "kind": "bias",
+    "penalty": 0.01,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.6887155963302752,
+      "accuracy": 0.8567639257294429,
+      "balanced_accuracy": 0.6576923076923077,
+      "recall": [
+        0.35384615384615387,
+        0.9615384615384616
+      ],
+      "f1": [
+        0.46,
+        0.9174311926605505
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          23,
+          42
+        ],
+        [
+          12,
+          300
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_3_53",
+    "task": "2way",
+    "candidate": 3,
+    "kind": "bias",
+    "penalty": 0.1,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.708204334365325,
+      "accuracy": 0.8567639257294429,
+      "balanced_accuracy": 0.6820512820512821,
+      "recall": [
+        0.4153846153846154,
+        0.9487179487179487
+      ],
+      "f1": [
+        0.5,
+        0.9164086687306502
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          27,
+          38
+        ],
+        [
+          16,
+          296
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_4_53",
+    "task": "2way",
+    "candidate": 4,
+    "kind": "diagonal",
+    "penalty": 0.01,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7273587004895417,
+      "accuracy": 0.8620689655172413,
+      "balanced_accuracy": 0.703525641025641,
+      "recall": [
+        0.46153846153846156,
+        0.9455128205128205
+      ],
+      "f1": [
+        0.5357142857142857,
+        0.9190031152647975
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          30,
+          35
+        ],
+        [
+          17,
+          295
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_5_53",
+    "task": "2way",
+    "candidate": 5,
+    "kind": "diagonal",
+    "penalty": 0.1,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7313048245614036,
+      "accuracy": 0.8620689655172413,
+      "balanced_accuracy": 0.7096153846153846,
+      "recall": [
+        0.47692307692307695,
+        0.9423076923076923
+      ],
+      "f1": [
+        0.543859649122807,
+        0.91875
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          31,
+          34
+        ],
+        [
+          18,
+          294
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_6_53",
+    "task": "2way",
+    "candidate": 6,
+    "kind": "full",
+    "penalty": 0.01,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7241450719975702,
+      "accuracy": 0.8594164456233422,
+      "balanced_accuracy": 0.7019230769230769,
+      "recall": [
+        0.46153846153846156,
+        0.9423076923076923
+      ],
+      "f1": [
+        0.5309734513274337,
+        0.9173166926677067
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          30,
+          35
+        ],
+        [
+          18,
+          294
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_7_53",
+    "task": "2way",
+    "candidate": 7,
+    "kind": "full",
+    "penalty": 0.1,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7383547662788323,
+      "accuracy": 0.8647214854111406,
+      "balanced_accuracy": 0.7173076923076923,
+      "recall": [
+        0.49230769230769234,
+        0.9423076923076923
+      ],
+      "f1": [
+        0.5565217391304348,
+        0.92018779342723
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          32,
+          33
+        ],
+        [
+          18,
+          294
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_0_71",
+    "task": "2way",
+    "candidate": 0,
+    "kind": "identity",
+    "penalty": 0.1,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7969843834141088,
+      "accuracy": 0.8806366047745358,
+      "balanced_accuracy": 0.8060897435897436,
+      "recall": [
+        0.6923076923076923,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.6666666666666666,
+        0.9273021001615509
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          45,
+          20
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_1_71",
+    "task": "2way",
+    "candidate": 1,
+    "kind": "temperature",
+    "penalty": 0.1,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7969843834141088,
+      "accuracy": 0.8806366047745358,
+      "balanced_accuracy": 0.8060897435897436,
+      "recall": [
+        0.6923076923076923,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.6666666666666666,
+        0.9273021001615509
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          45,
+          20
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_2_71",
+    "task": "2way",
+    "candidate": 2,
+    "kind": "bias",
+    "penalty": 0.01,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7902759234534935,
+      "accuracy": 0.8938992042440318,
+      "balanced_accuracy": 0.7592948717948718,
+      "recall": [
+        0.5538461538461539,
+        0.9647435897435898
+      ],
+      "f1": [
+        0.6428571428571429,
+        0.9376947040498442
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          36,
+          29
+        ],
+        [
+          11,
+          301
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_3_71",
+    "task": "2way",
+    "candidate": 3,
+    "kind": "bias",
+    "penalty": 0.1,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7926042211756498,
+      "accuracy": 0.8912466843501327,
+      "balanced_accuracy": 0.7698717948717949,
+      "recall": [
+        0.5846153846153846,
+        0.9551282051282052
+      ],
+      "f1": [
+        0.6495726495726496,
+        0.9356357927786499
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          14,
+          298
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_4_71",
+    "task": "2way",
+    "candidate": 4,
+    "kind": "diagonal",
+    "penalty": 0.01,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7981930463619391,
+      "accuracy": 0.8912466843501327,
+      "balanced_accuracy": 0.782051282051282,
+      "recall": [
+        0.6153846153846154,
+        0.9487179487179487
+      ],
+      "f1": [
+        0.6611570247933884,
+        0.9352290679304898
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          40,
+          25
+        ],
+        [
+          16,
+          296
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_5_71",
+    "task": "2way",
+    "candidate": 5,
+    "kind": "diagonal",
+    "penalty": 0.1,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.8044200041502386,
+      "accuracy": 0.8938992042440318,
+      "balanced_accuracy": 0.7897435897435897,
+      "recall": [
+        0.6307692307692307,
+        0.9487179487179487
+      ],
+      "f1": [
+        0.6721311475409836,
+        0.9367088607594937
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          41,
+          24
+        ],
+        [
+          16,
+          296
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_6_71",
+    "task": "2way",
+    "candidate": 6,
+    "kind": "full",
+    "penalty": 0.01,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7981930463619391,
+      "accuracy": 0.8912466843501327,
+      "balanced_accuracy": 0.782051282051282,
+      "recall": [
+        0.6153846153846154,
+        0.9487179487179487
+      ],
+      "f1": [
+        0.6611570247933884,
+        0.9352290679304898
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          40,
+          25
+        ],
+        [
+          16,
+          296
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_7_71",
+    "task": "2way",
+    "candidate": 7,
+    "kind": "full",
+    "penalty": 0.1,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.8008452192287374,
+      "accuracy": 0.8912466843501327,
+      "balanced_accuracy": 0.7881410256410256,
+      "recall": [
+        0.6307692307692307,
+        0.9455128205128205
+      ],
+      "f1": [
+        0.6666666666666666,
+        0.9350237717908082
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          41,
+          24
+        ],
+        [
+          17,
+          295
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "6way_0_11",
+    "task": "6way",
+    "candidate": 0,
+    "kind": "identity",
+    "penalty": 0.1,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7441236268813717,
+      "accuracy": 0.7453580901856764,
+      "balanced_accuracy": 0.7475067047917144,
+      "recall": [
+        0.6,
+        0.7936507936507936,
+        0.5573770491803278,
+        0.8125,
+        0.9830508474576272,
+        0.7384615384615385
+      ],
+      "f1": [
+        0.609375,
+        0.7692307692307693,
+        0.576271186440678,
+        0.7938931297709924,
+        0.9354838709677419,
+        0.7804878048780488
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          6,
+          15,
+          1,
+          1,
+          3
+        ],
+        [
+          6,
+          50,
+          1,
+          1,
+          2,
+          3
+        ],
+        [
+          10,
+          0,
+          34,
+          13,
+          1,
+          3
+        ],
+        [
+          1,
+          3,
+          5,
+          52,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          7,
+          8,
+          1,
+          0,
+          1,
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_1_11",
+    "task": "6way",
+    "candidate": 1,
+    "kind": "temperature",
+    "penalty": 0.1,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7441236268813717,
+      "accuracy": 0.7453580901856764,
+      "balanced_accuracy": 0.7475067047917144,
+      "recall": [
+        0.6,
+        0.7936507936507936,
+        0.5573770491803278,
+        0.8125,
+        0.9830508474576272,
+        0.7384615384615385
+      ],
+      "f1": [
+        0.609375,
+        0.7692307692307693,
+        0.576271186440678,
+        0.7938931297709924,
+        0.9354838709677419,
+        0.7804878048780488
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          6,
+          15,
+          1,
+          1,
+          3
+        ],
+        [
+          6,
+          50,
+          1,
+          1,
+          2,
+          3
+        ],
+        [
+          10,
+          0,
+          34,
+          13,
+          1,
+          3
+        ],
+        [
+          1,
+          3,
+          5,
+          52,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          7,
+          8,
+          1,
+          0,
+          1,
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_2_11",
+    "task": "6way",
+    "candidate": 2,
+    "kind": "bias",
+    "penalty": 0.01,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7533853076391198,
+      "accuracy": 0.753315649867374,
+      "balanced_accuracy": 0.7554485504384783,
+      "recall": [
+        0.6,
+        0.8095238095238095,
+        0.5737704918032787,
+        0.8125,
+        0.9830508474576272,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.6141732283464567,
+        0.7786259541984732,
+        0.5785123966942148,
+        0.8,
+        0.9586776859504132,
+        0.7903225806451613
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          6,
+          15,
+          1,
+          1,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          1,
+          1,
+          3
+        ],
+        [
+          10,
+          0,
+          35,
+          12,
+          1,
+          3
+        ],
+        [
+          1,
+          3,
+          7,
+          52,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          6,
+          8,
+          1,
+          0,
+          1,
+          49
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_3_11",
+    "task": "6way",
+    "candidate": 3,
+    "kind": "bias",
+    "penalty": 0.1,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7528791281090953,
+      "accuracy": 0.753315649867374,
+      "balanced_accuracy": 0.7554485504384783,
+      "recall": [
+        0.6,
+        0.8095238095238095,
+        0.5737704918032787,
+        0.8125,
+        0.9830508474576272,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.6141732283464567,
+        0.7786259541984732,
+        0.5833333333333334,
+        0.8,
+        0.9508196721311475,
+        0.7903225806451613
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          6,
+          15,
+          1,
+          1,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          1,
+          1,
+          3
+        ],
+        [
+          10,
+          0,
+          35,
+          12,
+          1,
+          3
+        ],
+        [
+          1,
+          3,
+          6,
+          52,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          6,
+          8,
+          1,
+          0,
+          1,
+          49
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_4_11",
+    "task": "6way",
+    "candidate": 4,
+    "kind": "diagonal",
+    "penalty": 0.01,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7438036291708485,
+      "accuracy": 0.7453580901856764,
+      "balanced_accuracy": 0.7474199670000586,
+      "recall": [
+        0.5692307692307692,
+        0.8095238095238095,
+        0.5409836065573771,
+        0.8125,
+        0.9830508474576272,
+        0.7692307692307693
+      ],
+      "f1": [
+        0.5967741935483871,
+        0.7727272727272727,
+        0.5546218487394958,
+        0.7878787878787878,
+        0.9508196721311475,
+        0.8
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          37,
+          8,
+          15,
+          1,
+          1,
+          3
+        ],
+        [
+          5,
+          51,
+          1,
+          1,
+          2,
+          3
+        ],
+        [
+          10,
+          0,
+          33,
+          14,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          7,
+          52,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          5,
+          8,
+          1,
+          0,
+          1,
+          50
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_5_11",
+    "task": "6way",
+    "candidate": 5,
+    "kind": "diagonal",
+    "penalty": 0.1,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7494012143308543,
+      "accuracy": 0.7506631299734748,
+      "balanced_accuracy": 0.7527163100013197,
+      "recall": [
+        0.6,
+        0.8095238095238095,
+        0.5573770491803278,
+        0.8125,
+        0.9830508474576272,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.6190476190476191,
+        0.7786259541984732,
+        0.5714285714285714,
+        0.7938931297709924,
+        0.943089430894309,
+        0.7903225806451613
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          6,
+          15,
+          1,
+          1,
+          3
+        ],
+        [
+          5,
+          51,
+          1,
+          1,
+          2,
+          3
+        ],
+        [
+          10,
+          0,
+          34,
+          13,
+          1,
+          3
+        ],
+        [
+          1,
+          3,
+          6,
+          52,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          6,
+          8,
+          1,
+          0,
+          1,
+          49
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_6_11",
+    "task": "6way",
+    "candidate": 6,
+    "kind": "full",
+    "penalty": 0.01,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7415891169850267,
+      "accuracy": 0.7427055702917772,
+      "balanced_accuracy": 0.7448558644359561,
+      "recall": [
+        0.5384615384615384,
+        0.8095238095238095,
+        0.5409836065573771,
+        0.8125,
+        0.9830508474576272,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.5645161290322581,
+        0.7906976744186046,
+        0.55,
+        0.7761194029850746,
+        0.9586776859504132,
+        0.8095238095238095
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          35,
+          7,
+          18,
+          0,
+          2,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          1,
+          1,
+          3
+        ],
+        [
+          9,
+          0,
+          33,
+          16,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          6,
+          52,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          58,
+          0
+        ],
+        [
+          6,
+          6,
+          1,
+          0,
+          1,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_7_11",
+    "task": "6way",
+    "candidate": 7,
+    "kind": "full",
+    "penalty": 0.1,
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.746652950819589,
+      "accuracy": 0.7480106100795756,
+      "balanced_accuracy": 0.7499840695641612,
+      "recall": [
+        0.5846153846153846,
+        0.8095238095238095,
+        0.5409836065573771,
+        0.8125,
+        0.9830508474576272,
+        0.7692307692307693
+      ],
+      "f1": [
+        0.5984251968503937,
+        0.7846153846153846,
+        0.5641025641025641,
+        0.7819548872180451,
+        0.9508196721311475,
+        0.8
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          7,
+          14,
+          1,
+          2,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          1,
+          1,
+          3
+        ],
+        [
+          10,
+          0,
+          33,
+          15,
+          0,
+          3
+        ],
+        [
+          2,
+          2,
+          6,
+          52,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          6,
+          7,
+          1,
+          0,
+          1,
+          50
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_0_23",
+    "task": "6way",
+    "candidate": 0,
+    "kind": "identity",
+    "penalty": 0.1,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7516411628826618,
+      "accuracy": 0.753315649867374,
+      "balanced_accuracy": 0.7551023283301347,
+      "recall": [
+        0.6,
+        0.8412698412698413,
+        0.5573770491803278,
+        0.78125,
+        0.9661016949152542,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.65,
+        0.7571428571428571,
+        0.5811965811965812,
+        0.7633587786259542,
+        0.9421487603305785,
+        0.816
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          7,
+          11,
+          1,
+          3,
+          4
+        ],
+        [
+          4,
+          53,
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          34,
+          15,
+          1,
+          2
+        ],
+        [
+          0,
+          7,
+          6,
+          50,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          4,
+          9,
+          1,
+          0,
+          0,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_1_23",
+    "task": "6way",
+    "candidate": 1,
+    "kind": "temperature",
+    "penalty": 0.1,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7516411628826618,
+      "accuracy": 0.753315649867374,
+      "balanced_accuracy": 0.7551023283301347,
+      "recall": [
+        0.6,
+        0.8412698412698413,
+        0.5573770491803278,
+        0.78125,
+        0.9661016949152542,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.65,
+        0.7571428571428571,
+        0.5811965811965812,
+        0.7633587786259542,
+        0.9421487603305785,
+        0.816
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          7,
+          11,
+          1,
+          3,
+          4
+        ],
+        [
+          4,
+          53,
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          34,
+          15,
+          1,
+          2
+        ],
+        [
+          0,
+          7,
+          6,
+          50,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          4,
+          9,
+          1,
+          0,
+          0,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_2_23",
+    "task": "6way",
+    "candidate": 2,
+    "kind": "bias",
+    "penalty": 0.01,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7516411628826618,
+      "accuracy": 0.753315649867374,
+      "balanced_accuracy": 0.7551023283301347,
+      "recall": [
+        0.6,
+        0.8412698412698413,
+        0.5573770491803278,
+        0.78125,
+        0.9661016949152542,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.65,
+        0.7571428571428571,
+        0.5811965811965812,
+        0.7633587786259542,
+        0.9421487603305785,
+        0.816
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          7,
+          11,
+          1,
+          3,
+          4
+        ],
+        [
+          4,
+          53,
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          34,
+          15,
+          1,
+          2
+        ],
+        [
+          0,
+          7,
+          6,
+          50,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          4,
+          9,
+          1,
+          0,
+          0,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_3_23",
+    "task": "6way",
+    "candidate": 3,
+    "kind": "bias",
+    "penalty": 0.1,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7516411628826618,
+      "accuracy": 0.753315649867374,
+      "balanced_accuracy": 0.7551023283301347,
+      "recall": [
+        0.6,
+        0.8412698412698413,
+        0.5573770491803278,
+        0.78125,
+        0.9661016949152542,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.65,
+        0.7571428571428571,
+        0.5811965811965812,
+        0.7633587786259542,
+        0.9421487603305785,
+        0.816
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          7,
+          11,
+          1,
+          3,
+          4
+        ],
+        [
+          4,
+          53,
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          34,
+          15,
+          1,
+          2
+        ],
+        [
+          0,
+          7,
+          6,
+          50,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          4,
+          9,
+          1,
+          0,
+          0,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_4_23",
+    "task": "6way",
+    "candidate": 4,
+    "kind": "diagonal",
+    "penalty": 0.01,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7513236319675832,
+      "accuracy": 0.753315649867374,
+      "balanced_accuracy": 0.7551023283301347,
+      "recall": [
+        0.5846153846153846,
+        0.8412698412698413,
+        0.5573770491803278,
+        0.78125,
+        0.9661016949152542,
+        0.8
+      ],
+      "f1": [
+        0.6440677966101694,
+        0.75177304964539,
+        0.5811965811965812,
+        0.7633587786259542,
+        0.9421487603305785,
+        0.8253968253968254
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          8,
+          11,
+          1,
+          3,
+          4
+        ],
+        [
+          4,
+          53,
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          34,
+          15,
+          1,
+          2
+        ],
+        [
+          0,
+          7,
+          6,
+          50,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          3,
+          9,
+          1,
+          0,
+          0,
+          52
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_5_23",
+    "task": "6way",
+    "candidate": 5,
+    "kind": "diagonal",
+    "penalty": 0.1,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7488554386638963,
+      "accuracy": 0.7506631299734748,
+      "balanced_accuracy": 0.7525382257660321,
+      "recall": [
+        0.5846153846153846,
+        0.8412698412698413,
+        0.5573770491803278,
+        0.78125,
+        0.9661016949152542,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.6386554621848739,
+        0.75177304964539,
+        0.5811965811965812,
+        0.7633587786259542,
+        0.9421487603305785,
+        0.816
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          8,
+          11,
+          1,
+          3,
+          4
+        ],
+        [
+          4,
+          53,
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          34,
+          15,
+          1,
+          2
+        ],
+        [
+          0,
+          7,
+          6,
+          50,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          4,
+          9,
+          1,
+          0,
+          0,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_6_23",
+    "task": "6way",
+    "candidate": 6,
+    "kind": "full",
+    "penalty": 0.01,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7400904556778748,
+      "accuracy": 0.7427055702917772,
+      "balanced_accuracy": 0.7443415044545567,
+      "recall": [
+        0.5692307692307692,
+        0.8412698412698413,
+        0.5081967213114754,
+        0.78125,
+        0.9661016949152542,
+        0.8
+      ],
+      "f1": [
+        0.6166666666666667,
+        0.75177304964539,
+        0.5391304347826087,
+        0.7575757575757576,
+        0.95,
+        0.8253968253968254
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          37,
+          8,
+          12,
+          1,
+          3,
+          4
+        ],
+        [
+          5,
+          53,
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          10,
+          1,
+          31,
+          16,
+          1,
+          2
+        ],
+        [
+          0,
+          7,
+          7,
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          3,
+          9,
+          1,
+          0,
+          0,
+          52
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_7_23",
+    "task": "6way",
+    "candidate": 7,
+    "kind": "full",
+    "penalty": 0.1,
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.754769738880723,
+      "accuracy": 0.7559681697612732,
+      "balanced_accuracy": 0.7580027066403491,
+      "recall": [
+        0.5846153846153846,
+        0.8412698412698413,
+        0.5901639344262295,
+        0.78125,
+        0.9661016949152542,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.6333333333333333,
+        0.75177304964539,
+        0.6101694915254238,
+        0.7751937984496124,
+        0.9421487603305785,
+        0.816
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          8,
+          11,
+          1,
+          3,
+          4
+        ],
+        [
+          5,
+          53,
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          36,
+          13,
+          1,
+          2
+        ],
+        [
+          0,
+          7,
+          6,
+          50,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          4,
+          9,
+          1,
+          0,
+          0,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_0_37",
+    "task": "6way",
+    "candidate": 0,
+    "kind": "identity",
+    "penalty": 0.1,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7771094189414486,
+      "accuracy": 0.7771883289124668,
+      "balanced_accuracy": 0.7791401330800296,
+      "recall": [
+        0.6461538461538462,
+        0.8412698412698413,
+        0.639344262295082,
+        0.828125,
+        0.9661016949152542,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.6666666666666666,
+        0.8091603053435115,
+        0.6554621848739496,
+        0.7910447761194029,
+        0.95,
+        0.7903225806451613
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          42,
+          6,
+          7,
+          2,
+          2,
+          6
+        ],
+        [
+          6,
+          53,
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          9,
+          0,
+          39,
+          10,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          9,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          3,
+          8,
+          1,
+          4,
+          0,
+          49
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_1_37",
+    "task": "6way",
+    "candidate": 1,
+    "kind": "temperature",
+    "penalty": 0.1,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7771094189414486,
+      "accuracy": 0.7771883289124668,
+      "balanced_accuracy": 0.7791401330800296,
+      "recall": [
+        0.6461538461538462,
+        0.8412698412698413,
+        0.639344262295082,
+        0.828125,
+        0.9661016949152542,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.6666666666666666,
+        0.8091603053435115,
+        0.6554621848739496,
+        0.7910447761194029,
+        0.95,
+        0.7903225806451613
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          42,
+          6,
+          7,
+          2,
+          2,
+          6
+        ],
+        [
+          6,
+          53,
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          9,
+          0,
+          39,
+          10,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          9,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          3,
+          8,
+          1,
+          4,
+          0,
+          49
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_2_37",
+    "task": "6way",
+    "candidate": 2,
+    "kind": "bias",
+    "penalty": 0.01,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7771522546950392,
+      "accuracy": 0.7771883289124668,
+      "balanced_accuracy": 0.779859358261345,
+      "recall": [
+        0.5846153846153846,
+        0.8253968253968254,
+        0.7213114754098361,
+        0.8125,
+        0.9661016949152542,
+        0.7692307692307693
+      ],
+      "f1": [
+        0.6386554621848739,
+        0.7938931297709924,
+        0.6929133858267716,
+        0.8062015503875969,
+        0.95,
+        0.78125
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          7,
+          7,
+          2,
+          2,
+          9
+        ],
+        [
+          5,
+          52,
+          2,
+          1,
+          2,
+          1
+        ],
+        [
+          8,
+          0,
+          44,
+          6,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          10,
+          52,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          2,
+          8,
+          1,
+          4,
+          0,
+          50
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_3_37",
+    "task": "6way",
+    "candidate": 3,
+    "kind": "bias",
+    "penalty": 0.1,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7860267646276649,
+      "accuracy": 0.7851458885941645,
+      "balanced_accuracy": 0.7873835280805968,
+      "recall": [
+        0.6461538461538462,
+        0.8253968253968254,
+        0.7049180327868853,
+        0.8125,
+        0.9661016949152542,
+        0.7692307692307693
+      ],
+      "f1": [
+        0.6774193548387096,
+        0.8,
+        0.6825396825396826,
+        0.8062015503875969,
+        0.95,
+        0.8
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          42,
+          6,
+          7,
+          2,
+          2,
+          6
+        ],
+        [
+          5,
+          52,
+          2,
+          1,
+          2,
+          1
+        ],
+        [
+          9,
+          0,
+          43,
+          6,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          10,
+          52,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          2,
+          8,
+          1,
+          4,
+          0,
+          50
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_4_37",
+    "task": "6way",
+    "candidate": 4,
+    "kind": "diagonal",
+    "penalty": 0.01,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7833348220294628,
+      "accuracy": 0.7851458885941645,
+      "balanced_accuracy": 0.7881374796542203,
+      "recall": [
+        0.5384615384615384,
+        0.8412698412698413,
+        0.7704918032786885,
+        0.8125,
+        0.9661016949152542,
+        0.8
+      ],
+      "f1": [
+        0.625,
+        0.7969924812030075,
+        0.7230769230769231,
+        0.8188976377952756,
+        0.9421487603305785,
+        0.7938931297709924
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          35,
+          8,
+          8,
+          1,
+          3,
+          10
+        ],
+        [
+          5,
+          53,
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          6,
+          0,
+          47,
+          5,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          10,
+          52,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          0,
+          8,
+          1,
+          4,
+          0,
+          52
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_5_37",
+    "task": "6way",
+    "candidate": 5,
+    "kind": "diagonal",
+    "penalty": 0.1,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7764248821703933,
+      "accuracy": 0.7771883289124668,
+      "balanced_accuracy": 0.779859358261345,
+      "recall": [
+        0.5692307692307692,
+        0.8253968253968254,
+        0.7213114754098361,
+        0.8125,
+        0.9661016949152542,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.6324786324786325,
+        0.7938931297709924,
+        0.6929133858267716,
+        0.8125,
+        0.9421487603305785,
+        0.7846153846153846
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          37,
+          7,
+          7,
+          1,
+          3,
+          10
+        ],
+        [
+          5,
+          52,
+          2,
+          1,
+          2,
+          1
+        ],
+        [
+          8,
+          0,
+          44,
+          6,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          10,
+          52,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          1,
+          8,
+          1,
+          4,
+          0,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_6_37",
+    "task": "6way",
+    "candidate": 6,
+    "kind": "full",
+    "penalty": 0.01,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7843760301146664,
+      "accuracy": 0.7851458885941645,
+      "balanced_accuracy": 0.7878012039081086,
+      "recall": [
+        0.5692307692307692,
+        0.8412698412698413,
+        0.7377049180327869,
+        0.8125,
+        0.9661016949152542,
+        0.8
+      ],
+      "f1": [
+        0.6324786324786325,
+        0.828125,
+        0.703125,
+        0.8125,
+        0.9421487603305785,
+        0.7878787878787878
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          37,
+          4,
+          8,
+          2,
+          2,
+          12
+        ],
+        [
+          5,
+          53,
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          8,
+          0,
+          45,
+          6,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          10,
+          52,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          1,
+          7,
+          1,
+          3,
+          1,
+          52
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_7_37",
+    "task": "6way",
+    "candidate": 7,
+    "kind": "full",
+    "penalty": 0.1,
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7793414093185076,
+      "accuracy": 0.7798408488063661,
+      "balanced_accuracy": 0.7824234608254476,
+      "recall": [
+        0.5692307692307692,
+        0.8253968253968254,
+        0.7213114754098361,
+        0.8125,
+        0.9661016949152542,
+        0.8
+      ],
+      "f1": [
+        0.6324786324786325,
+        0.8125,
+        0.6929133858267716,
+        0.8062015503875969,
+        0.95,
+        0.7819548872180451
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          37,
+          5,
+          7,
+          2,
+          2,
+          12
+        ],
+        [
+          5,
+          52,
+          2,
+          1,
+          2,
+          1
+        ],
+        [
+          8,
+          0,
+          44,
+          6,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          10,
+          52,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          1,
+          7,
+          1,
+          4,
+          0,
+          52
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_0_53",
+    "task": "6way",
+    "candidate": 0,
+    "kind": "identity",
+    "penalty": 0.1,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7444838366834113,
+      "accuracy": 0.7480106100795756,
+      "balanced_accuracy": 0.7499539518238288,
+      "recall": [
+        0.5692307692307692,
+        0.7777777777777778,
+        0.5245901639344263,
+        0.828125,
+        1.0,
+        0.8
+      ],
+      "f1": [
+        0.6166666666666667,
+        0.765625,
+        0.5614035087719298,
+        0.7681159420289855,
+        0.9672131147540983,
+        0.7878787878787878
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          37,
+          5,
+          12,
+          2,
+          3,
+          6
+        ],
+        [
+          6,
+          49,
+          1,
+          2,
+          0,
+          5
+        ],
+        [
+          8,
+          0,
+          32,
+          16,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          8,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          9,
+          0,
+          1,
+          0,
+          52
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_1_53",
+    "task": "6way",
+    "candidate": 1,
+    "kind": "temperature",
+    "penalty": 0.1,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7444838366834113,
+      "accuracy": 0.7480106100795756,
+      "balanced_accuracy": 0.7499539518238288,
+      "recall": [
+        0.5692307692307692,
+        0.7777777777777778,
+        0.5245901639344263,
+        0.828125,
+        1.0,
+        0.8
+      ],
+      "f1": [
+        0.6166666666666667,
+        0.765625,
+        0.5614035087719298,
+        0.7681159420289855,
+        0.9672131147540983,
+        0.7878787878787878
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          37,
+          5,
+          12,
+          2,
+          3,
+          6
+        ],
+        [
+          6,
+          49,
+          1,
+          2,
+          0,
+          5
+        ],
+        [
+          8,
+          0,
+          32,
+          16,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          8,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          9,
+          0,
+          1,
+          0,
+          52
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_2_53",
+    "task": "6way",
+    "candidate": 2,
+    "kind": "bias",
+    "penalty": 0.01,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7447101325486624,
+      "accuracy": 0.7480106100795756,
+      "balanced_accuracy": 0.7500820255943207,
+      "recall": [
+        0.5538461538461539,
+        0.7777777777777778,
+        0.5409836065573771,
+        0.8125,
+        1.0,
+        0.8153846153846154
+      ],
+      "f1": [
+        0.6050420168067226,
+        0.765625,
+        0.5689655172413793,
+        0.7703703703703704,
+        0.9672131147540983,
+        0.7910447761194029
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          36,
+          5,
+          12,
+          2,
+          3,
+          7
+        ],
+        [
+          6,
+          49,
+          1,
+          2,
+          0,
+          5
+        ],
+        [
+          8,
+          0,
+          33,
+          15,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          9,
+          52,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          9,
+          0,
+          0,
+          0,
+          53
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_3_53",
+    "task": "6way",
+    "candidate": 3,
+    "kind": "bias",
+    "penalty": 0.1,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7415590782632968,
+      "accuracy": 0.7453580901856764,
+      "balanced_accuracy": 0.7473898492597263,
+      "recall": [
+        0.5538461538461539,
+        0.7777777777777778,
+        0.5245901639344263,
+        0.828125,
+        1.0,
+        0.8
+      ],
+      "f1": [
+        0.6050420168067226,
+        0.765625,
+        0.5614035087719298,
+        0.7681159420289855,
+        0.9672131147540983,
+        0.7819548872180451
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          36,
+          5,
+          12,
+          2,
+          3,
+          7
+        ],
+        [
+          6,
+          49,
+          1,
+          2,
+          0,
+          5
+        ],
+        [
+          8,
+          0,
+          32,
+          16,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          8,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          9,
+          0,
+          1,
+          0,
+          52
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_4_53",
+    "task": "6way",
+    "candidate": 4,
+    "kind": "diagonal",
+    "penalty": 0.01,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7500171386031383,
+      "accuracy": 0.753315649867374,
+      "balanced_accuracy": 0.7552916308039258,
+      "recall": [
+        0.5692307692307692,
+        0.7936507936507936,
+        0.5409836065573771,
+        0.8125,
+        1.0,
+        0.8153846153846154
+      ],
+      "f1": [
+        0.6271186440677966,
+        0.78125,
+        0.5689655172413793,
+        0.7703703703703704,
+        0.9672131147540983,
+        0.7851851851851852
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          37,
+          4,
+          12,
+          2,
+          3,
+          7
+        ],
+        [
+          5,
+          50,
+          1,
+          2,
+          0,
+          5
+        ],
+        [
+          8,
+          0,
+          33,
+          15,
+          1,
+          4
+        ],
+        [
+          0,
+          2,
+          9,
+          52,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          9,
+          0,
+          0,
+          0,
+          53
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_5_53",
+    "task": "6way",
+    "candidate": 5,
+    "kind": "diagonal",
+    "penalty": 0.1,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7392468075834236,
+      "accuracy": 0.7427055702917772,
+      "balanced_accuracy": 0.7447856825930597,
+      "recall": [
+        0.5538461538461539,
+        0.7777777777777778,
+        0.5245901639344263,
+        0.8125,
+        1.0,
+        0.8
+      ],
+      "f1": [
+        0.6050420168067226,
+        0.765625,
+        0.5565217391304348,
+        0.7591240875912408,
+        0.9672131147540983,
+        0.7819548872180451
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          36,
+          5,
+          12,
+          2,
+          3,
+          7
+        ],
+        [
+          6,
+          49,
+          1,
+          2,
+          0,
+          5
+        ],
+        [
+          8,
+          0,
+          32,
+          16,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          9,
+          52,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          9,
+          0,
+          1,
+          0,
+          52
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_6_53",
+    "task": "6way",
+    "candidate": 6,
+    "kind": "full",
+    "penalty": 0.01,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7538481674197385,
+      "accuracy": 0.7559681697612732,
+      "balanced_accuracy": 0.7579838071385202,
+      "recall": [
+        0.5846153846153846,
+        0.7936507936507936,
+        0.5573770491803278,
+        0.796875,
+        1.0,
+        0.8153846153846154
+      ],
+      "f1": [
+        0.6333333333333333,
+        0.78125,
+        0.5811965811965812,
+        0.7669172932330827,
+        0.9752066115702479,
+        0.7851851851851852
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          4,
+          13,
+          1,
+          3,
+          6
+        ],
+        [
+          6,
+          50,
+          1,
+          1,
+          0,
+          5
+        ],
+        [
+          7,
+          0,
+          34,
+          16,
+          0,
+          4
+        ],
+        [
+          0,
+          3,
+          8,
+          51,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          4,
+          8,
+          0,
+          0,
+          0,
+          53
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_7_53",
+    "task": "6way",
+    "candidate": 7,
+    "kind": "full",
+    "penalty": 0.1,
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7528341122000165,
+      "accuracy": 0.7559681697612732,
+      "balanced_accuracy": 0.7578143973891924,
+      "recall": [
+        0.5846153846153846,
+        0.7777777777777778,
+        0.5409836065573771,
+        0.828125,
+        1.0,
+        0.8153846153846154
+      ],
+      "f1": [
+        0.6333333333333333,
+        0.7777777777777778,
+        0.5739130434782609,
+        0.7737226277372263,
+        0.9672131147540983,
+        0.7910447761194029
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          3,
+          12,
+          2,
+          3,
+          7
+        ],
+        [
+          6,
+          49,
+          1,
+          2,
+          0,
+          5
+        ],
+        [
+          7,
+          0,
+          33,
+          16,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          8,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          9,
+          0,
+          0,
+          0,
+          53
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_0_71",
+    "task": "6way",
+    "candidate": 0,
+    "kind": "identity",
+    "penalty": 0.1,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7716063861610536,
+      "accuracy": 0.7718832891246684,
+      "balanced_accuracy": 0.7734051498499955,
+      "recall": [
+        0.7230769230769231,
+        0.8095238095238095,
+        0.5901639344262295,
+        0.75,
+        0.9830508474576272,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.7121212121212122,
+        0.7786259541984732,
+        0.6206896551724138,
+        0.75,
+        0.9586776859504132,
+        0.8095238095238095
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          47,
+          5,
+          6,
+          1,
+          3,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          9,
+          1,
+          36,
+          13,
+          0,
+          2
+        ],
+        [
+          3,
+          2,
+          10,
+          48,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          2,
+          9,
+          1,
+          2,
+          0,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_1_71",
+    "task": "6way",
+    "candidate": 1,
+    "kind": "temperature",
+    "penalty": 0.1,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7716063861610536,
+      "accuracy": 0.7718832891246684,
+      "balanced_accuracy": 0.7734051498499955,
+      "recall": [
+        0.7230769230769231,
+        0.8095238095238095,
+        0.5901639344262295,
+        0.75,
+        0.9830508474576272,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.7121212121212122,
+        0.7786259541984732,
+        0.6206896551724138,
+        0.75,
+        0.9586776859504132,
+        0.8095238095238095
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          47,
+          5,
+          6,
+          1,
+          3,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          9,
+          1,
+          36,
+          13,
+          0,
+          2
+        ],
+        [
+          3,
+          2,
+          10,
+          48,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          2,
+          9,
+          1,
+          2,
+          0,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_2_71",
+    "task": "6way",
+    "candidate": 2,
+    "kind": "bias",
+    "penalty": 0.01,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7691111296508066,
+      "accuracy": 0.7692307692307693,
+      "balanced_accuracy": 0.7707609190807649,
+      "recall": [
+        0.7384615384615385,
+        0.8095238095238095,
+        0.5901639344262295,
+        0.71875,
+        0.9830508474576272,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.7164179104477612,
+        0.7727272727272727,
+        0.6153846153846154,
+        0.7419354838709677,
+        0.9586776859504132,
+        0.8095238095238095
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          48,
+          5,
+          6,
+          0,
+          3,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          10,
+          1,
+          36,
+          12,
+          0,
+          2
+        ],
+        [
+          3,
+          3,
+          11,
+          46,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          2,
+          9,
+          1,
+          2,
+          0,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_3_71",
+    "task": "6way",
+    "candidate": 3,
+    "kind": "bias",
+    "penalty": 0.1,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7689828526350136,
+      "accuracy": 0.7692307692307693,
+      "balanced_accuracy": 0.7708009831833289,
+      "recall": [
+        0.7230769230769231,
+        0.8095238095238095,
+        0.5901639344262295,
+        0.734375,
+        0.9830508474576272,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.7121212121212122,
+        0.7727272727272727,
+        0.6206896551724138,
+        0.7401574803149606,
+        0.9586776859504132,
+        0.8095238095238095
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          47,
+          5,
+          6,
+          1,
+          3,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          9,
+          1,
+          36,
+          13,
+          0,
+          2
+        ],
+        [
+          3,
+          3,
+          10,
+          47,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          2,
+          9,
+          1,
+          2,
+          0,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_4_71",
+    "task": "6way",
+    "candidate": 4,
+    "kind": "diagonal",
+    "penalty": 0.01,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7703981920015615,
+      "accuracy": 0.7718832891246684,
+      "balanced_accuracy": 0.7730288100013197,
+      "recall": [
+        0.7384615384615385,
+        0.8095238095238095,
+        0.5573770491803278,
+        0.734375,
+        0.9830508474576272,
+        0.8153846153846154
+      ],
+      "f1": [
+        0.7164179104477612,
+        0.7727272727272727,
+        0.5964912280701754,
+        0.7642276422764228,
+        0.9508196721311475,
+        0.8217054263565892
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          48,
+          5,
+          6,
+          0,
+          3,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          10,
+          1,
+          34,
+          12,
+          1,
+          3
+        ],
+        [
+          3,
+          3,
+          10,
+          47,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          2,
+          9,
+          1,
+          0,
+          0,
+          53
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_5_71",
+    "task": "6way",
+    "candidate": 5,
+    "kind": "diagonal",
+    "penalty": 0.1,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7656741831653858,
+      "accuracy": 0.76657824933687,
+      "balanced_accuracy": 0.7680687427461704,
+      "recall": [
+        0.7230769230769231,
+        0.8095238095238095,
+        0.5737704918032787,
+        0.734375,
+        0.9830508474576272,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.7121212121212122,
+        0.7727272727272727,
+        0.6086956521739131,
+        0.7401574803149606,
+        0.9508196721311475,
+        0.8095238095238095
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          47,
+          5,
+          6,
+          1,
+          3,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          9,
+          1,
+          35,
+          13,
+          1,
+          2
+        ],
+        [
+          3,
+          3,
+          10,
+          47,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          2,
+          9,
+          1,
+          2,
+          0,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_6_71",
+    "task": "6way",
+    "candidate": 6,
+    "kind": "full",
+    "penalty": 0.01,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7850664146170176,
+      "accuracy": 0.7851458885941645,
+      "balanced_accuracy": 0.786690012187112,
+      "recall": [
+        0.7384615384615385,
+        0.8095238095238095,
+        0.639344262295082,
+        0.734375,
+        0.9830508474576272,
+        0.8153846153846154
+      ],
+      "f1": [
+        0.732824427480916,
+        0.7727272727272727,
+        0.6554621848739496,
+        0.7768595041322314,
+        0.9508196721311475,
+        0.8217054263565892
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          48,
+          5,
+          6,
+          0,
+          3,
+          3
+        ],
+        [
+          7,
+          51,
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          8,
+          1,
+          39,
+          9,
+          1,
+          3
+        ],
+        [
+          2,
+          3,
+          11,
+          47,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          1,
+          9,
+          1,
+          1,
+          0,
+          53
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_7_71",
+    "task": "6way",
+    "candidate": 7,
+    "kind": "full",
+    "penalty": 0.1,
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7677237807011318,
+      "accuracy": 0.7692307692307693,
+      "balanced_accuracy": 0.7704647074372172,
+      "recall": [
+        0.7384615384615385,
+        0.8095238095238095,
+        0.5573770491803278,
+        0.734375,
+        0.9830508474576272,
+        0.8
+      ],
+      "f1": [
+        0.7218045112781954,
+        0.7727272727272727,
+        0.5964912280701754,
+        0.752,
+        0.9508196721311475,
+        0.8125
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          48,
+          5,
+          6,
+          0,
+          3,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          10,
+          1,
+          34,
+          12,
+          1,
+          3
+        ],
+        [
+          3,
+          3,
+          10,
+          47,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          1,
+          9,
+          1,
+          2,
+          0,
+          52
+        ]
+      ]
+    }
+  },
+  {
+    "key": "2way_0_11",
+    "task": "2way",
+    "candidate": 0,
+    "seed": 11,
+    "split": "dev",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7824450327629576,
+      "accuracy": 0.8752085418752086,
+      "balanced_accuracy": 0.7920340280240225,
+      "recall": [
+        0.6673346693386774,
+        0.9167333867093675
+      ],
+      "f1": [
+        0.6403846153846153,
+        0.9245054501412999
+      ],
+      "support": [
+        499,
+        2498
+      ],
+      "confusion": [
+        [
+          333,
+          166
+        ],
+        [
+          208,
+          2290
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_0_23",
+    "task": "2way",
+    "candidate": 0,
+    "seed": 23,
+    "split": "dev",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.807029845547681,
+      "accuracy": 0.8875542208875542,
+      "balanced_accuracy": 0.8226934252813072,
+      "recall": [
+        0.7254509018036072,
+        0.9199359487590072
+      ],
+      "f1": [
+        0.6823751178133836,
+        0.9316845732819785
+      ],
+      "support": [
+        499,
+        2498
+      ],
+      "confusion": [
+        [
+          362,
+          137
+        ],
+        [
+          200,
+          2298
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_0_37",
+    "task": "2way",
+    "candidate": 0,
+    "seed": 37,
+    "split": "dev",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7935423197492163,
+      "accuracy": 0.8812145478812146,
+      "balanced_accuracy": 0.8044571930089162,
+      "recall": [
+        0.6893787575150301,
+        0.9195356285028022
+      ],
+      "f1": [
+        0.6590038314176245,
+        0.9280808080808081
+      ],
+      "support": [
+        499,
+        2498
+      ],
+      "confusion": [
+        [
+          344,
+          155
+        ],
+        [
+          201,
+          2297
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_0_53",
+    "task": "2way",
+    "candidate": 0,
+    "seed": 53,
+    "split": "dev",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7882620104965685,
+      "accuracy": 0.8785452118785452,
+      "balanced_accuracy": 0.798044848704615,
+      "recall": [
+        0.6773547094188377,
+        0.9187349879903923
+      ],
+      "f1": [
+        0.65,
+        0.9265240209931369
+      ],
+      "support": [
+        499,
+        2498
+      ],
+      "confusion": [
+        [
+          338,
+          161
+        ],
+        [
+          203,
+          2295
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_0_71",
+    "task": "2way",
+    "candidate": 0,
+    "seed": 71,
+    "split": "dev",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.801755874584297,
+      "accuracy": 0.8838838838838838,
+      "balanced_accuracy": 0.8188879761123529,
+      "recall": [
+        0.7214428857715431,
+        0.9163330664531625
+      ],
+      "f1": [
+        0.6741573033707865,
+        0.9293544457978076
+      ],
+      "support": [
+        499,
+        2498
+      ],
+      "confusion": [
+        [
+          360,
+          139
+        ],
+        [
+          209,
+          2289
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "6way_0_11",
+    "task": "6way",
+    "candidate": 0,
+    "seed": 11,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.7637723657762425,
+      "accuracy": 0.7640974307640974,
+      "balanced_accuracy": 0.7640207080828324,
+      "recall": [
+        0.6693386773547094,
+        0.794,
+        0.6533066132264529,
+        0.75,
+        0.978,
+        0.7394789579158316
+      ],
+      "f1": [
+        0.6640159045725647,
+        0.7791952894995093,
+        0.6539618856569709,
+        0.7389162561576355,
+        0.9597644749754661,
+        0.7867803837953091
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          334,
+          36,
+          88,
+          12,
+          3,
+          26
+        ],
+        [
+          53,
+          397,
+          6,
+          21,
+          7,
+          16
+        ],
+        [
+          49,
+          27,
+          326,
+          75,
+          6,
+          16
+        ],
+        [
+          18,
+          17,
+          67,
+          375,
+          13,
+          10
+        ],
+        [
+          2,
+          1,
+          1,
+          5,
+          489,
+          2
+        ],
+        [
+          51,
+          41,
+          10,
+          27,
+          1,
+          369
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_0_23",
+    "task": "6way",
+    "candidate": 0,
+    "seed": 23,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.7576454650688048,
+      "accuracy": 0.7600934267600934,
+      "balanced_accuracy": 0.7599993319973279,
+      "recall": [
+        0.6793587174348698,
+        0.794,
+        0.56312625250501,
+        0.798,
+        0.97,
+        0.7555110220440882
+      ],
+      "f1": [
+        0.6800401203610833,
+        0.7590822179732314,
+        0.6237513873473918,
+        0.7563981042654029,
+        0.9642147117296223,
+        0.7623862487360971
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          339,
+          45,
+          62,
+          11,
+          3,
+          39
+        ],
+        [
+          33,
+          397,
+          10,
+          18,
+          6,
+          36
+        ],
+        [
+          60,
+          29,
+          281,
+          97,
+          8,
+          24
+        ],
+        [
+          22,
+          17,
+          46,
+          399,
+          4,
+          12
+        ],
+        [
+          5,
+          3,
+          0,
+          5,
+          485,
+          2
+        ],
+        [
+          39,
+          55,
+          3,
+          25,
+          0,
+          377
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_0_37",
+    "task": "6way",
+    "candidate": 0,
+    "seed": 37,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.773897455713059,
+      "accuracy": 0.7757757757757757,
+      "balanced_accuracy": 0.7756860387441549,
+      "recall": [
+        0.6713426853707415,
+        0.784,
+        0.6452905811623246,
+        0.824,
+        0.988,
+        0.7414829659318637
+      ],
+      "f1": [
+        0.6795131845841785,
+        0.7619047619047619,
+        0.6895074946466809,
+        0.7780925401322002,
+        0.9667318982387475,
+        0.7676348547717843
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          335,
+          52,
+          43,
+          18,
+          2,
+          49
+        ],
+        [
+          39,
+          392,
+          11,
+          29,
+          7,
+          22
+        ],
+        [
+          75,
+          12,
+          322,
+          63,
+          8,
+          19
+        ],
+        [
+          13,
+          12,
+          48,
+          412,
+          10,
+          5
+        ],
+        [
+          3,
+          0,
+          0,
+          3,
+          494,
+          0
+        ],
+        [
+          22,
+          61,
+          11,
+          34,
+          1,
+          370
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_0_53",
+    "task": "6way",
+    "candidate": 0,
+    "seed": 53,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.7627223282635344,
+      "accuracy": 0.7644310977644311,
+      "balanced_accuracy": 0.7643527054108216,
+      "recall": [
+        0.6993987975951904,
+        0.78,
+        0.5871743486973948,
+        0.78,
+        0.968,
+        0.7715430861723447
+      ],
+      "f1": [
+        0.6952191235059761,
+        0.7624633431085044,
+        0.6294307196562836,
+        0.7471264367816092,
+        0.9555774925962488,
+        0.7865168539325843
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          349,
+          43,
+          70,
+          16,
+          3,
+          18
+        ],
+        [
+          39,
+          390,
+          10,
+          25,
+          7,
+          29
+        ],
+        [
+          66,
+          15,
+          293,
+          84,
+          9,
+          32
+        ],
+        [
+          16,
+          16,
+          54,
+          390,
+          10,
+          14
+        ],
+        [
+          9,
+          2,
+          1,
+          2,
+          484,
+          2
+        ],
+        [
+          26,
+          57,
+          4,
+          27,
+          0,
+          385
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_0_71",
+    "task": "6way",
+    "candidate": 0,
+    "seed": 71,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.7712297267859056,
+      "accuracy": 0.7724391057724391,
+      "balanced_accuracy": 0.7723827655310621,
+      "recall": [
+        0.7535070140280561,
+        0.778,
+        0.627254509018036,
+        0.73,
+        0.978,
+        0.7675350701402806
+      ],
+      "f1": [
+        0.7223823246878002,
+        0.7634936211972522,
+        0.6666666666666666,
+        0.7321965897693079,
+        0.9625984251968503,
+        0.780040733197556
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          376,
+          43,
+          38,
+          13,
+          1,
+          28
+        ],
+        [
+          47,
+          389,
+          7,
+          16,
+          10,
+          31
+        ],
+        [
+          68,
+          15,
+          313,
+          72,
+          5,
+          26
+        ],
+        [
+          20,
+          16,
+          74,
+          365,
+          11,
+          14
+        ],
+        [
+          4,
+          0,
+          1,
+          5,
+          489,
+          1
+        ],
+        [
+          27,
+          56,
+          7,
+          26,
+          0,
+          383
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_6_11",
+    "task": "6way",
+    "candidate": 6,
+    "seed": 11,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.7592981301065705,
+      "accuracy": 0.760427093760427,
+      "balanced_accuracy": 0.7603433533734134,
+      "recall": [
+        0.6533066132264529,
+        0.8,
+        0.6172344689378757,
+        0.754,
+        0.978,
+        0.7595190380761523
+      ],
+      "f1": [
+        0.6455445544554456,
+        0.7744433688286544,
+        0.6436781609195402,
+        0.7472745292368682,
+        0.9625984251968503,
+        0.782249742002064
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          326,
+          47,
+          81,
+          7,
+          3,
+          35
+        ],
+        [
+          47,
+          400,
+          2,
+          26,
+          5,
+          20
+        ],
+        [
+          62,
+          25,
+          308,
+          75,
+          6,
+          23
+        ],
+        [
+          32,
+          13,
+          54,
+          377,
+          12,
+          12
+        ],
+        [
+          0,
+          4,
+          0,
+          6,
+          489,
+          1
+        ],
+        [
+          44,
+          44,
+          13,
+          18,
+          1,
+          379
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_6_23",
+    "task": "6way",
+    "candidate": 6,
+    "seed": 23,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.7539963250522247,
+      "accuracy": 0.7567567567567568,
+      "balanced_accuracy": 0.7566626586506345,
+      "recall": [
+        0.6733466933867736,
+        0.802,
+        0.5551102204408818,
+        0.774,
+        0.976,
+        0.7595190380761523
+      ],
+      "f1": [
+        0.6843177189409368,
+        0.7516401124648547,
+        0.6189944134078212,
+        0.7478260869565218,
+        0.9692154915590864,
+        0.751984126984127
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          336,
+          47,
+          59,
+          11,
+          2,
+          44
+        ],
+        [
+          28,
+          401,
+          9,
+          15,
+          6,
+          41
+        ],
+        [
+          61,
+          35,
+          277,
+          95,
+          7,
+          24
+        ],
+        [
+          20,
+          22,
+          48,
+          387,
+          4,
+          19
+        ],
+        [
+          2,
+          4,
+          0,
+          4,
+          488,
+          2
+        ],
+        [
+          36,
+          58,
+          3,
+          23,
+          0,
+          379
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_6_37",
+    "task": "6way",
+    "candidate": 6,
+    "seed": 37,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.7721087510560579,
+      "accuracy": 0.7741074407741074,
+      "balanced_accuracy": 0.7740260521042085,
+      "recall": [
+        0.625250501002004,
+        0.776,
+        0.7014028056112225,
+        0.796,
+        0.994,
+        0.751503006012024
+      ],
+      "f1": [
+        0.6645367412140575,
+        0.7578125,
+        0.7099391480730223,
+        0.7811579980372915,
+        0.970703125,
+        0.7485029940119761
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          312,
+          51,
+          44,
+          17,
+          4,
+          71
+        ],
+        [
+          33,
+          388,
+          12,
+          24,
+          7,
+          36
+        ],
+        [
+          68,
+          11,
+          350,
+          47,
+          8,
+          15
+        ],
+        [
+          10,
+          14,
+          64,
+          398,
+          8,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          497,
+          0
+        ],
+        [
+          17,
+          60,
+          17,
+          30,
+          0,
+          375
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_6_53",
+    "task": "6way",
+    "candidate": 6,
+    "seed": 53,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.7627765788969763,
+      "accuracy": 0.7647647647647647,
+      "balanced_accuracy": 0.764681362725451,
+      "recall": [
+        0.6713426853707415,
+        0.802,
+        0.5831663326653307,
+        0.77,
+        0.972,
+        0.7895791583166333
+      ],
+      "f1": [
+        0.6760847628657921,
+        0.7786407766990291,
+        0.6251342642320086,
+        0.7446808510638298,
+        0.9633300297324083,
+        0.7887887887887888
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          335,
+          46,
+          79,
+          13,
+          3,
+          23
+        ],
+        [
+          37,
+          401,
+          7,
+          22,
+          5,
+          28
+        ],
+        [
+          68,
+          12,
+          291,
+          89,
+          7,
+          32
+        ],
+        [
+          16,
+          19,
+          51,
+          385,
+          8,
+          21
+        ],
+        [
+          6,
+          3,
+          1,
+          2,
+          486,
+          2
+        ],
+        [
+          30,
+          49,
+          3,
+          23,
+          0,
+          394
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_6_71",
+    "task": "6way",
+    "candidate": 6,
+    "seed": 71,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.768865629878681,
+      "accuracy": 0.7707707707707707,
+      "balanced_accuracy": 0.7707174348697393,
+      "recall": [
+        0.7374749498997996,
+        0.792,
+        0.6332665330661322,
+        0.69,
+        0.99,
+        0.781563126252505
+      ],
+      "f1": [
+        0.71875,
+        0.7659574468085106,
+        0.6673706441393875,
+        0.7202505219206681,
+        0.9639727361246349,
+        0.7768924302788844
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          368,
+          44,
+          37,
+          9,
+          3,
+          38
+        ],
+        [
+          43,
+          396,
+          7,
+          11,
+          8,
+          35
+        ],
+        [
+          69,
+          15,
+          316,
+          67,
+          6,
+          26
+        ],
+        [
+          18,
+          24,
+          82,
+          345,
+          15,
+          16
+        ],
+        [
+          1,
+          0,
+          1,
+          3,
+          495,
+          0
+        ],
+        [
+          26,
+          55,
+          5,
+          23,
+          0,
+          390
+        ]
+      ]
+    }
+  }
+]

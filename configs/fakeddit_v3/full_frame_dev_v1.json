@@ -1,0 +1,21 @@
+{
+  "version": "full-frame-dev-model-v1",
+  "reference_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "runtime": "artifacts/fakeddit_v3/assets/runtime-lock.json",
+  "selection_mode": "all_dev_model",
+  "samples_per_source_class": null,
+  "selection_salt": "full-frame-paired-v1",
+  "maximum_image_encodings": 1503,
+  "maximum_text_encodings": 0,
+  "reuse_sources": ["artifacts/fakeddit_v3/diagnostics/full_frame_pilot_v1", "artifacts/fakeddit_v3/diagnostics/full_frame_confirmation_v1"],
+  "batch_size": 2,
+  "view_size": 224,
+  "fill": [128, 128, 128],
+  "center_parity_per_class": 1,
+  "score_fusion": "arithmetic_mean_of_complete_classifier_logits",
+  "primary_rule_by_task_and_regime": {"zero_6way": "full_frame"},
+  "six_source": "artifacts/fakeddit_v3/classifiers/semantic_covariance_v1",
+  "two_source": "artifacts/fakeddit_v3/diagnostics/two_tasks_v1",
+  "test_enabled": false,
+  "note": "Full1497 dev_model evaluation after60+120 screening. Reuse180 view features; no backbone training, text re-encoding, prompt/threshold tuning or test access. Primary zero6 full-frame fixed before run; other variants controls."
+}

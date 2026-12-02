@@ -1,0 +1,19 @@
+{
+  "version": "frozen-feature-adapter-cosine-v1",
+  "reference_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "base_source": "results/few_shot/learned_relation/dev_n1497/relation_learning_v1",
+  "tasks": ["2way", "6way"],
+  "seeds": [11, 23, 37, 53, 71],
+  "quota": 64,
+  "modes": ["additive_cosine", "product_linear", "product_cosine", "frozen_adapter_product_cosine"],
+  "rank": 8,
+  "epochs": 120,
+  "lr": 0.001,
+  "weight_decay": [0.01, 0.1],
+  "scale": 30,
+  "maximum_parameters": 60000,
+  "bootstrap_repeats": 200,
+  "test_enabled": false,
+  "promotion": {"minimum_mean_gain": 0.01, "required_seed_wins": 4, "maximum_recall_drop": 0.03},
+  "note": "Exploratory few-shot transfer, NOT original MemeCLIP reproduction or zero-shot. Fixed uniform fusion; no learned gate. Rank8 zero-up residual adapters, alpha .2, dropout .1. Image/title cosine heads initialized with native prompt anchors; product head seeded random in its own space. Same support/seed as frozen semantic-covariance reference. Additive control uses all parameters but no cross-input interaction. Frozen-adapter control has fewer trainable parameters, reported explicitly. No raw images, new encoding, weights, test, calibration or computed explanation interventions. No automatic promotion."
+}

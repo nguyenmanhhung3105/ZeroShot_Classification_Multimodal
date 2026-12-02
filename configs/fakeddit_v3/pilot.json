@@ -1,0 +1,13 @@
+{
+  "version": "fakeddit-v3.0-draft1",
+  "synthetic": false,
+  "quota": 64,
+  "seeds": [11, 23, 37, 53, 71],
+  "epochs": 200,
+  "batch_size": 64,
+  "learning_rates": [0.001, 0.003],
+  "weight_decays": [0.0001, 0.001, 0.01],
+  "backbone": "MetaCLIP2 Worldwide ViT-H/14 QuickGELU 224",
+  "tokenizer": "facebook/xlm-v-base",
+  "test_enabled": false
+}

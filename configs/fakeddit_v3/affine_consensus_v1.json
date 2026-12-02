@@ -1,0 +1,13 @@
+{
+  "version": "same-support-affine-consensus-v1",
+  "reference_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "base_source": "artifacts/fakeddit_v3/diagnostics/block_regularization_v1",
+  "prior_source": "artifacts/fakeddit_v3/diagnostics/prompt_prior_v1",
+  "covariance_source": "artifacts/fakeddit_v3/diagnostics/shared_covariance_v1",
+  "secondary": ["coordinate_std", "shared_covariance"],
+  "weights": [0.1, 0.25, 0.5],
+  "quota": 64,
+  "seeds": [11, 23, 37, 53, 71],
+  "test_enabled": false,
+  "note": "Same384 support labels for every component, one frozen backbone. Fit-time coefficient averaging folds to one affine three-branch classifier, no inference ensemble overhead. Scale alignment uses support scores only. Six explicit exploratory configurations."
+}

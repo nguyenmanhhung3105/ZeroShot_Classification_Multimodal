@@ -1,0 +1,12 @@
+{
+  "version": "binary-with-declared-taxonomy-auxiliary-v1",
+  "reference_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "source": "artifacts/fakeddit_v3/diagnostics/two_tasks_v1",
+  "C": [1, 10],
+  "auxiliary": [0.25, 1, 4],
+  "modes": ["source_taxonomy", "shuffled_fake_subtype_control"],
+  "shuffle_seed": 433,
+  "seeds": [11, 23, 37, 53, 71],
+  "test_enabled": false,
+  "note": "Independent2way loss plus class-balanced six-way auxiliary loss on the SAME128 support IDs. Uses stronger existing fine-grained annotation than binary-only baselines; explicitly a different supervision protocol, not more samples. Real+five fake experts pooled to2 logits, no cascade. Matched capacity/control shuffles fake subtype targets within support. Six configs per mode. No dev labels in fitting."
+}

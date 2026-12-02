@@ -1,0 +1,51 @@
+{
+  "old_files_unchanged": 25,
+  "chapters": 6,
+  "pdf_pages": 36,
+  "bibliography_entries": 9,
+  "tables": 10,
+  "figure_environments": 9,
+  "images": 10,
+  "checked_confusion_matrices": 148,
+  "three_compile_passes": "PASS",
+  "refs_and_citations": "PASS",
+  "zip_integrity": "PASS",
+  "cohort_id_parity": "1497 IDs match both legacy DCLIP and class-name controls",
+  "minor_layout_warnings": [
+    "Underfull \\hbox (badness 1715) in paragraph at lines 328--329",
+    "Underfull \\hbox (badness 1308) in paragraph at lines 328--329"
+  ],
+  "pdf": "/Users/hung/Documents/MyProject/Python/DA_CNTT/vlm-zeroshot-content-classification/52300102_52300107_DACNTT_V3_20261202.pdf",
+  "zip": "/Users/hung/Documents/MyProject/Python/DA_CNTT/vlm-zeroshot-content-classification/52300102_52300107_DACNTT_V3_20261202.zip",
+  "additional_illustrations": [
+    "Sơ đồ kiến trúc v3: proxy, memory, contextual và head few-shot",
+    "Ảnh giao diện demo hiện tại nếu bổ sung phần demo"
+  ],
+  "self_evaluation": {
+    "accuracy": {
+      "score": 4,
+      "evidence": "148 confusion matrices independently recalculated; 1497 cohort ID parity; validation selection explicitly disclosed",
+      "improvement": "No independent test performance inferred from development results"
+    },
+    "completeness": {
+      "score": 4,
+      "evidence": "Six chapters, new contents/lists/references, preserved old hashes, PDF and flat Overleaf ZIP",
+      "improvement": "New architecture and demo screenshots identified separately, not fabricated"
+    },
+    "clarity": {
+      "score": 4,
+      "evidence": "Dataset roles, metrics, seed variation, adapted methods, per-class trade-offs explained; confusion plot enlarged",
+      "improvement": "English method names remain where matching code matters"
+    },
+    "actionability": {
+      "score": 4,
+      "evidence": "ZIP contains exactly main.tex and ten used images; PDF compiled in three passes",
+      "improvement": "Overleaf compiler must be XeLaTeX"
+    },
+    "conciseness": {
+      "score": 4,
+      "evidence": "36 pages including two covers, front matter and bibliography; no appendix or unfinished-work section",
+      "improvement": "Some supervision-scope explanation repeated at conclusion for correct interpretation"
+    }
+  }
+}

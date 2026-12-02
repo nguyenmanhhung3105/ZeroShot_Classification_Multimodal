@@ -1,0 +1,430 @@
+{
+  "version": "fakeddit-two-independent-tasks-v1",
+  "task2": {
+    "best_by_method": {
+      "image": {
+        "method": "image",
+        "C": 10,
+        "macro_f1_mean": 0.648699763070782,
+        "macro_f1_std": 0.018431292886961843,
+        "accuracy_mean": 0.7305277221108885,
+        "balanced_accuracy_mean": 0.73647281433426,
+        "recall_mean": [
+          0.7453815261044177,
+          0.7275641025641025
+        ],
+        "keys": [
+          "image_C10_seed11",
+          "image_C10_seed23",
+          "image_C10_seed37",
+          "image_C10_seed53",
+          "image_C10_seed71"
+        ]
+      },
+      "title": {
+        "method": "title",
+        "C": 1,
+        "macro_f1_mean": 0.6796996331478187,
+        "macro_f1_std": 0.0177052726025281,
+        "accuracy_mean": 0.756312625250501,
+        "balanced_accuracy_mean": 0.7747625115848007,
+        "recall_mean": [
+          0.8024096385542169,
+          0.7471153846153846
+        ],
+        "keys": [
+          "title_C1_seed11",
+          "title_C1_seed23",
+          "title_C1_seed37",
+          "title_C1_seed53",
+          "title_C1_seed71"
+        ]
+      },
+      "vt_raw": {
+        "method": "vt_raw",
+        "C": 1,
+        "macro_f1_mean": 0.6931064286788571,
+        "macro_f1_std": 0.012004223991251775,
+        "accuracy_mean": 0.7655310621242485,
+        "balanced_accuracy_mean": 0.7954008341056534,
+        "recall_mean": [
+          0.8401606425702811,
+          0.7506410256410257
+        ],
+        "keys": [
+          "vt_raw_C1_seed11",
+          "vt_raw_C1_seed23",
+          "vt_raw_C1_seed37",
+          "vt_raw_C1_seed53",
+          "vt_raw_C1_seed71"
+        ]
+      },
+      "vtr_raw": {
+        "method": "vtr_raw",
+        "C": 10,
+        "macro_f1_mean": 0.7109115553857134,
+        "macro_f1_std": 0.0120123603106158,
+        "accuracy_mean": 0.7850367401469607,
+        "balanced_accuracy_mean": 0.8058136391720728,
+        "recall_mean": [
+          0.8369477911646586,
+          0.7746794871794872
+        ],
+        "keys": [
+          "vtr_raw_C10_seed11",
+          "vtr_raw_C10_seed23",
+          "vtr_raw_C10_seed37",
+          "vtr_raw_C10_seed53",
+          "vtr_raw_C10_seed71"
+        ]
+      },
+      "vtr_block": {
+        "method": "vtr_block",
+        "C": 100,
+        "macro_f1_mean": 0.7217836676276143,
+        "macro_f1_std": 0.019352742097636235,
+        "accuracy_mean": 0.7950567802271209,
+        "balanced_accuracy_mean": 0.8150380367624344,
+        "recall_mean": [
+          0.8449799196787147,
+          0.7850961538461538
+        ],
+        "keys": [
+          "vtr_block_C100_seed11",
+          "vtr_block_C100_seed23",
+          "vtr_block_C100_seed37",
+          "vtr_block_C100_seed53",
+          "vtr_block_C100_seed71"
+        ]
+      },
+      "semantic_covariance": {
+        "method": "semantic_covariance",
+        "C": 1,
+        "macro_f1_mean": 0.7296026128832109,
+        "macro_f1_std": 0.022520525048963534,
+        "accuracy_mean": 0.8010688042752172,
+        "balanced_accuracy_mean": 0.8244304139635463,
+        "recall_mean": [
+          0.8594377510040161,
+          0.7894230769230769
+        ],
+        "keys": [
+          "semantic_covariance_C1_seed11",
+          "semantic_covariance_C1_seed23",
+          "semantic_covariance_C1_seed37",
+          "semantic_covariance_C1_seed53",
+          "semantic_covariance_C1_seed71"
+        ]
+      }
+    },
+    "selected": {
+      "method": "semantic_covariance",
+      "C": 1,
+      "macro_f1_mean": 0.7296026128832109,
+      "macro_f1_std": 0.022520525048963534,
+      "accuracy_mean": 0.8010688042752172,
+      "balanced_accuracy_mean": 0.8244304139635463,
+      "recall_mean": [
+        0.8594377510040161,
+        0.7894230769230769
+      ],
+      "keys": [
+        "semantic_covariance_C1_seed11",
+        "semantic_covariance_C1_seed23",
+        "semantic_covariance_C1_seed37",
+        "semantic_covariance_C1_seed53",
+        "semantic_covariance_C1_seed71"
+      ]
+    },
+    "zero_shot": {
+      "grouped_image_prototype": {
+        "label_order": [
+          "Real",
+          "Fake"
+        ],
+        "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+        "macro_f1": 0.5908782891639102,
+        "accuracy": 0.7227788911155645,
+        "balanced_accuracy": 0.6199509576768614,
+        "recall": [
+          0.46586345381526106,
+          0.7740384615384616
+        ],
+        "f1": [
+          0.35857805255023184,
+          0.8231785257775884
+        ],
+        "support": [
+          249,
+          1248
+        ],
+        "confusion": [
+          [
+            116,
+            133
+          ],
+          [
+            282,
+            966
+          ]
+        ],
+        "task": "2way"
+      },
+      "grouped_title_prototype": {
+        "label_order": [
+          "Real",
+          "Fake"
+        ],
+        "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+        "macro_f1": 0.47134620116063464,
+        "accuracy": 0.6960587842351369,
+        "balanced_accuracy": 0.4705118551127587,
+        "recall": [
+          0.13253012048192772,
+          0.8084935897435898
+        ],
+        "f1": [
+          0.12667946257197696,
+          0.8160129397492923
+        ],
+        "support": [
+          249,
+          1248
+        ],
+        "confusion": [
+          [
+            33,
+            216
+          ],
+          [
+            239,
+            1009
+          ]
+        ],
+        "task": "2way"
+      },
+      "grouped_weighted_vt": {
+        "label_order": [
+          "Real",
+          "Fake"
+        ],
+        "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+        "macro_f1": 0.5887100496515163,
+        "accuracy": 0.749498997995992,
+        "balanced_accuracy": 0.5990066033364225,
+        "recall": [
+          0.37349397590361444,
+          0.8245192307692307
+        ],
+        "f1": [
+          0.3315508021390374,
+          0.8458692971639951
+        ],
+        "support": [
+          249,
+          1248
+        ],
+        "confusion": [
+          [
+            93,
+            156
+          ],
+          [
+            219,
+            1029
+          ]
+        ],
+        "task": "2way"
+      }
+    },
+    "support_per_binary_class": 64,
+    "total_support": 128,
+    "label_order": [
+      "Real",
+      "Fake"
+    ],
+    "confidence_status": "not_calibrated_for_new_task",
+    "evidence_status": "not_computed"
+  },
+  "task6": {
+    "source": "artifacts/fakeddit_v3/classifiers/semantic_covariance_v1",
+    "macro_f1_mean": 0.7618915207776757,
+    "macro_f1_std": 0.007833843274672923,
+    "support_per_six_way_class": 64,
+    "total_support": 384
+  },
+  "derived_binary_from_six_way": {
+    "runs": {
+      "11": {
+        "label_order": [
+          "Real",
+          "Fake"
+        ],
+        "mapping": "0=Real;1,2,3,4,5=Fake",
+        "macro_f1": 0.7879576702256246,
+        "accuracy": 0.8797595190380761,
+        "balanced_accuracy": 0.7944711538461539,
+        "recall": [
+          0.6666666666666666,
+          0.9222756410256411
+        ],
+        "f1": [
+          0.6484375,
+          0.927477840451249
+        ],
+        "support": [
+          249,
+          1248
+        ],
+        "confusion": [
+          [
+            166,
+            83
+          ],
+          [
+            97,
+            1151
+          ]
+        ]
+      },
+      "23": {
+        "label_order": [
+          "Real",
+          "Fake"
+        ],
+        "mapping": "0=Real;1,2,3,4,5=Fake",
+        "macro_f1": 0.8055979627647107,
+        "accuracy": 0.8904475617902472,
+        "balanced_accuracy": 0.8105257568736485,
+        "recall": [
+          0.6907630522088354,
+          0.9302884615384616
+        ],
+        "f1": [
+          0.6771653543307087,
+          0.9340305711987128
+        ],
+        "support": [
+          249,
+          1248
+        ],
+        "confusion": [
+          [
+            172,
+            77
+          ],
+          [
+            87,
+            1161
+          ]
+        ]
+      },
+      "37": {
+        "label_order": [
+          "Real",
+          "Fake"
+        ],
+        "mapping": "0=Real;1,2,3,4,5=Fake",
+        "macro_f1": 0.8050444382013728,
+        "accuracy": 0.8937875751503006,
+        "balanced_accuracy": 0.7996698331788693,
+        "recall": [
+          0.6586345381526104,
+          0.9407051282051282
+        ],
+        "f1": [
+          0.6735112936344969,
+          0.9365775827682489
+        ],
+        "support": [
+          249,
+          1248
+        ],
+        "confusion": [
+          [
+            164,
+            85
+          ],
+          [
+            74,
+            1174
+          ]
+        ]
+      },
+      "53": {
+        "label_order": [
+          "Real",
+          "Fake"
+        ],
+        "mapping": "0=Real;1,2,3,4,5=Fake",
+        "macro_f1": 0.8106333279120144,
+        "accuracy": 0.8924515698062793,
+        "balanced_accuracy": 0.8181572443620637,
+        "recall": [
+          0.7068273092369478,
+          0.9294871794871795
+        ],
+        "f1": [
+          0.6861598440545809,
+          0.9351068117694478
+        ],
+        "support": [
+          249,
+          1248
+        ],
+        "confusion": [
+          [
+            176,
+            73
+          ],
+          [
+            88,
+            1160
+          ]
+        ]
+      },
+      "71": {
+        "label_order": [
+          "Real",
+          "Fake"
+        ],
+        "mapping": "0=Real;1,2,3,4,5=Fake",
+        "macro_f1": 0.8301085131521672,
+        "accuracy": 0.9024716098864396,
+        "balanced_accuracy": 0.8418481618782824,
+        "recall": [
+          0.751004016064257,
+          0.9326923076923077
+        ],
+        "f1": [
+          0.7192307692307692,
+          0.9409862570735651
+        ],
+        "support": [
+          249,
+          1248
+        ],
+        "confusion": [
+          [
+            187,
+            62
+          ],
+          [
+            84,
+            1164
+          ]
+        ]
+      }
+    },
+    "independent_task2": false,
+    "macro_f1_mean": 0.807868382451178
+  },
+  "task2_query_distribution": [
+    249,
+    1248
+  ],
+  "test_opened": false,
+  "independent_superiority": false,
+  "note": "2way and6way differ in task and total label budget; no cross-task ranking. Binary six-way collapse is only a reference. Same dev was used adaptively before this protocol.",
+  "six_way_serving_verified": true
+}

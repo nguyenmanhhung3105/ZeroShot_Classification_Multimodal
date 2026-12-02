@@ -1,0 +1,25 @@
+{
+  "passes": [
+    {
+      "pass": 1,
+      "exit": 0,
+      "seconds": 1.55
+    },
+    {
+      "pass": 2,
+      "exit": 0,
+      "seconds": 1.51
+    },
+    {
+      "pass": 3,
+      "exit": 0,
+      "seconds": 1.48
+    }
+  ],
+  "warnings": [
+    "Underfull \\hbox (badness 1715) in paragraph at lines 328--329",
+    "Underfull \\hbox (badness 1308) in paragraph at lines 328--329",
+    "Output written on /private/var/folders/6m/m878x22d25qdwy8rwtrls8_40000gn/T/vlm-"
+  ],
+  "build_directory": "/private/var/folders/6m/m878x22d25qdwy8rwtrls8_40000gn/T/vlm-new-report-build-jqe4h3re"
+}

@@ -1,0 +1,12 @@
+{
+  "version": "support-shared-covariance-v1",
+  "base_source": "artifacts/fakeddit_v3/diagnostics/block_regularization_v1",
+  "reference_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "methods": ["raw", "block_rms_relation_half"],
+  "shrinkage": [0.01, 0.03, 0.1, 0.3, 0.7, 1.0],
+  "blend_weight": 0.25,
+  "quota": 64,
+  "seeds": [11, 23, 37, 53, 71],
+  "test_enabled": false,
+  "note": "Shared covariance and scaling fit support only. Standalone and fixed0.25 blend controls. Same six-way linear inference capacity after folding; no additional classifier labels."
+}

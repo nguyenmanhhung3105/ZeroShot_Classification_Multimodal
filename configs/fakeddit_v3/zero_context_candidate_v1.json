@@ -1,0 +1,33 @@
+{
+  "version": "zero_context_candidate_v1",
+  "status": "exploratory_context_dependent_not_default",
+  "regime": "transductive_zero_shot",
+  "human_task_labels_used_for_fit": 0,
+  "test_opened": false,
+  "grouping_seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "warning": "Batch-dependent; single-pair fallback is not the benchmarked contextual method. Dev repeatedly reused; independent test not opened.",
+  "tasks": {
+    "2way": {
+      "prototype_state": "results/zero_shot/pipeline_search/dev_n2997/context_geometry_v1/states/2way_paired_batch150_k3_seed11.npz",
+      "prototype_state_sha256": "7c3e32df351fb418264ea2799cea560c0cc8bb504b67854d6d94295839365b52",
+      "prompt_prototypes": "artifacts/fakeddit_v3/diagnostics/observable_style_rewrite_v1/prototypes",
+      "prompt_prototypes_sha256": "3ac33a0c62fcefaa31c967e2c030b9991d2ee61a3302661daec3a60c354fbeae",
+      "batch_size": 150,
+      "likelihood_temperature": 50
+    },
+    "6way": {
+      "prototype_state": "results/zero_shot/pipeline_search/dev_n2997/repaired_stata_v1/states/6way_reference_centroid_11.npz",
+      "prototype_state_sha256": "788c3b1c94ed8b2e398f4f1e3866e4ff6b589a4e7cdfb434fb291397104524a6",
+      "prior_config": "configs/fakeddit_v3/zero_candidate_v4.json",
+      "prior_config_sha256": "456537d37f3016a463dd478b7c4520e493de93bd1d832f692bdab29dc38f8191",
+      "batch_size": 75,
+      "likelihood_temperature": 25
+    }
+  }
+}

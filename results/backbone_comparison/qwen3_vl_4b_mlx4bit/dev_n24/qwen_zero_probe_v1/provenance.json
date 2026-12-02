@@ -1,0 +1,10 @@
+{
+  "prepared": "artifacts/fakeddit_v3/prepared/qwen_zero_probe_v1",
+  "source": "artifacts/fakeddit_v3/diagnostics/qwen_zero_probe_v1_retry5",
+  "baseline": "artifacts/fakeddit_v3/diagnostics/full_frame_dev_v1",
+  "cohort": "ff8752e7e7ed2bda15af81a3095db92989202f0cfc793edcb86f067b15e09c56",
+  "model_revision": "2fd8dacbdb8f1e54b8c005f081ec5bf79c56376b",
+  "test_opened": false,
+  "full_cohort_result": false,
+  "note": "24-sample adaptive dev micro-pilot; conditional label scores uncalibrated; no full-cohort superiority claim"
+}

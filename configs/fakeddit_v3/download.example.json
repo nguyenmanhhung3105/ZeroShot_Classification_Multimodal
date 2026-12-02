@@ -1,0 +1,19 @@
+{
+  "version": "fakeddit_min5_download_v1",
+  "min_words": 5,
+  "text_field": "clean_title",
+  "sources": {
+    "train": "data/sources/fakeddit_v3/annotations/multimodal_train.tsv",
+    "dev": "data/sources/fakeddit_v3/annotations/multimodal_validate.tsv",
+    "test": "data/sources/fakeddit_v3/annotations/multimodal_test_public.tsv"
+  },
+  "workers": 16,
+  "attempts": 3,
+  "reserve_bytes": 10737418240,
+  "timeout_seconds": 15,
+  "max_image_bytes": 33554432,
+  "max_image_pixels": 50000000,
+  "replacement_policy": "exact_source_url_only",
+  "reuse_receipts": [],
+  "word_rule": "english_words_v2"
+}

@@ -1,0 +1,164 @@
+{
+  "version": "relation-phrase-pilot-v1",
+  "test_enabled": false,
+  "maximum_text_encodings": 20,
+  "image_encodings": 0,
+  "global_fraction": 0.5,
+  "relation_weight": 0.25,
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "samples": [
+    {
+      "id": "8klg54",
+      "text": "more than million cats saved by cutting euthanasia rates",
+      "language": "en",
+      "spans": [
+        [
+          0,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          32,
+          56
+        ]
+      ],
+      "protected_spans": [],
+      "segmentation": "assistant_reviewed_offsets_v1"
+    },
+    {
+      "id": "ax7nwq",
+      "text": "modernday caligula orders everything bagel",
+      "language": "en",
+      "spans": [
+        [
+          0,
+          18
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          26,
+          42
+        ]
+      ],
+      "protected_spans": [
+        [
+          10,
+          18
+        ]
+      ],
+      "segmentation": "assistant_reviewed_offsets_v1"
+    },
+    {
+      "id": "8b6lia",
+      "text": "disorienting view into a long forgotten mine",
+      "language": "en",
+      "spans": [
+        [
+          0,
+          17
+        ],
+        [
+          25,
+          44
+        ]
+      ],
+      "protected_spans": [],
+      "segmentation": "assistant_reviewed_offsets_v1"
+    },
+    {
+      "id": "3umnoi",
+      "text": "mrw someone refers to me on fb and i feel like fiona from shrek",
+      "language": "en",
+      "spans": [
+        [
+          4,
+          30
+        ],
+        [
+          35,
+          63
+        ]
+      ],
+      "protected_spans": [
+        [
+          47,
+          63
+        ]
+      ],
+      "segmentation": "assistant_reviewed_offsets_v1"
+    },
+    {
+      "id": "enlk6rj",
+      "text": "raiders of the lost beer",
+      "language": "en",
+      "spans": [
+        [
+          0,
+          19
+        ],
+        [
+          20,
+          24
+        ]
+      ],
+      "protected_spans": [
+        [
+          0,
+          19
+        ]
+      ],
+      "segmentation": "assistant_reviewed_offsets_v1"
+    },
+    {
+      "id": "bi8yig",
+      "text": "such people have no place in our life ussr s",
+      "language": "en",
+      "spans": [
+        [
+          0,
+          11
+        ],
+        [
+          12,
+          37
+        ],
+        [
+          38,
+          44
+        ]
+      ],
+      "protected_spans": [
+        [
+          17,
+          19
+        ],
+        [
+          38,
+          44
+        ]
+      ],
+      "segmentation": "assistant_reviewed_offsets_v1"
+    }
+  ],
+  "source": "six prior-exposed engineering samples; manual spans not automatic multilingual segmentation",
+  "feature_order": [
+    "mean_best",
+    "min_best",
+    "std_best",
+    "mean_local_minus_global",
+    "mean_region_selectivity",
+    "mean_global"
+  ]
+}

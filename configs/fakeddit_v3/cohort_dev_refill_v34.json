@@ -1,0 +1,9 @@
+{
+  "parent": "data/sources/fakeddit_v3/balanced_ctx77_quality_v33",
+  "parent_fingerprint": "ff8752e7e7ed2bda15af81a3095db92989202f0cfc793edcb86f067b15e09c56",
+  "candidate_source": "data/sources/fakeddit_v3/balanced500_ctx77_v32",
+  "candidate_plan_fingerprint": "034294798acc99108d8e320ecb63d383e8fe27993bc6c3761b92aeb8721d1065",
+  "max_attempts_per_class": 12,
+  "reserve_bytes": 5368709120,
+  "cohort": "fakeddit_balanced_ctx77_quality_dev3000_v3.4"
+}

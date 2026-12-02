@@ -1,0 +1,920 @@
+[
+  {
+    "kind": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 1698,
+    "fill": "EFF4F7",
+    "stroke": null
+  },
+  {
+    "kind": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 326,
+    "fill": "102B46",
+    "stroke": null
+  },
+  {
+    "kind": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 326,
+    "fill": "53DFD1",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 48,
+    "y": 48,
+    "s": "DỰ ÁN CÔNG NGHỆ THÔNG TIN  /  2026",
+    "size": 20,
+    "color": "53DFD1",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 850,
+    "y": 42,
+    "s": "ĐẠI HỌC TÔN ĐỨC THẮNG",
+    "size": 18,
+    "color": "FFFFFF",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 850,
+    "y": 70,
+    "s": "KHOA CÔNG NGHỆ THÔNG TIN",
+    "size": 16,
+    "color": "B5C9D9",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 48,
+    "y": 112,
+    "s": "Phân loại nội dung ảnh–tiêu đề",
+    "size": 46,
+    "color": "FFFFFF",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 48,
+    "y": 168,
+    "s": "bằng mô hình thị giác–ngôn ngữ",
+    "size": 46,
+    "color": "FFFFFF",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 50,
+    "y": 215,
+    "s": "Zero-Shot Multi-Modal Content Classification",
+    "size": 21,
+    "color": "B5C9D9",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 50,
+    "y": 243,
+    "s": "Using Pre-Trained Vision–Language Models",
+    "size": 21,
+    "color": "B5C9D9",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 50,
+    "y": 286,
+    "s": "SV: [Họ và tên]  ·  MSSV: [Mã số]  ·  GVHD: [Học hàm, họ và tên]",
+    "size": 21,
+    "color": "FFFFFF",
+    "bold": false
+  },
+  {
+    "kind": "rect",
+    "x": 48,
+    "y": 347,
+    "w": 1104,
+    "h": 105,
+    "fill": "007F86",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 70,
+    "y": 381,
+    "s": "KẾT QUẢ NỔI BẬT · SÁU LỚP",
+    "size": 18,
+    "color": "FFFFFF",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 70,
+    "y": 427,
+    "s": "+6,78 điểm Macro-F1",
+    "size": 35,
+    "color": "FFFFFF",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 650,
+    "y": 388,
+    "s": "Thích nghi từ 2.999 cặp tham chiếu không nhãn.",
+    "size": 20,
+    "color": "FFFFFF",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 650,
+    "y": 418,
+    "s": "Đánh giá trên 2.997 mẫu dev; chưa mở test.",
+    "size": 20,
+    "color": "FFFFFF",
+    "bold": false
+  },
+  {
+    "kind": "rect",
+    "x": 48,
+    "y": 474,
+    "w": 540,
+    "h": 216,
+    "fill": "FFFFFF",
+    "stroke": null
+  },
+  {
+    "kind": "rect",
+    "x": 610,
+    "y": 474,
+    "w": 542,
+    "h": 216,
+    "fill": "FFFFFF",
+    "stroke": null
+  },
+  {
+    "kind": "rect",
+    "x": 68,
+    "y": 494,
+    "w": 35,
+    "h": 35,
+    "fill": "007F86",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 77,
+    "y": 519,
+    "s": "1",
+    "size": 21,
+    "color": "FFFFFF",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 116,
+    "y": 520,
+    "s": "BÀI TOÁN & MỤC TIÊU",
+    "size": 25,
+    "color": "17324A",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 68,
+    "y": 555,
+    "s": "Kết hợp ảnh và tiêu đề để phân loại nội dung.",
+    "size": 20,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 68,
+    "y": 584,
+    "s": "Zero-shot: không dùng nhãn thật để fit bộ phân loại.",
+    "size": 20,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 68,
+    "y": 613,
+    "s": "Khảo sát khả năng cải thiện bằng tham chiếu",
+    "size": 20,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 68,
+    "y": 642,
+    "s": "không nhãn và phần mở rộng few-shot.",
+    "size": 20,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "rect",
+    "x": 630,
+    "y": 494,
+    "w": 35,
+    "h": 35,
+    "fill": "007F86",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 639,
+    "y": 519,
+    "s": "2",
+    "size": 21,
+    "color": "FFFFFF",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 678,
+    "y": 520,
+    "s": "DỮ LIỆU & THIẾT LẬP",
+    "size": 25,
+    "color": "17324A",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 630,
+    "y": 555,
+    "s": "Fakeddit · MetaCLIP2 Worldwide đóng băng.",
+    "size": 20,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 630,
+    "y": 584,
+    "s": "Hai task độc lập: Real/Fake và sáu loại nội dung.",
+    "size": 20,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 630,
+    "y": 613,
+    "s": "Thước đo chính: Macro-F1; đối chiếu cùng tập dev.",
+    "size": 20,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 630,
+    "y": 642,
+    "s": "Giữ test đóng trong quá trình lựa chọn phương án.",
+    "size": 20,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "rect",
+    "x": 48,
+    "y": 712,
+    "w": 1104,
+    "h": 318,
+    "fill": "FFFFFF",
+    "stroke": null
+  },
+  {
+    "kind": "rect",
+    "x": 68,
+    "y": 732,
+    "w": 35,
+    "h": 35,
+    "fill": "007F86",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 77,
+    "y": 757,
+    "s": "3",
+    "size": 21,
+    "color": "FFFFFF",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 116,
+    "y": 758,
+    "s": "PHƯƠNG PHÁP ZERO-SHOT",
+    "size": 25,
+    "color": "17324A",
+    "bold": true
+  },
+  {
+    "kind": "rect",
+    "x": 70,
+    "y": 794,
+    "w": 230,
+    "h": 82,
+    "fill": "E7F4F3",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 85,
+    "y": 824,
+    "s": "Ảnh + tiêu đề",
+    "size": 21,
+    "color": "007F86",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 85,
+    "y": 853,
+    "s": "Hai encoder đóng băng",
+    "size": 18,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 310,
+    "y": 844,
+    "s": "→",
+    "size": 31,
+    "color": "007F86",
+    "bold": true
+  },
+  {
+    "kind": "rect",
+    "x": 350,
+    "y": 794,
+    "w": 245,
+    "h": 82,
+    "fill": "E7F4F3",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 365,
+    "y": 824,
+    "s": "Mô tả sáu lớp",
+    "size": 21,
+    "color": "007F86",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 365,
+    "y": 853,
+    "s": "Tạo điểm và nhãn giả",
+    "size": 18,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 607,
+    "y": 844,
+    "s": "→",
+    "size": 31,
+    "color": "007F86",
+    "bold": true
+  },
+  {
+    "kind": "rect",
+    "x": 650,
+    "y": 794,
+    "w": 235,
+    "h": 82,
+    "fill": "E7F4F3",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 665,
+    "y": 824,
+    "s": "Proxy + memory",
+    "size": 21,
+    "color": "007F86",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 665,
+    "y": 853,
+    "s": "Tham chiếu không nhãn",
+    "size": 18,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 897,
+    "y": 844,
+    "s": "→",
+    "size": 31,
+    "color": "007F86",
+    "bold": true
+  },
+  {
+    "kind": "rect",
+    "x": 940,
+    "y": 794,
+    "w": 190,
+    "h": 82,
+    "fill": "E7F4F3",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 955,
+    "y": 824,
+    "s": "Phân loại",
+    "size": 21,
+    "color": "007F86",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 955,
+    "y": 853,
+    "s": "Điểm theo lớp",
+    "size": 18,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 72,
+    "y": 916,
+    "s": "Sáu lớp: proxy thích nghi + bộ nhớ 50 cặp/lớp; kết hợp với điểm prompt gốc.",
+    "size": 20,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 72,
+    "y": 945,
+    "s": "Hai lớp: scorer riêng + StatA không nhãn theo batch; không suy từ argmax sáu lớp.",
+    "size": 20,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "rect",
+    "x": 70,
+    "y": 975,
+    "w": 1060,
+    "h": 34,
+    "fill": "F0F5F7",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 82,
+    "y": 999,
+    "s": "Không dùng nhãn thật trong bước thích nghi; cohort tham chiếu được lấy quota theo nhãn từ trước.",
+    "size": 17,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "rect",
+    "x": 48,
+    "y": 1052,
+    "w": 1104,
+    "h": 292,
+    "fill": "FFFFFF",
+    "stroke": null
+  },
+  {
+    "kind": "rect",
+    "x": 68,
+    "y": 1072,
+    "w": 35,
+    "h": 35,
+    "fill": "007F86",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 77,
+    "y": 1097,
+    "s": "4",
+    "size": 21,
+    "color": "FFFFFF",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 116,
+    "y": 1098,
+    "s": "KẾT QUẢ THỰC NGHIỆM",
+    "size": 25,
+    "color": "17324A",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 760,
+    "y": 1098,
+    "s": "Macro-F1 (%) · dev · cao hơn tốt hơn",
+    "size": 18,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 70,
+    "y": 1154,
+    "s": "SÁU LỚP",
+    "size": 21,
+    "color": "17324A",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 70,
+    "y": 1203,
+    "s": "Baseline",
+    "size": 19,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "rect",
+    "x": 185,
+    "y": 1180,
+    "w": 300,
+    "h": 27,
+    "fill": "EDF2F5",
+    "stroke": null
+  },
+  {
+    "kind": "rect",
+    "x": 185,
+    "y": 1180,
+    "w": 133.36524171508077,
+    "h": 27,
+    "fill": "8FA3B5",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 495,
+    "y": 1203,
+    "s": "44,46",
+    "size": 23,
+    "color": "8FA3B5",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 70,
+    "y": 1246,
+    "s": "Cải thiện",
+    "size": 19,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "rect",
+    "x": 185,
+    "y": 1223,
+    "w": 300,
+    "h": 27,
+    "fill": "EDF2F5",
+    "stroke": null
+  },
+  {
+    "kind": "rect",
+    "x": 185,
+    "y": 1223,
+    "w": 153.70634753643563,
+    "h": 27,
+    "fill": "007F86",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 495,
+    "y": 1246,
+    "s": "51,24",
+    "size": 23,
+    "color": "007F86",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 70,
+    "y": 1290,
+    "s": "Proxy + memory · tham chiếu train",
+    "size": 18,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 70,
+    "y": 1320,
+    "s": "2.997 mẫu dev",
+    "size": 18,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 635,
+    "y": 1154,
+    "s": "HAI LỚP",
+    "size": 21,
+    "color": "17324A",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 635,
+    "y": 1203,
+    "s": "Baseline",
+    "size": 19,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "rect",
+    "x": 750,
+    "y": 1180,
+    "w": 300,
+    "h": 27,
+    "fill": "EDF2F5",
+    "stroke": null
+  },
+  {
+    "kind": "rect",
+    "x": 750,
+    "y": 1180,
+    "w": 169.9300286668315,
+    "h": 27,
+    "fill": "8FA3B5",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 1060,
+    "y": 1203,
+    "s": "56,64",
+    "size": 23,
+    "color": "8FA3B5",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 635,
+    "y": 1246,
+    "s": "Cải thiện",
+    "size": 19,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "rect",
+    "x": 750,
+    "y": 1223,
+    "w": 300,
+    "h": 27,
+    "fill": "EDF2F5",
+    "stroke": null
+  },
+  {
+    "kind": "rect",
+    "x": 750,
+    "y": 1223,
+    "w": 182.30974427820624,
+    "h": 27,
+    "fill": "007F86",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 1060,
+    "y": 1246,
+    "s": "60,77",
+    "size": 23,
+    "color": "007F86",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 635,
+    "y": 1290,
+    "s": "Prompt + StatA · batch query",
+    "size": 18,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 635,
+    "y": 1320,
+    "s": "60,77 ± 0,57 qua 5 seed chia batch",
+    "size": 18,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "rect",
+    "x": 48,
+    "y": 1366,
+    "w": 540,
+    "h": 186,
+    "fill": "FFFFFF",
+    "stroke": null
+  },
+  {
+    "kind": "rect",
+    "x": 610,
+    "y": 1366,
+    "w": 542,
+    "h": 186,
+    "fill": "FFFFFF",
+    "stroke": null
+  },
+  {
+    "kind": "rect",
+    "x": 68,
+    "y": 1386,
+    "w": 35,
+    "h": 35,
+    "fill": "007F86",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 77,
+    "y": 1411,
+    "s": "5",
+    "size": 21,
+    "color": "FFFFFF",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 116,
+    "y": 1412,
+    "s": "MỞ RỘNG FEW-SHOT",
+    "size": 25,
+    "color": "17324A",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 68,
+    "y": 1461,
+    "s": "76,19 ± 0,78%",
+    "size": 36,
+    "color": "B9751A",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 68,
+    "y": 1497,
+    "s": "Macro-F1 sáu lớp · 64 mẫu có nhãn/lớp · 5 seed.",
+    "size": 18,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 68,
+    "y": 1523,
+    "s": "1.497 mẫu dev; phương pháp và tập đánh giá riêng.",
+    "size": 18,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "rect",
+    "x": 630,
+    "y": 1386,
+    "w": 35,
+    "h": 35,
+    "fill": "007F86",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 639,
+    "y": 1411,
+    "s": "6",
+    "size": 21,
+    "color": "FFFFFF",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 678,
+    "y": 1412,
+    "s": "KẾT LUẬN & GIỚI HẠN",
+    "size": 25,
+    "color": "17324A",
+    "bold": true
+  },
+  {
+    "kind": "text",
+    "x": 630,
+    "y": 1447,
+    "s": "Tham chiếu không nhãn giúp tăng Macro-F1 dev.",
+    "size": 18,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 630,
+    "y": 1473,
+    "s": "Chưa chứng minh khả năng xác minh sự thật.",
+    "size": 18,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 630,
+    "y": 1499,
+    "s": "Đã chọn nhiều lần trên dev; cần xác nhận độc lập.",
+    "size": 18,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 630,
+    "y": 1525,
+    "s": "Few-shot chưa kế thừa ứng viên zero-shot mới.",
+    "size": 18,
+    "color": "17324A",
+    "bold": false
+  },
+  {
+    "kind": "rect",
+    "x": 48,
+    "y": 1570,
+    "w": 1104,
+    "h": 84,
+    "fill": "102B46",
+    "stroke": null
+  },
+  {
+    "kind": "text",
+    "x": 67,
+    "y": 1597,
+    "s": "Nguồn: Fakeddit (Nakamura et al., 2020) · MetaCLIP 2 (Xu et al., 2025) · InMaP (Qian et al., 2023).",
+    "size": 17,
+    "color": "FFFFFF",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 67,
+    "y": 1623,
+    "s": "BẢN NHÁP 01 · Chờ thông tin tác giả, logo chuẩn, hình demo và liên kết QR. Số liệu: hồ sơ dự án 02/12/2026.",
+    "size": 17,
+    "color": "FFFFFF",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 48,
+    "y": 1680,
+    "s": "THIẾT KẾ A1 DỌC · 594 × 841 mm",
+    "size": 14,
+    "color": "50677B",
+    "bold": false
+  },
+  {
+    "kind": "text",
+    "x": 840,
+    "y": 1680,
+    "s": "BẢN DUYỆT NỘI DUNG · CHƯA CHỐT IN",
+    "size": 14,
+    "color": "50677B",
+    "bold": false
+  }
+]

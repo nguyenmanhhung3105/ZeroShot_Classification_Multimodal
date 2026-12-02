@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bounded balanced Fakeddit cohort manifest",
+  "type": "object",
+  "required": ["version", "cohort", "synthetic", "selection", "split_files", "ready", "context_audit", "study_ready", "test_evaluated", "cohort_fingerprint"],
+  "properties": {
+    "version": {"const": "fakeddit_balanced500_v3.1"},
+    "cohort": {"enum": ["fakeddit_balanced500_v3.1", "fakeddit_balanced500_ctx77_v3.2"]},
+    "synthetic": {"const": false},
+    "ready": {"const": true},
+    "study_ready": {"const": false},
+    "test_evaluated": {"const": false},
+    "selection": {
+      "type": "object",
+      "required": ["quota_per_class_per_split", "max_candidates_per_bucket", "sources", "fingerprint", "min_words", "text_field", "word_pattern", "replacement", "pixel_dedup_scope"],
+      "properties": {
+        "quota_per_class_per_split": {"type": "integer", "minimum": 1, "maximum": 500},
+        "max_candidates_per_bucket": {"type": "integer", "minimum": 1, "maximum": 1200},
+        "min_words": {"const": 5},
+        "text_field": {"const": "clean_title"},
+        "sources": {"type": "object", "required": ["train", "dev", "test"]}
+      }
+    },
+    "split_files": {"type": "object", "required": ["train", "dev", "test"]},
+    "context_audit": {
+      "oneOf": [
+        {"const": "not_computed"},
+        {"type": "object", "required": ["context_length", "tokenizer_files", "audit_sha256", "all_candidates_checked"], "properties": {"context_length": {"type": "integer", "minimum": 1}, "all_candidates_checked": {"const": true}}}
+      ]
+    },
+    "cohort_fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "version": "fakeddit-zs-v2",
+  "bank": "zeroshot_bank_v2.json",
+  "methods": [
+    "class_name",
+    "image",
+    "title",
+    "fixed_vt",
+    "fixed_vt_prob",
+    "fixed_vtr",
+    "fixed_vtr_prob",
+    "adaptive_vtr",
+    "relation_only",
+    "relation_abs_only",
+    "relation_product_only",
+    "relation_cosine_distance",
+    "shuffled_relation",
+    "random_prompt"
+  ],
+  "control_seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "routing_scale": 10.0,
+  "routing_floor": 0.1,
+  "query_role": "dev_model",
+  "test_enabled": false,
+  "selection": "posthoc_quality_revision_dev_only_no_automatic_selection",
+  "score_scale_note": "routing_scale is a fixed uncalibrated similarity scale, not fitted temperature; probabilities are not calibrated confidence.",
+  "expected_query_count": 1497,
+  "cohort_fingerprint": "ff8752e7e7ed2bda15af81a3095db92989202f0cfc793edcb86f067b15e09c56",
+  "study_revision": "quality-v33"
+}

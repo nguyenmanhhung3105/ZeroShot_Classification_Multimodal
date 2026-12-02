@@ -1,0 +1,19 @@
+{
+  "version": "fakeddit-zs-v4",
+  "bank": "zeroshot_bank_v2.json",
+  "methods": ["prototype_image", "prototype_vt", "weighted_vt", "weighted_vt_prob"],
+  "control_seeds": [11, 23, 37, 53, 71],
+  "routing_scale": 10.0,
+  "routing_floor": 0.1,
+  "fusion": {"image_scale": 10.0, "title_scale": 10.0, "image_weight": 0.75},
+  "query_role": "dev_model",
+  "test_enabled": false,
+  "expected_query_count": 1497,
+  "cohort_fingerprint": "ff8752e7e7ed2bda15af81a3095db92989202f0cfc793edcb86f067b15e09c56",
+  "selection": "exploratory_dev_candidate_not_locked",
+  "primary_candidate": "weighted_vt",
+  "study_revision": "weighted_cosine_with_probability_control",
+  "score_scale_note": "Main uses weighted cosine scores. Fixed 10/10 similarity scales apply only to the probability-mixture control. Neither scores nor modality weights are calibrated confidence.",
+  "binary_output": "derive_from_six_way_argmax_only",
+  "warning": "True recall tradeoff must be assessed; no automatic promotion or reuse of old calibration."
+}

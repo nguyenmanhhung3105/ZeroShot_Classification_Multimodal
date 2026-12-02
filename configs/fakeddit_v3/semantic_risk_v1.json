@@ -1,0 +1,20 @@
+{
+  "version": "semantic-readout-structured-risk-v1",
+  "reference_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "six_source": "artifacts/fakeddit_v3/classifiers/semantic_covariance_v1",
+  "two_source": "artifacts/fakeddit_v3/diagnostics/two_tasks_v1",
+  "seeds": [11, 23, 37, 53, 71],
+  "test_enabled": false,
+  "zero_ridge": [0.01, 0.1, 1, 10],
+  "zero_selection": "class_balanced_leave_one_description_out_mse_no_dataset_labels",
+  "six_C": [10, 100],
+  "six_binary_aux_weight": [0.25, 1, 4],
+  "two_C": [1, 10],
+  "two_prior_strength": [1, 10, 30],
+  "two_prior_modes": ["semantic", "identical_fake_control", "random_fake_control"],
+  "random_prior_seed": 433,
+  "minimum_mean_gain": 0.01,
+  "required_seed_wins": 5,
+  "maximum_recall_drop": 0.03,
+  "note": "Zero readout learns only from project-authored class descriptions, not Fakeddit support labels; report description supervision explicitly. Six-way balanced binary auxiliary risk is not a cascade. Independent binary latent fake experts learn only binary support labels; no subtype target loss. Same supports per task, controls disclose capacity/initialization. Exploratory dev, no test."
+}

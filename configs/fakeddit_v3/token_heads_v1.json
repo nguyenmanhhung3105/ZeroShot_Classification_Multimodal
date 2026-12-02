@@ -1,0 +1,14 @@
+{
+  "version": "native-token-relation-heads-v1",
+  "reference_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "prepared": "artifacts/fakeddit_v3/prepared/openai_clip_trial_v1",
+  "cache": "artifacts/fakeddit_v3/diagnostics/metaclip_token_features_v2",
+  "legacy_baseline": "artifacts/fakeddit_v3/diagnostics/full_frame_dev_v1",
+  "tasks": ["2way", "6way"],
+  "seeds": [11, 23, 37, 53, 71],
+  "C": {"2way": 1, "6way": 100},
+  "few_methods": ["global", "local_means", "local_pair", "unimodal_control"],
+  "zero_methods": ["native", "patch_mean", "word_mean", "both_mean", "matched_mean", "patch_max", "joint_local", "scrambled_correspondence_control"],
+  "test_enabled": false,
+  "note": "Fixed feature hypotheses, no C/grid expansion. Same frozen MetaCLIP2 and canonical same-forward global/local cache, same locked support and five seeds. Separate cache-rebuild changes from method gains. Local pretrained projections are exploratory, not validated local alignment. Generic local token groups are not explanation spans. No test, new backbone, download or remote job."
+}

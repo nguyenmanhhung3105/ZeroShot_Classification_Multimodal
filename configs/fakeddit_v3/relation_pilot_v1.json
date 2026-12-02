@@ -1,0 +1,20 @@
+{
+  "version": "relation-conditional-pilot-v1",
+  "seeds": [11, 23, 37, 53, 71],
+  "test_enabled": false,
+  "sample_ids": ["8klg54", "ax7nwq", "8b6lia", "3umnoi", "enlk6rj", "bi8yig"],
+  "sample_policy": "same_six_hash_selected_dev_samples_as_prior_evidence_pilot_not_independent",
+  "maximum_text_encodings": 42,
+  "relation_weight": 0.25,
+  "base_image_weight": 0.75,
+  "context_policy": "preserve_full_title_no_truncation_fail_explicitly_on_overflow",
+  "templates": [
+    "A literal photograph illustrating: {title}.",
+    "A humorous parody or fictional illustration of: {title}.",
+    "A visual resemblance or nonliteral connection to: {title}.",
+    "An image accompanying an incoherent simulated caption: {title}.",
+    "A digitally altered visual depiction of: {title}.",
+    "A persuasive or selectively framed illustration of: {title}."
+  ],
+  "warning": "Project-authored conditional prompts; no proof of truth, forgery or bot provenance. Six-sample engineering pilot only."
+}

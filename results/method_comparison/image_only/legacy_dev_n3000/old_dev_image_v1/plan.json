@@ -1,0 +1,80 @@
+{
+  "config": {
+    "version": "current-image-methods-on-legacy-dev-v1",
+    "historical_binary": "archive/legacy_v2_20261129/results/final/kaggle/fakeddit_task1_dev_min5_b05002bc6b94/run",
+    "legacy_features": "archive/legacy_v2_20261129/results/final/kaggle/fakeddit_fewshot_support_min5_f3fa1b84f8d6/run",
+    "legacy_truth": "artifacts/fakeddit_v3/cross_cohort_trials/v1_on_legacy_min5_20261130",
+    "legacy_predictions": "artifacts/fakeddit_v3/cross_cohort_trials/legacy_code_on_legacy_min5_20261130",
+    "legacy_prototypes": "artifacts/fakeddit_v3/legacy_code_trials/original_predict_20261130_v1",
+    "current_study": "artifacts/fakeddit_v3/studies/20261130T153245Z_fakeddit_zs_v3",
+    "prompt_source": "artifacts/fakeddit_v3/prompt_trials/legacy_dclip_waffle_v33/run",
+    "current_comparison": "results/method_comparison/legacy_augmented/dev_n1497/legacy_augmented_v1",
+    "expected_samples": 3000,
+    "expected_cohort_sha256": "807bc7cf01ffb98bc2980430edf9f30589bdb61fedd9472a5008720c12db293a",
+    "tasks": [
+      "2way",
+      "6way"
+    ],
+    "grouping_seeds": [
+      0,
+      1,
+      2
+    ],
+    "prompt_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "stata": {
+      "batch_size": 75,
+      "max_iter": 10,
+      "neighbors": 3
+    },
+    "legacy_weight": 0.5,
+    "semantic_weight": 0.5,
+    "historical_posterior_atol": 0.0001,
+    "test_enabled": false,
+    "note": "Requested diagnostic: exact legacy min5 dev3000, image-only, no train/title/raw/test reads or backbone encoding. First replay legacy image/StatA using the archived binary prototypes, then replace with current native/DCLIP/Waffle/Waffle-semantic and50/50 augmented image anchors. The legacy6 image mean is compared to retained historical predictions; six-way StatA with old anchors is a new control, not a claimed historical StatA6 result. Fixed3 grouping seeds and all7 prompt seeds; no best seed selection. Legacy encoder declares matching architecture/tokenizer but lacks checkpoint/tokenizer byte hashes, so do not assert byte-identical encoders or infer a causal cohort/filter effect."
+  },
+  "cohort": {
+    "split": "dev",
+    "source_split": "validate",
+    "cohort_id": "3f78b0ac39a56f375aed",
+    "cohort_sha256": "807bc7cf01ffb98bc2980430edf9f30589bdb61fedd9472a5008720c12db293a",
+    "manifest_sha256": "5c3461c467f5934180e4c4b87b8bfb20dd040dde53b66e00497784434ef04b0a"
+  },
+  "feature_sha256": "aff808286e1f4ca895411acaa172f850fefedfd02b825bdf95a7b19a3d90e985",
+  "historical_replay_sha256": "00ee68c99bfa5e3a055c5bb14e4fd1013241c51f5abed6f11628956a226aa11e",
+  "legacy_runtime": {
+    "architecture": "ViT-H-14-worldwide-quickgelu",
+    "pretrained": "metaclip2_worldwide",
+    "tokenizer": "facebook/xlm-v-base",
+    "context_length": 77,
+    "device": "cuda",
+    "dtype": "torch.float32",
+    "image_size": [
+      224,
+      224
+    ],
+    "logit_scale_checkpoint": 100.0,
+    "text_batch_size": 64,
+    "text_batch_size_effective": 64,
+    "text_batching": "across classes, ordered class means; no autocast",
+    "prototype_cache": "in-memory, exact ordered prompt bank, same loaded model"
+  },
+  "encoder_byte_identity_verified": false,
+  "title_arrays_loaded": false,
+  "train_arrays_loaded": false,
+  "test_opened": false,
+  "backbone_loaded": false,
+  "images_encoded": 0,
+  "source": {
+    "/Users/hung/Documents/MyProject/Python/DA_CNTT/vlm-zeroshot-content-classification/tools/compare_image_legacy_dev.py": "c361eb1ad804bcd4a826a7751f9cf0e57ccb25b5079e62b7919453a2038cfc52",
+    "configs/fakeddit_v3/old_dev_image_v1.json": "eb3754a169af77c584fabfdd591d836e595ca7c3393b317b705c4ed955815ac6",
+    "src/fakeddit_v3/legacy_fusion.py": "57685d47a33824c45d89aa2ad133c026659403f5b36ddf570b68e88ab9bd7b8f"
+  }
+}

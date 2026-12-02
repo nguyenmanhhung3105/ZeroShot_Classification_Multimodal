@@ -1,0 +1,10 @@
+{
+  "version": "relation-local-pilot-v1",
+  "global_config": "configs/fakeddit_v3/relation_pilot_v1.json",
+  "grid_size": 2,
+  "maximum_image_encodings": 24,
+  "batch_size": 1,
+  "local_relation_fraction": 0.5,
+  "test_enabled": false,
+  "warning": "Fixed six-sample local/global relation control, not object segmentation, ComCLIP reproduction or semantic accuracy evidence."
+}

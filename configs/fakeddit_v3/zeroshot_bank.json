@@ -1,0 +1,121 @@
+{
+  "version": "fakeddit-zs-descriptors-v1",
+  "source": "https://github.com/entitize/Fakeddit",
+  "provenance": "Assistant-authored fixed descriptions based on six-class definitions; no query examples or query labels used.",
+  "review_status": "source_aligned_draft_not_human_validated",
+  "limitations": [
+    "Descriptions are hypotheses, not verified visual indicators of truth.",
+    "Imposter and misleading content may require unavailable source/world context.",
+    "Relation prototypes transfer text-text geometry to image-text; unvalidated."
+  ],
+  "classes": [
+    {
+      "label": 0,
+      "name": "True",
+      "pairs": [
+        {
+          "image": "A photograph presented as an authentic record of an event.",
+          "title": "A factual headline accurately describing the pictured event."
+        },
+        {
+          "image": "A genuine image used in its original context.",
+          "title": "An accurate title about the people or objects in the image."
+        },
+        {
+          "image": "An unaltered photograph accompanying a truthful report.",
+          "title": "A truthful description consistent with the photograph and its context."
+        }
+      ]
+    },
+    {
+      "label": 1,
+      "name": "Satire/Parody",
+      "pairs": [
+        {
+          "image": "An image accompanying satire or a parody of a news story.",
+          "title": "A satirical headline using invented events for humor or criticism."
+        },
+        {
+          "image": "A scene used to illustrate a humorous fictional news report.",
+          "title": "A parody title intentionally exaggerating a situation for comic effect."
+        },
+        {
+          "image": "An illustration presented as part of a satirical publication.",
+          "title": "A fictional news headline intended as satire rather than factual reporting."
+        }
+      ]
+    },
+    {
+      "label": 2,
+      "name": "False Connection",
+      "pairs": [
+        {
+          "image": "A photograph used with a headline describing a different event.",
+          "title": "A headline referring to a person or event not shown in the attached image."
+        },
+        {
+          "image": "An image attached to an unrelated news claim.",
+          "title": "A title whose specific claim is unsupported by the accompanying image."
+        },
+        {
+          "image": "A photograph of one situation attached to a report about another.",
+          "title": "A headline about a different situation from the one pictured."
+        }
+      ]
+    },
+    {
+      "label": 3,
+      "name": "Imposter Content",
+      "pairs": [
+        {
+          "image": "An image presented under the identity of another person or source.",
+          "title": "A headline or attribution impersonating a genuine news source."
+        },
+        {
+          "image": "A news image falsely attributed to a legitimate publisher.",
+          "title": "A title making a claim under a falsely assumed source identity."
+        },
+        {
+          "image": "An image used in content pretending to come from a trusted account.",
+          "title": "A report whose purported author or publisher is being impersonated."
+        }
+      ]
+    },
+    {
+      "label": 4,
+      "name": "Manipulated Content",
+      "pairs": [
+        {
+          "image": "A photograph with objects digitally added or removed.",
+          "title": "A headline accompanying a photograph altered to change what it depicts."
+        },
+        {
+          "image": "An image edited to fabricate a visual event.",
+          "title": "A title presenting digitally manipulated visual content as authentic."
+        },
+        {
+          "image": "A composite image whose altered content changes the depicted scene.",
+          "title": "A claim supported by a photograph with deceptive content edits."
+        }
+      ]
+    },
+    {
+      "label": 5,
+      "name": "Misleading Content",
+      "pairs": [
+        {
+          "image": "A genuine photograph framed to suggest a misleading conclusion.",
+          "title": "A headline using selective facts to create a misleading impression."
+        },
+        {
+          "image": "An image used with a distorted interpretation of its context.",
+          "title": "A title presenting a real event with misleading framing or omitted context."
+        },
+        {
+          "image": "A real scene presented to support an inaccurate interpretation.",
+          "title": "A headline whose framing leads to an unsupported conclusion about real content."
+        }
+      ]
+    }
+  ]
+}

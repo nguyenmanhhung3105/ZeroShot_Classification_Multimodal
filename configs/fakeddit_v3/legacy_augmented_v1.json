@@ -1,0 +1,23 @@
+{
+  "version": "main-plus-legacy-prompt-and-stata-v1",
+  "reference_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "prepared": "artifacts/fakeddit_v3/prepared/openai_clip_trial_v1",
+  "prompt_source": "artifacts/fakeddit_v3/prompt_trials/legacy_dclip_waffle_v33/run",
+  "baseline": "artifacts/fakeddit_v3/diagnostics/full_frame_dev_v1",
+  "graph_baseline": "results/zero_shot/inductive_graph/dev_n1497/graph_reference_v1",
+  "tasks": ["2way", "6way"],
+  "support_seeds": [11, 23, 37, 53, 71],
+  "prompt_seeds": [0, 1, 2, 3, 4, 5, 6],
+  "grouping_seeds": [0, 1, 2],
+  "quota": 64,
+  "C": {"2way": 1, "6way": 100},
+  "legacy_prior_weight": 0.5,
+  "waffle_semantic_weight": 0.5,
+  "image_weight": 0.75,
+  "baseline_cosine_atol": 0.000001,
+  "stata": {"batch_size": 75, "max_iter": 10, "neighbors": 3, "correction_weight": 0.25},
+  "graph": {"k": 5, "gamma": 5.0, "alpha": 0.3},
+  "promotion": {"minimum_mean_gain": 0.01, "required_seed_wins": 5, "maximum_recall_drop": 0.03},
+  "test_enabled": false,
+  "note": "User-authorized new experiment: reuse verified prompt vectors, not old results/protocol. Keep admissible MetaCLIP few-shot prior/covariance VTR head and best paired graph reference. Original DCLIP/Waffle image-only and replacement VT are controls. Main variant blends image anchors50/50 with each legacy candidate, keeps new title anchors and learned relation features. Waffle-semantic transfers the legacy DTD/EuroSAT formula to Fakeddit; not sentiment and not an original Fakeddit paper result. Transfer only StatA log-posterior minus log-native-prior with fixed weight.25 onto graph log scores or existing few-shot logits, avoiding double-counting prompt prior. StatA fits UNLABELED dev batches, so declare transductive/TTA regime and context dependence; no dev labels in adaptation, no test, backbone inference, download or remote job. Support, prompt and grouping seed variation reported as separate factors; no best-seed selection."
+}

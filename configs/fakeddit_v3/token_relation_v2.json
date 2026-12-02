@@ -1,0 +1,17 @@
+{
+  "version":"frozen-metaclip-native-global-and-token-cache-v2",
+  "reference_config":"configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "prepared":"artifacts/fakeddit_v3/prepared/openai_clip_trial_v1",
+  "runtime":"artifacts/fakeddit_v3/assets/runtime-lock.json",
+  "expected_samples":3268,
+  "image_cells":16,
+  "text_groups":16,
+  "feature_dim":1024,
+  "batch_size":4,
+  "storage_dtype":"float16",
+  "maximum_global_feature_error":0.0003,
+  "reference_parity_policy":"record_drift_and_store_native_forward",
+  "cache_prompt_tokens":true,
+  "test_enabled":false,
+  "note":"Native global+local features from the SAME frozen forward, versioned separately from old caches. Old-reference discrepancy is flagged with ID/errors/cosine, never silently replaced/filtered. Trigger:9302rg old-cache vs currentCPU andMPS differs~0.0039; hook vs native is exactly0. Upstream cause not yet attributed. Same3268 IDs/inputs/checkpoint/tokenizer/crop; no labels in encoding. Float16 local groups, float32 native global, native prompt token/global features for corresponding new scorers. Quantify cache-rebuild effect separately from method gains. No new backbone, download, test, job or cohort replacement."
+}

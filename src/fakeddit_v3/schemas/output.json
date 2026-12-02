@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "method_version",
+    "labels",
+    "predicted_label",
+    "predicted_name",
+    "derived_group",
+    "raw_logits",
+    "raw_scores",
+    "calibrated_scores",
+    "temperature",
+    "calibration_status",
+    "prediction_status",
+    "prediction_reason_codes",
+    "evidence_status",
+    "evidence_reason_codes",
+    "evidence",
+    "branch_contributions",
+    "language",
+    "metadata",
+    "execution_mode",
+    "template_version",
+    "explanation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "method_version": {
+      "type": "string"
+    },
+    "labels": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "string"
+      }
+    },
+    "predicted_label": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 5
+    },
+    "predicted_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "derived_group": {
+      "enum": [
+        "Real",
+        "Fake",
+        null
+      ]
+    },
+    "raw_logits": {
+      "$ref": "#/$defs/scores"
+    },
+    "raw_scores": {
+      "$ref": "#/$defs/scores"
+    },
+    "calibrated_scores": {
+      "$ref": "#/$defs/scores"
+    },
+    "temperature": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "calibration_status": {
+      "enum": [
+        "calibrated",
+        "uncalibrated"
+      ]
+    },
+    "prediction_status": {
+      "enum": [
+        "accepted",
+        "review_required",
+        "invalid_input"
+      ]
+    },
+    "prediction_reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_status": {
+      "enum": [
+        "available",
+        "insufficient",
+        "not_computed"
+      ]
+    },
+    "evidence_reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "object"
+    },
+    "branch_contributions": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "execution_mode": {
+      "enum": [
+        "live_inference",
+        "saved_result",
+        "synthetic_demo"
+      ]
+    },
+    "template_version": {
+      "type": "string"
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "task": {
+      "enum": [
+        "2way",
+        "6way"
+      ]
+    }
+  },
+  "$defs": {
+    "scores": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "number"
+      }
+    }
+  }
+}

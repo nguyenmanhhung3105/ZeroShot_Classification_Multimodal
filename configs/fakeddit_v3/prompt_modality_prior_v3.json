@@ -1,0 +1,16 @@
+{
+  "version": "modality-specific-prompt-prior-v3",
+  "source_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "base_source": "artifacts/fakeddit_v3/diagnostics/block_regularization_v1",
+  "bank": "configs/fakeddit_v3/zeroshot_bank_v3_observable.json",
+  "maximum_text_encodings": 54,
+  "image_encodings": 0,
+  "C": [100],
+  "prior_strength": [10, 30],
+  "image_weights": [0.0, 0.5, 1.0],
+  "banks": ["original"],
+  "seeds": [11, 23, 37, 53, 71],
+  "test_enabled": false,
+  "quota": 64,
+  "note": "Six configurations isolate image versus title semantic prior. Both inputs and relation remain in the learned classifier. No new prompt encodings; same original bank; exploratory repeated-dev comparison."
+}

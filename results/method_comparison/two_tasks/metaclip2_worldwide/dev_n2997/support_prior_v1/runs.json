@@ -1,0 +1,6292 @@
+[
+  {
+    "key": "2way_candidate0_seed11",
+    "task": "2way",
+    "candidate": 0,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7553414536741214,
+      "accuracy": 0.8620689655172413,
+      "balanced_accuracy": 0.7522435897435897,
+      "recall": [
+        0.5846153846153846,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.59375,
+        0.9169329073482428
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.5347751250956208
+  },
+  {
+    "key": "2way_candidate0_seed23",
+    "task": "2way",
+    "candidate": 0,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7774805661254065,
+      "accuracy": 0.8753315649867374,
+      "balanced_accuracy": 0.7724358974358975,
+      "recall": [
+        0.6153846153846154,
+        0.9294871794871795
+      ],
+      "f1": [
+        0.6299212598425197,
+        0.9250398724082934
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          40,
+          25
+        ],
+        [
+          22,
+          290
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.0914699169807136
+  },
+  {
+    "key": "2way_candidate0_seed37",
+    "task": "2way",
+    "candidate": 0,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.754959075589793,
+      "accuracy": 0.8567639257294429,
+      "balanced_accuracy": 0.7612179487179487,
+      "recall": [
+        0.6153846153846154,
+        0.907051282051282
+      ],
+      "f1": [
+        0.5970149253731343,
+        0.9129032258064517
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          40,
+          25
+        ],
+        [
+          29,
+          283
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08326266705989838
+  },
+  {
+    "key": "2way_candidate0_seed53",
+    "task": "2way",
+    "candidate": 0,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7490384615384615,
+      "accuracy": 0.8567639257294429,
+      "balanced_accuracy": 0.7490384615384615,
+      "recall": [
+        0.5846153846153846,
+        0.9134615384615384
+      ],
+      "f1": [
+        0.5846153846153846,
+        0.9134615384615384
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          27,
+          285
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08610087493434548
+  },
+  {
+    "key": "2way_candidate0_seed71",
+    "task": "2way",
+    "candidate": 0,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7854660806605887,
+      "accuracy": 0.8753315649867374,
+      "balanced_accuracy": 0.7907051282051282,
+      "recall": [
+        0.6615384615384615,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.6466165413533834,
+        0.9243156199677939
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          43,
+          22
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.09535966697148979
+  },
+  {
+    "key": "2way_candidate1_seed11",
+    "task": "2way",
+    "candidate": 1,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0.25
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7553414536741214,
+      "accuracy": 0.8620689655172413,
+      "balanced_accuracy": 0.7522435897435897,
+      "recall": [
+        0.5846153846153846,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.59375,
+        0.9169329073482428
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08393700001761317
+  },
+  {
+    "key": "2way_candidate1_seed23",
+    "task": "2way",
+    "candidate": 1,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0.25
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7774805661254065,
+      "accuracy": 0.8753315649867374,
+      "balanced_accuracy": 0.7724358974358975,
+      "recall": [
+        0.6153846153846154,
+        0.9294871794871795
+      ],
+      "f1": [
+        0.6299212598425197,
+        0.9250398724082934
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          40,
+          25
+        ],
+        [
+          22,
+          290
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08441333309747279
+  },
+  {
+    "key": "2way_candidate1_seed37",
+    "task": "2way",
+    "candidate": 1,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0.25
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.754959075589793,
+      "accuracy": 0.8567639257294429,
+      "balanced_accuracy": 0.7612179487179487,
+      "recall": [
+        0.6153846153846154,
+        0.907051282051282
+      ],
+      "f1": [
+        0.5970149253731343,
+        0.9129032258064517
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          40,
+          25
+        ],
+        [
+          29,
+          283
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.07424125005491078
+  },
+  {
+    "key": "2way_candidate1_seed53",
+    "task": "2way",
+    "candidate": 1,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0.25
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7490384615384615,
+      "accuracy": 0.8567639257294429,
+      "balanced_accuracy": 0.7490384615384615,
+      "recall": [
+        0.5846153846153846,
+        0.9134615384615384
+      ],
+      "f1": [
+        0.5846153846153846,
+        0.9134615384615384
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          27,
+          285
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.06781883398070931
+  },
+  {
+    "key": "2way_candidate1_seed71",
+    "task": "2way",
+    "candidate": 1,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0.25
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7795966091786027,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.7830128205128205,
+      "recall": [
+        0.6461538461538462,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.6363636363636364,
+        0.9228295819935691
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          42,
+          23
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.07568320888094604
+  },
+  {
+    "key": "2way_candidate2_seed11",
+    "task": "2way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7617783843898494,
+      "accuracy": 0.8673740053050398,
+      "balanced_accuracy": 0.7554487179487179,
+      "recall": [
+        0.5846153846153846,
+        0.9262820512820513
+      ],
+      "f1": [
+        0.6031746031746031,
+        0.9203821656050956
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          23,
+          289
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08377545792609453
+  },
+  {
+    "key": "2way_candidate2_seed23",
+    "task": "2way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7808361136386615,
+      "accuracy": 0.8779840848806366,
+      "balanced_accuracy": 0.7740384615384616,
+      "recall": [
+        0.6153846153846154,
+        0.9326923076923077
+      ],
+      "f1": [
+        0.6349206349206349,
+        0.9267515923566879
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          40,
+          25
+        ],
+        [
+          21,
+          291
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08278016583062708
+  },
+  {
+    "key": "2way_candidate2_seed37",
+    "task": "2way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.754959075589793,
+      "accuracy": 0.8567639257294429,
+      "balanced_accuracy": 0.7612179487179487,
+      "recall": [
+        0.6153846153846154,
+        0.907051282051282
+      ],
+      "f1": [
+        0.5970149253731343,
+        0.9129032258064517
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          40,
+          25
+        ],
+        [
+          29,
+          283
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08129166695289314
+  },
+  {
+    "key": "2way_candidate2_seed53",
+    "task": "2way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.745935083871442,
+      "accuracy": 0.8541114058355438,
+      "balanced_accuracy": 0.7474358974358974,
+      "recall": [
+        0.5846153846153846,
+        0.9102564102564102
+      ],
+      "f1": [
+        0.5801526717557252,
+        0.9117174959871589
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          28,
+          284
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08620854117907584
+  },
+  {
+    "key": "2way_candidate2_seed71",
+    "task": "2way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7795966091786027,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.7830128205128205,
+      "recall": [
+        0.6461538461538462,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.6363636363636364,
+        0.9228295819935691
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          42,
+          23
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08533091680146754
+  },
+  {
+    "key": "2way_candidate3_seed11",
+    "task": "2way",
+    "candidate": 3,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 1
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7617783843898494,
+      "accuracy": 0.8673740053050398,
+      "balanced_accuracy": 0.7554487179487179,
+      "recall": [
+        0.5846153846153846,
+        0.9262820512820513
+      ],
+      "f1": [
+        0.6031746031746031,
+        0.9203821656050956
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          23,
+          289
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.0885914999525994
+  },
+  {
+    "key": "2way_candidate3_seed23",
+    "task": "2way",
+    "candidate": 3,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 1
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7713072490142554,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.7647435897435897,
+      "recall": [
+        0.6,
+        0.9294871794871795
+      ],
+      "f1": [
+        0.6190476190476191,
+        0.9235668789808917
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          39,
+          26
+        ],
+        [
+          22,
+          290
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08791991719044745
+  },
+  {
+    "key": "2way_candidate3_seed37",
+    "task": "2way",
+    "candidate": 3,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 1
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7520461853259282,
+      "accuracy": 0.8567639257294429,
+      "balanced_accuracy": 0.7551282051282051,
+      "recall": [
+        0.6,
+        0.9102564102564102
+      ],
+      "f1": [
+        0.5909090909090909,
+        0.9131832797427653
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          39,
+          26
+        ],
+        [
+          28,
+          284
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.09479750017635524
+  },
+  {
+    "key": "2way_candidate3_seed53",
+    "task": "2way",
+    "candidate": 3,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 1
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7428217054263566,
+      "accuracy": 0.8541114058355438,
+      "balanced_accuracy": 0.7413461538461539,
+      "recall": [
+        0.5692307692307692,
+        0.9134615384615384
+      ],
+      "f1": [
+        0.5736434108527132,
+        0.912
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          37,
+          28
+        ],
+        [
+          27,
+          285
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.09392462484538555
+  },
+  {
+    "key": "2way_candidate3_seed71",
+    "task": "2way",
+    "candidate": 3,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 10,
+      "support_prior_mix": 1
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7795966091786027,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.7830128205128205,
+      "recall": [
+        0.6461538461538462,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.6363636363636364,
+        0.9228295819935691
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          42,
+          23
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08567970804870129
+  },
+  {
+    "key": "2way_candidate4_seed11",
+    "task": "2way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7553414536741214,
+      "accuracy": 0.8620689655172413,
+      "balanced_accuracy": 0.7522435897435897,
+      "recall": [
+        0.5846153846153846,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.59375,
+        0.9169329073482428
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.09508829191327095
+  },
+  {
+    "key": "2way_candidate4_seed23",
+    "task": "2way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7921287049857253,
+      "accuracy": 0.8806366047745358,
+      "balanced_accuracy": 0.7939102564102565,
+      "recall": [
+        0.6615384615384615,
+        0.9262820512820513
+      ],
+      "f1": [
+        0.6564885496183206,
+        0.92776886035313
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          43,
+          22
+        ],
+        [
+          23,
+          289
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.07523424993269145
+  },
+  {
+    "key": "2way_candidate4_seed37",
+    "task": "2way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7871259175607002,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.8012820512820513,
+      "recall": [
+        0.6923076923076923,
+        0.9102564102564102
+      ],
+      "f1": [
+        0.6521739130434783,
+        0.922077922077922
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          45,
+          20
+        ],
+        [
+          28,
+          284
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08011320792138577
+  },
+  {
+    "key": "2way_candidate4_seed53",
+    "task": "2way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7521736434108528,
+      "accuracy": 0.8594164456233422,
+      "balanced_accuracy": 0.7506410256410256,
+      "recall": [
+        0.5846153846153846,
+        0.9166666666666666
+      ],
+      "f1": [
+        0.5891472868217055,
+        0.9152
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          26,
+          286
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.07672724989242852
+  },
+  {
+    "key": "2way_candidate4_seed71",
+    "task": "2way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7969843834141088,
+      "accuracy": 0.8806366047745358,
+      "balanced_accuracy": 0.8060897435897436,
+      "recall": [
+        0.6923076923076923,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.6666666666666666,
+        0.9273021001615509
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          45,
+          20
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.07917908299714327
+  },
+  {
+    "key": "2way_candidate5_seed11",
+    "task": "2way",
+    "candidate": 5,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0.25
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7490738298860968,
+      "accuracy": 0.8594164456233422,
+      "balanced_accuracy": 0.7445512820512821,
+      "recall": [
+        0.5692307692307692,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.5826771653543307,
+        0.9154704944178629
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          37,
+          28
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08419645810499787
+  },
+  {
+    "key": "2way_candidate5_seed23",
+    "task": "2way",
+    "candidate": 5,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0.25
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7802294573643411,
+      "accuracy": 0.8753315649867374,
+      "balanced_accuracy": 0.778525641025641,
+      "recall": [
+        0.6307692307692307,
+        0.9262820512820513
+      ],
+      "f1": [
+        0.6356589147286822,
+        0.9248
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          41,
+          24
+        ],
+        [
+          23,
+          289
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08548816689290106
+  },
+  {
+    "key": "2way_candidate5_seed37",
+    "task": "2way",
+    "candidate": 5,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0.25
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7757233961545783,
+      "accuracy": 0.8673740053050398,
+      "balanced_accuracy": 0.7858974358974359,
+      "recall": [
+        0.6615384615384615,
+        0.9102564102564102
+      ],
+      "f1": [
+        0.6323529411764706,
+        0.919093851132686
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          43,
+          22
+        ],
+        [
+          28,
+          284
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.07915941602550447
+  },
+  {
+    "key": "2way_candidate5_seed53",
+    "task": "2way",
+    "candidate": 5,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0.25
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7615255813953488,
+      "accuracy": 0.8647214854111406,
+      "balanced_accuracy": 0.7599358974358974,
+      "recall": [
+        0.6,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.6046511627906976,
+        0.9184
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          39,
+          26
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.07629362517036498
+  },
+  {
+    "key": "2way_candidate5_seed71",
+    "task": "2way",
+    "candidate": 5,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0.25
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7846944603083952,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.7951923076923078,
+      "recall": [
+        0.676923076923077,
+        0.9134615384615384
+      ],
+      "f1": [
+        0.6470588235294118,
+        0.9223300970873787
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          44,
+          21
+        ],
+        [
+          27,
+          285
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.10223004198633134
+  },
+  {
+    "key": "2way_candidate6_seed11",
+    "task": "2way",
+    "candidate": 6,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0.5
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7553414536741214,
+      "accuracy": 0.8620689655172413,
+      "balanced_accuracy": 0.7522435897435897,
+      "recall": [
+        0.5846153846153846,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.59375,
+        0.9169329073482428
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.09552766592241824
+  },
+  {
+    "key": "2way_candidate6_seed23",
+    "task": "2way",
+    "candidate": 6,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0.5
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7741613418530351,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.7708333333333334,
+      "recall": [
+        0.6153846153846154,
+        0.9262820512820513
+      ],
+      "f1": [
+        0.625,
+        0.9233226837060703
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          40,
+          25
+        ],
+        [
+          23,
+          289
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.0783039580564946
+  },
+  {
+    "key": "2way_candidate6_seed37",
+    "task": "2way",
+    "candidate": 6,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0.5
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7789385508286962,
+      "accuracy": 0.870026525198939,
+      "balanced_accuracy": 0.7875,
+      "recall": [
+        0.6615384615384615,
+        0.9134615384615384
+      ],
+      "f1": [
+        0.6370370370370371,
+        0.9208400646203554
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          43,
+          22
+        ],
+        [
+          27,
+          285
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08308591600507498
+  },
+  {
+    "key": "2way_candidate6_seed53",
+    "task": "2way",
+    "candidate": 6,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0.5
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7521736434108528,
+      "accuracy": 0.8594164456233422,
+      "balanced_accuracy": 0.7506410256410256,
+      "recall": [
+        0.5846153846153846,
+        0.9166666666666666
+      ],
+      "f1": [
+        0.5891472868217055,
+        0.9152
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          38,
+          27
+        ],
+        [
+          26,
+          286
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08443262497894466
+  },
+  {
+    "key": "2way_candidate6_seed71",
+    "task": "2way",
+    "candidate": 6,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0.5
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7789385508286962,
+      "accuracy": 0.870026525198939,
+      "balanced_accuracy": 0.7875,
+      "recall": [
+        0.6615384615384615,
+        0.9134615384615384
+      ],
+      "f1": [
+        0.6370370370370371,
+        0.9208400646203554
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          43,
+          22
+        ],
+        [
+          27,
+          285
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.07626370782963932
+  },
+  {
+    "key": "2way_candidate7_seed11",
+    "task": "2way",
+    "candidate": 7,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 1
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7490738298860968,
+      "accuracy": 0.8594164456233422,
+      "balanced_accuracy": 0.7445512820512821,
+      "recall": [
+        0.5692307692307692,
+        0.9198717948717948
+      ],
+      "f1": [
+        0.5826771653543307,
+        0.9154704944178629
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          37,
+          28
+        ],
+        [
+          25,
+          287
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08284437516704202
+  },
+  {
+    "key": "2way_candidate7_seed23",
+    "task": "2way",
+    "candidate": 7,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 1
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7708775193798449,
+      "accuracy": 0.870026525198939,
+      "balanced_accuracy": 0.7692307692307693,
+      "recall": [
+        0.6153846153846154,
+        0.9230769230769231
+      ],
+      "f1": [
+        0.6201550387596899,
+        0.9216
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          40,
+          25
+        ],
+        [
+          24,
+          288
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.08428316586650908
+  },
+  {
+    "key": "2way_candidate7_seed37",
+    "task": "2way",
+    "candidate": 7,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 1
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7580787718087489,
+      "accuracy": 0.8594164456233422,
+      "balanced_accuracy": 0.7628205128205128,
+      "recall": [
+        0.6153846153846154,
+        0.9102564102564102
+      ],
+      "f1": [
+        0.6015037593984962,
+        0.9146537842190016
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          40,
+          25
+        ],
+        [
+          28,
+          284
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.07879637484438717
+  },
+  {
+    "key": "2way_candidate7_seed53",
+    "task": "2way",
+    "candidate": 7,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 1
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7459315095846646,
+      "accuracy": 0.8567639257294429,
+      "balanced_accuracy": 0.742948717948718,
+      "recall": [
+        0.5692307692307692,
+        0.9166666666666666
+      ],
+      "f1": [
+        0.578125,
+        0.9137380191693291
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          37,
+          28
+        ],
+        [
+          26,
+          286
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.10908120800741017
+  },
+  {
+    "key": "2way_candidate7_seed71",
+    "task": "2way",
+    "candidate": 7,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 1
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7821858449687049,
+      "accuracy": 0.8726790450928382,
+      "balanced_accuracy": 0.7891025641025641,
+      "recall": [
+        0.6615384615384615,
+        0.9166666666666666
+      ],
+      "f1": [
+        0.6417910447761194,
+        0.9225806451612903
+      ],
+      "support": [
+        65,
+        312
+      ],
+      "confusion": [
+        [
+          43,
+          22
+        ],
+        [
+          26,
+          286
+        ]
+      ],
+      "task": "2way"
+    },
+    "fit_seconds": 0.07998737506568432
+  },
+  {
+    "key": "6way_candidate0_seed11",
+    "task": "6way",
+    "candidate": 0,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7479822951046229,
+      "accuracy": 0.7506631299734748,
+      "balanced_accuracy": 0.7525068361494278,
+      "recall": [
+        0.5846153846153846,
+        0.7936507936507936,
+        0.5409836065573771,
+        0.828125,
+        0.9830508474576272,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.608,
+        0.78125,
+        0.5689655172413793,
+        0.7910447761194029,
+        0.9354838709677419,
+        0.8031496062992126
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          6,
+          15,
+          1,
+          2,
+          3
+        ],
+        [
+          6,
+          50,
+          1,
+          1,
+          2,
+          3
+        ],
+        [
+          9,
+          0,
+          33,
+          14,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          5,
+          53,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          6,
+          7,
+          0,
+          1,
+          0,
+          51
+        ]
+      ]
+    },
+    "fit_seconds": 0.24979408318176866
+  },
+  {
+    "key": "6way_candidate0_seed23",
+    "task": "6way",
+    "candidate": 0,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7411258130945426,
+      "accuracy": 0.7427055702917772,
+      "balanced_accuracy": 0.7445083704513408,
+      "recall": [
+        0.5846153846153846,
+        0.8253968253968254,
+        0.5245901639344263,
+        0.8125,
+        0.9661016949152542,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.6229508196721312,
+        0.7428571428571429,
+        0.5565217391304348,
+        0.7761194029850746,
+        0.957983193277311,
+        0.7903225806451613
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          9,
+          11,
+          1,
+          2,
+          4
+        ],
+        [
+          6,
+          52,
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          32,
+          16,
+          1,
+          3
+        ],
+        [
+          0,
+          6,
+          6,
+          52,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          5,
+          9,
+          2,
+          0,
+          0,
+          49
+        ]
+      ]
+    },
+    "fit_seconds": 0.2745996250305325
+  },
+  {
+    "key": "6way_candidate0_seed37",
+    "task": "6way",
+    "candidate": 0,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7728426931967799,
+      "accuracy": 0.7745358090185677,
+      "balanced_accuracy": 0.7767829606152752,
+      "recall": [
+        0.5846153846153846,
+        0.8253968253968254,
+        0.6557377049180327,
+        0.875,
+        0.9661016949152542,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.628099173553719,
+        0.7938931297709924,
+        0.6837606837606838,
+        0.8235294117647058,
+        0.9421487603305785,
+        0.765625
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          7,
+          6,
+          2,
+          2,
+          10
+        ],
+        [
+          6,
+          52,
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          9,
+          0,
+          40,
+          8,
+          1,
+          3
+        ],
+        [
+          1,
+          1,
+          6,
+          56,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          2,
+          8,
+          1,
+          5,
+          0,
+          49
+        ]
+      ]
+    },
+    "fit_seconds": 0.25304995803162456
+  },
+  {
+    "key": "6way_candidate0_seed53",
+    "task": "6way",
+    "candidate": 0,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7445908552217584,
+      "accuracy": 0.7480106100795756,
+      "balanced_accuracy": 0.7497911516610287,
+      "recall": [
+        0.6,
+        0.746031746031746,
+        0.5245901639344263,
+        0.828125,
+        1.0,
+        0.8
+      ],
+      "f1": [
+        0.6341463414634146,
+        0.752,
+        0.5663716814159292,
+        0.7737226277372263,
+        0.959349593495935,
+        0.7819548872180451
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          3,
+          11,
+          2,
+          3,
+          7
+        ],
+        [
+          8,
+          47,
+          1,
+          2,
+          0,
+          5
+        ],
+        [
+          7,
+          1,
+          32,
+          15,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          8,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          9,
+          0,
+          1,
+          0,
+          52
+        ]
+      ]
+    },
+    "fit_seconds": 0.22520625009201467
+  },
+  {
+    "key": "6way_candidate0_seed71",
+    "task": "6way",
+    "candidate": 0,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.773822983122022,
+      "accuracy": 0.7745358090185677,
+      "balanced_accuracy": 0.7759291883115341,
+      "recall": [
+        0.7384615384615385,
+        0.8095238095238095,
+        0.5901639344262295,
+        0.734375,
+        0.9830508474576272,
+        0.8
+      ],
+      "f1": [
+        0.7272727272727273,
+        0.7727272727272727,
+        0.6206896551724138,
+        0.746031746031746,
+        0.9508196721311475,
+        0.8253968253968254
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          48,
+          5,
+          6,
+          0,
+          3,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          9,
+          1,
+          36,
+          13,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          10,
+          47,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          1,
+          9,
+          1,
+          2,
+          0,
+          52
+        ]
+      ]
+    },
+    "fit_seconds": 0.2612601248547435
+  },
+  {
+    "key": "6way_candidate1_seed11",
+    "task": "6way",
+    "candidate": 1,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.25
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7475866317119482,
+      "accuracy": 0.7506631299734748,
+      "balanced_accuracy": 0.7523386982763719,
+      "recall": [
+        0.6,
+        0.7936507936507936,
+        0.5245901639344263,
+        0.828125,
+        0.9830508474576272,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.6190476190476191,
+        0.78125,
+        0.5614035087719298,
+        0.7851851851851852,
+        0.9354838709677419,
+        0.8031496062992126
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          6,
+          14,
+          1,
+          2,
+          3
+        ],
+        [
+          6,
+          50,
+          1,
+          1,
+          2,
+          3
+        ],
+        [
+          9,
+          0,
+          32,
+          15,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          5,
+          53,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          6,
+          7,
+          0,
+          1,
+          0,
+          51
+        ]
+      ]
+    },
+    "fit_seconds": 0.26611262490041554
+  },
+  {
+    "key": "6way_candidate1_seed23",
+    "task": "6way",
+    "candidate": 1,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.25
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7403633810177258,
+      "accuracy": 0.7427055702917772,
+      "balanced_accuracy": 0.7443802966808489,
+      "recall": [
+        0.5846153846153846,
+        0.8253968253968254,
+        0.5081967213114754,
+        0.828125,
+        0.9661016949152542,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.6229508196721312,
+        0.7482014388489209,
+        0.543859649122807,
+        0.7851851851851852,
+        0.957983193277311,
+        0.784
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          9,
+          11,
+          1,
+          2,
+          4
+        ],
+        [
+          6,
+          52,
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          31,
+          16,
+          1,
+          4
+        ],
+        [
+          0,
+          5,
+          6,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          5,
+          9,
+          2,
+          0,
+          0,
+          49
+        ]
+      ]
+    },
+    "fit_seconds": 0.23287499998696148
+  },
+  {
+    "key": "6way_candidate1_seed37",
+    "task": "6way",
+    "candidate": 1,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.25
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7728426931967799,
+      "accuracy": 0.7745358090185677,
+      "balanced_accuracy": 0.7767829606152752,
+      "recall": [
+        0.5846153846153846,
+        0.8253968253968254,
+        0.6557377049180327,
+        0.875,
+        0.9661016949152542,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.628099173553719,
+        0.7938931297709924,
+        0.6837606837606838,
+        0.8235294117647058,
+        0.9421487603305785,
+        0.765625
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          7,
+          6,
+          2,
+          2,
+          10
+        ],
+        [
+          6,
+          52,
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          9,
+          0,
+          40,
+          8,
+          1,
+          3
+        ],
+        [
+          1,
+          1,
+          6,
+          56,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          2,
+          8,
+          1,
+          5,
+          0,
+          49
+        ]
+      ]
+    },
+    "fit_seconds": 0.24896795791573822
+  },
+  {
+    "key": "6way_candidate1_seed53",
+    "task": "6way",
+    "candidate": 1,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.25
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7416051325145251,
+      "accuracy": 0.7453580901856764,
+      "balanced_accuracy": 0.7470589112238702,
+      "recall": [
+        0.6,
+        0.746031746031746,
+        0.5081967213114754,
+        0.828125,
+        1.0,
+        0.8
+      ],
+      "f1": [
+        0.6290322580645161,
+        0.752,
+        0.5535714285714286,
+        0.7737226277372263,
+        0.959349593495935,
+        0.7819548872180451
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          3,
+          11,
+          2,
+          3,
+          7
+        ],
+        [
+          8,
+          47,
+          1,
+          2,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          31,
+          15,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          8,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          9,
+          0,
+          1,
+          0,
+          52
+        ]
+      ]
+    },
+    "fit_seconds": 0.225521249929443
+  },
+  {
+    "key": "6way_candidate1_seed71",
+    "task": "6way",
+    "candidate": 1,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.25
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.773665068556462,
+      "accuracy": 0.7745358090185677,
+      "balanced_accuracy": 0.7759291883115341,
+      "recall": [
+        0.7384615384615385,
+        0.8095238095238095,
+        0.5901639344262295,
+        0.734375,
+        0.9830508474576272,
+        0.8
+      ],
+      "f1": [
+        0.732824427480916,
+        0.7727272727272727,
+        0.6206896551724138,
+        0.746031746031746,
+        0.9508196721311475,
+        0.8188976377952756
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          48,
+          5,
+          6,
+          0,
+          3,
+          3
+        ],
+        [
+          5,
+          51,
+          1,
+          0,
+          1,
+          5
+        ],
+        [
+          9,
+          1,
+          36,
+          13,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          10,
+          47,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          1,
+          9,
+          1,
+          2,
+          0,
+          52
+        ]
+      ]
+    },
+    "fit_seconds": 0.22350075002759695
+  },
+  {
+    "key": "6way_candidate2_seed11",
+    "task": "6way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7478366004658539,
+      "accuracy": 0.7506631299734748,
+      "balanced_accuracy": 0.7523386982763719,
+      "recall": [
+        0.6,
+        0.7936507936507936,
+        0.5245901639344263,
+        0.828125,
+        0.9830508474576272,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.6141732283464567,
+        0.78125,
+        0.5614035087719298,
+        0.7851851851851852,
+        0.9354838709677419,
+        0.8095238095238095
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          6,
+          14,
+          1,
+          2,
+          3
+        ],
+        [
+          7,
+          50,
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          9,
+          0,
+          32,
+          15,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          5,
+          53,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          6,
+          7,
+          0,
+          1,
+          0,
+          51
+        ]
+      ]
+    },
+    "fit_seconds": 0.210475750034675
+  },
+  {
+    "key": "6way_candidate2_seed23",
+    "task": "6way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7427557495894783,
+      "accuracy": 0.7453580901856764,
+      "balanced_accuracy": 0.7469844633475157,
+      "recall": [
+        0.5846153846153846,
+        0.8253968253968254,
+        0.5081967213114754,
+        0.84375,
+        0.9661016949152542,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.6229508196721312,
+        0.7536231884057971,
+        0.543859649122807,
+        0.7941176470588235,
+        0.957983193277311,
+        0.784
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          9,
+          11,
+          1,
+          2,
+          4
+        ],
+        [
+          6,
+          52,
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          31,
+          16,
+          1,
+          4
+        ],
+        [
+          0,
+          4,
+          6,
+          54,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          5,
+          9,
+          2,
+          0,
+          0,
+          49
+        ]
+      ]
+    },
+    "fit_seconds": 0.20902650011703372
+  },
+  {
+    "key": "6way_candidate2_seed37",
+    "task": "6way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7728426931967799,
+      "accuracy": 0.7745358090185677,
+      "balanced_accuracy": 0.7767829606152752,
+      "recall": [
+        0.5846153846153846,
+        0.8253968253968254,
+        0.6557377049180327,
+        0.875,
+        0.9661016949152542,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.628099173553719,
+        0.7938931297709924,
+        0.6837606837606838,
+        0.8235294117647058,
+        0.9421487603305785,
+        0.765625
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          7,
+          6,
+          2,
+          2,
+          10
+        ],
+        [
+          6,
+          52,
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          9,
+          0,
+          40,
+          8,
+          1,
+          3
+        ],
+        [
+          1,
+          1,
+          6,
+          56,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          2,
+          8,
+          1,
+          5,
+          0,
+          49
+        ]
+      ]
+    },
+    "fit_seconds": 0.18918320792727172
+  },
+  {
+    "key": "6way_candidate2_seed53",
+    "task": "6way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7442041156600948,
+      "accuracy": 0.7480106100795756,
+      "balanced_accuracy": 0.7497044138693729,
+      "recall": [
+        0.6,
+        0.7619047619047619,
+        0.5081967213114754,
+        0.828125,
+        1.0,
+        0.8
+      ],
+      "f1": [
+        0.6290322580645161,
+        0.7619047619047619,
+        0.5535714285714286,
+        0.7794117647058824,
+        0.959349593495935,
+        0.7819548872180451
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          3,
+          11,
+          2,
+          3,
+          7
+        ],
+        [
+          8,
+          48,
+          1,
+          1,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          31,
+          15,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          8,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          9,
+          0,
+          1,
+          0,
+          52
+        ]
+      ]
+    },
+    "fit_seconds": 0.21439612517133355
+  },
+  {
+    "key": "6way_candidate2_seed71",
+    "task": "6way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7817359265290923,
+      "accuracy": 0.7824933687002652,
+      "balanced_accuracy": 0.7838296979794618,
+      "recall": [
+        0.7384615384615385,
+        0.8095238095238095,
+        0.6065573770491803,
+        0.75,
+        0.9830508474576272,
+        0.8153846153846154
+      ],
+      "f1": [
+        0.7384615384615385,
+        0.7786259541984732,
+        0.6324786324786325,
+        0.7619047619047619,
+        0.9508196721311475,
+        0.828125
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          48,
+          5,
+          6,
+          0,
+          3,
+          3
+        ],
+        [
+          5,
+          51,
+          1,
+          0,
+          1,
+          5
+        ],
+        [
+          9,
+          1,
+          37,
+          12,
+          1,
+          1
+        ],
+        [
+          3,
+          2,
+          10,
+          48,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          0,
+          9,
+          1,
+          2,
+          0,
+          53
+        ]
+      ]
+    },
+    "fit_seconds": 0.18455341598019004
+  },
+  {
+    "key": "6way_candidate3_seed11",
+    "task": "6way",
+    "candidate": 3,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 1
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7498535986338605,
+      "accuracy": 0.753315649867374,
+      "balanced_accuracy": 0.7549428649430386,
+      "recall": [
+        0.5846153846153846,
+        0.7936507936507936,
+        0.5245901639344263,
+        0.84375,
+        0.9830508474576272,
+        0.8
+      ],
+      "f1": [
+        0.6031746031746031,
+        0.7751937984496124,
+        0.5663716814159292,
+        0.8,
+        0.9354838709677419,
+        0.8188976377952756
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          7,
+          14,
+          1,
+          2,
+          3
+        ],
+        [
+          7,
+          50,
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          10,
+          0,
+          32,
+          14,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          4,
+          54,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          5,
+          7,
+          0,
+          1,
+          0,
+          52
+        ]
+      ]
+    },
+    "fit_seconds": 0.2024427920114249
+  },
+  {
+    "key": "6way_candidate3_seed23",
+    "task": "6way",
+    "candidate": 3,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 1
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7307161059691923,
+      "accuracy": 0.7347480106100795,
+      "balanced_accuracy": 0.7361835753693735,
+      "recall": [
+        0.5846153846153846,
+        0.8253968253968254,
+        0.45901639344262296,
+        0.828125,
+        0.9661016949152542,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.6229508196721312,
+        0.7536231884057971,
+        0.5,
+        0.7737226277372263,
+        0.95,
+        0.784
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          9,
+          11,
+          1,
+          2,
+          4
+        ],
+        [
+          6,
+          52,
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          28,
+          18,
+          2,
+          4
+        ],
+        [
+          0,
+          4,
+          7,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          5,
+          9,
+          2,
+          0,
+          0,
+          49
+        ]
+      ]
+    },
+    "fit_seconds": 0.20885729207657278
+  },
+  {
+    "key": "6way_candidate3_seed37",
+    "task": "6way",
+    "candidate": 3,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 1
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7728232473740443,
+      "accuracy": 0.7745358090185677,
+      "balanced_accuracy": 0.7767829606152752,
+      "recall": [
+        0.5846153846153846,
+        0.8253968253968254,
+        0.6557377049180327,
+        0.875,
+        0.9661016949152542,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.628099173553719,
+        0.7938931297709924,
+        0.6896551724137931,
+        0.8175182481751825,
+        0.9421487603305785,
+        0.765625
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          7,
+          6,
+          2,
+          2,
+          10
+        ],
+        [
+          7,
+          52,
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          8,
+          0,
+          40,
+          9,
+          1,
+          3
+        ],
+        [
+          1,
+          1,
+          6,
+          56,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          2,
+          8,
+          1,
+          5,
+          0,
+          49
+        ]
+      ]
+    },
+    "fit_seconds": 0.21847408288158476
+  },
+  {
+    "key": "6way_candidate3_seed53",
+    "task": "6way",
+    "candidate": 3,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 1
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7414415386085755,
+      "accuracy": 0.7453580901856764,
+      "balanced_accuracy": 0.7471403113052704,
+      "recall": [
+        0.5846153846153846,
+        0.7619047619047619,
+        0.5081967213114754,
+        0.828125,
+        1.0,
+        0.8
+      ],
+      "f1": [
+        0.6178861788617886,
+        0.768,
+        0.5535714285714286,
+        0.7737226277372263,
+        0.959349593495935,
+        0.7761194029850746
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          3,
+          11,
+          2,
+          3,
+          8
+        ],
+        [
+          8,
+          48,
+          1,
+          1,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          31,
+          15,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          8,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          8,
+          0,
+          2,
+          0,
+          52
+        ]
+      ]
+    },
+    "fit_seconds": 0.20924166613258421
+  },
+  {
+    "key": "6way_candidate3_seed71",
+    "task": "6way",
+    "candidate": 3,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 1
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7842694570968342,
+      "accuracy": 0.7851458885941645,
+      "balanced_accuracy": 0.7864338646461285,
+      "recall": [
+        0.7384615384615385,
+        0.8095238095238095,
+        0.6065573770491803,
+        0.765625,
+        0.9830508474576272,
+        0.8153846153846154
+      ],
+      "f1": [
+        0.7384615384615385,
+        0.7786259541984732,
+        0.6379310344827587,
+        0.7716535433070866,
+        0.9508196721311475,
+        0.828125
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          48,
+          5,
+          6,
+          0,
+          3,
+          3
+        ],
+        [
+          6,
+          51,
+          0,
+          0,
+          1,
+          5
+        ],
+        [
+          9,
+          1,
+          37,
+          12,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          10,
+          49,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          0,
+          9,
+          1,
+          2,
+          0,
+          53
+        ]
+      ]
+    },
+    "fit_seconds": 0.23415200016461313
+  },
+  {
+    "key": "6way_candidate4_seed11",
+    "task": "6way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7441236268813717,
+      "accuracy": 0.7453580901856764,
+      "balanced_accuracy": 0.7475067047917144,
+      "recall": [
+        0.6,
+        0.7936507936507936,
+        0.5573770491803278,
+        0.8125,
+        0.9830508474576272,
+        0.7384615384615385
+      ],
+      "f1": [
+        0.609375,
+        0.7692307692307693,
+        0.576271186440678,
+        0.7938931297709924,
+        0.9354838709677419,
+        0.7804878048780488
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          6,
+          15,
+          1,
+          1,
+          3
+        ],
+        [
+          6,
+          50,
+          1,
+          1,
+          2,
+          3
+        ],
+        [
+          10,
+          0,
+          34,
+          13,
+          1,
+          3
+        ],
+        [
+          1,
+          3,
+          5,
+          52,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          7,
+          8,
+          1,
+          0,
+          1,
+          48
+        ]
+      ]
+    },
+    "fit_seconds": 0.2628186249639839
+  },
+  {
+    "key": "6way_candidate4_seed23",
+    "task": "6way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7516411628826618,
+      "accuracy": 0.753315649867374,
+      "balanced_accuracy": 0.7551023283301347,
+      "recall": [
+        0.6,
+        0.8412698412698413,
+        0.5573770491803278,
+        0.78125,
+        0.9661016949152542,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.65,
+        0.7571428571428571,
+        0.5811965811965812,
+        0.7633587786259542,
+        0.9421487603305785,
+        0.816
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          7,
+          11,
+          1,
+          3,
+          4
+        ],
+        [
+          4,
+          53,
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          34,
+          15,
+          1,
+          2
+        ],
+        [
+          0,
+          7,
+          6,
+          50,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          4,
+          9,
+          1,
+          0,
+          0,
+          51
+        ]
+      ]
+    },
+    "fit_seconds": 0.2351352081168443
+  },
+  {
+    "key": "6way_candidate4_seed37",
+    "task": "6way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7771094189414486,
+      "accuracy": 0.7771883289124668,
+      "balanced_accuracy": 0.7791401330800296,
+      "recall": [
+        0.6461538461538462,
+        0.8412698412698413,
+        0.639344262295082,
+        0.828125,
+        0.9661016949152542,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.6666666666666666,
+        0.8091603053435115,
+        0.6554621848739496,
+        0.7910447761194029,
+        0.95,
+        0.7903225806451613
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          42,
+          6,
+          7,
+          2,
+          2,
+          6
+        ],
+        [
+          6,
+          53,
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          9,
+          0,
+          39,
+          10,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          9,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          3,
+          8,
+          1,
+          4,
+          0,
+          49
+        ]
+      ]
+    },
+    "fit_seconds": 0.2387650408782065
+  },
+  {
+    "key": "6way_candidate4_seed53",
+    "task": "6way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7444838366834113,
+      "accuracy": 0.7480106100795756,
+      "balanced_accuracy": 0.7499539518238288,
+      "recall": [
+        0.5692307692307692,
+        0.7777777777777778,
+        0.5245901639344263,
+        0.828125,
+        1.0,
+        0.8
+      ],
+      "f1": [
+        0.6166666666666667,
+        0.765625,
+        0.5614035087719298,
+        0.7681159420289855,
+        0.9672131147540983,
+        0.7878787878787878
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          37,
+          5,
+          12,
+          2,
+          3,
+          6
+        ],
+        [
+          6,
+          49,
+          1,
+          2,
+          0,
+          5
+        ],
+        [
+          8,
+          0,
+          32,
+          16,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          8,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          9,
+          0,
+          1,
+          0,
+          52
+        ]
+      ]
+    },
+    "fit_seconds": 0.2185665420256555
+  },
+  {
+    "key": "6way_candidate4_seed71",
+    "task": "6way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7716063861610536,
+      "accuracy": 0.7718832891246684,
+      "balanced_accuracy": 0.7734051498499955,
+      "recall": [
+        0.7230769230769231,
+        0.8095238095238095,
+        0.5901639344262295,
+        0.75,
+        0.9830508474576272,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.7121212121212122,
+        0.7786259541984732,
+        0.6206896551724138,
+        0.75,
+        0.9586776859504132,
+        0.8095238095238095
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          47,
+          5,
+          6,
+          1,
+          3,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          9,
+          1,
+          36,
+          13,
+          0,
+          2
+        ],
+        [
+          3,
+          2,
+          10,
+          48,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          2,
+          9,
+          1,
+          2,
+          0,
+          51
+        ]
+      ]
+    },
+    "fit_seconds": 0.2259218750987202
+  },
+  {
+    "key": "6way_candidate5_seed11",
+    "task": "6way",
+    "candidate": 5,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0.25
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7420177056902681,
+      "accuracy": 0.7427055702917772,
+      "balanced_accuracy": 0.7448612021462119,
+      "recall": [
+        0.6,
+        0.7777777777777778,
+        0.5573770491803278,
+        0.8125,
+        0.9830508474576272,
+        0.7384615384615385
+      ],
+      "f1": [
+        0.5954198473282443,
+        0.765625,
+        0.5811965811965812,
+        0.7938931297709924,
+        0.9354838709677419,
+        0.7804878048780488
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          6,
+          14,
+          1,
+          2,
+          3
+        ],
+        [
+          7,
+          49,
+          1,
+          1,
+          2,
+          3
+        ],
+        [
+          10,
+          0,
+          34,
+          13,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          5,
+          52,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          8,
+          8,
+          1,
+          0,
+          0,
+          48
+        ]
+      ]
+    },
+    "fit_seconds": 0.21811454207636416
+  },
+  {
+    "key": "6way_candidate5_seed23",
+    "task": "6way",
+    "candidate": 5,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0.25
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7517206503056305,
+      "accuracy": 0.753315649867374,
+      "balanced_accuracy": 0.7550609923512986,
+      "recall": [
+        0.6,
+        0.8253968253968254,
+        0.5573770491803278,
+        0.796875,
+        0.9661016949152542,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.6446280991735537,
+        0.7536231884057971,
+        0.5811965811965812,
+        0.7727272727272727,
+        0.9421487603305785,
+        0.816
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          7,
+          11,
+          1,
+          3,
+          4
+        ],
+        [
+          5,
+          52,
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          34,
+          15,
+          1,
+          2
+        ],
+        [
+          0,
+          6,
+          6,
+          51,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          4,
+          9,
+          1,
+          0,
+          0,
+          51
+        ]
+      ]
+    },
+    "fit_seconds": 0.20581741607747972
+  },
+  {
+    "key": "6way_candidate5_seed37",
+    "task": "6way",
+    "candidate": 5,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0.25
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7710100687706793,
+      "accuracy": 0.7718832891246684,
+      "balanced_accuracy": 0.7740106560755526,
+      "recall": [
+        0.6,
+        0.8253968253968254,
+        0.639344262295082,
+        0.859375,
+        0.9661016949152542,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.6290322580645161,
+        0.7938931297709924,
+        0.6666666666666666,
+        0.8148148148148148,
+        0.95,
+        0.7716535433070866
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          7,
+          6,
+          2,
+          2,
+          9
+        ],
+        [
+          6,
+          52,
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          10,
+          0,
+          39,
+          9,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          7,
+          55,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          3,
+          8,
+          1,
+          4,
+          0,
+          49
+        ]
+      ]
+    },
+    "fit_seconds": 0.21392091596499085
+  },
+  {
+    "key": "6way_candidate5_seed53",
+    "task": "6way",
+    "candidate": 5,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0.25
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.744563572815878,
+      "accuracy": 0.7480106100795756,
+      "balanced_accuracy": 0.7498725517424288,
+      "recall": [
+        0.5846153846153846,
+        0.7619047619047619,
+        0.5245901639344263,
+        0.828125,
+        1.0,
+        0.8
+      ],
+      "f1": [
+        0.6229508196721312,
+        0.768,
+        0.5614035087719298,
+        0.7737226277372263,
+        0.959349593495935,
+        0.7819548872180451
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          3,
+          12,
+          2,
+          3,
+          7
+        ],
+        [
+          7,
+          48,
+          1,
+          2,
+          0,
+          5
+        ],
+        [
+          8,
+          0,
+          32,
+          15,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          8,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          9,
+          0,
+          1,
+          0,
+          52
+        ]
+      ]
+    },
+    "fit_seconds": 0.20491212513297796
+  },
+  {
+    "key": "6way_candidate5_seed71",
+    "task": "6way",
+    "candidate": 5,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0.25
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7707407846886803,
+      "accuracy": 0.7718832891246684,
+      "balanced_accuracy": 0.7731969478743755,
+      "recall": [
+        0.7384615384615385,
+        0.8095238095238095,
+        0.5737704918032787,
+        0.734375,
+        0.9830508474576272,
+        0.8
+      ],
+      "f1": [
+        0.7272727272727273,
+        0.7727272727272727,
+        0.6086956521739131,
+        0.746031746031746,
+        0.9508196721311475,
+        0.8188976377952756
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          48,
+          5,
+          6,
+          0,
+          3,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          9,
+          1,
+          35,
+          13,
+          1,
+          2
+        ],
+        [
+          3,
+          3,
+          10,
+          47,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          1,
+          9,
+          1,
+          2,
+          0,
+          52
+        ]
+      ]
+    },
+    "fit_seconds": 0.21263754204846919
+  },
+  {
+    "key": "6way_candidate6_seed11",
+    "task": "6way",
+    "candidate": 6,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0.5
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7516353594236825,
+      "accuracy": 0.753315649867374,
+      "balanced_accuracy": 0.7552390765865863,
+      "recall": [
+        0.6,
+        0.7936507936507936,
+        0.5573770491803278,
+        0.828125,
+        0.9830508474576272,
+        0.7692307692307693
+      ],
+      "f1": [
+        0.609375,
+        0.78125,
+        0.5862068965517241,
+        0.7910447761194029,
+        0.9354838709677419,
+        0.8064516129032258
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          6,
+          14,
+          1,
+          2,
+          3
+        ],
+        [
+          7,
+          50,
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          9,
+          0,
+          34,
+          14,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          4,
+          53,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          6,
+          7,
+          1,
+          1,
+          0,
+          50
+        ]
+      ]
+    },
+    "fit_seconds": 0.1804688749834895
+  },
+  {
+    "key": "6way_candidate6_seed23",
+    "task": "6way",
+    "candidate": 6,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0.5
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7376683325640693,
+      "accuracy": 0.7400530503978779,
+      "balanced_accuracy": 0.7417360659116182,
+      "recall": [
+        0.5846153846153846,
+        0.8253968253968254,
+        0.5081967213114754,
+        0.796875,
+        0.9661016949152542,
+        0.7692307692307693
+      ],
+      "f1": [
+        0.628099173553719,
+        0.7428571428571429,
+        0.543859649122807,
+        0.7611940298507462,
+        0.95,
+        0.8
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          9,
+          11,
+          1,
+          2,
+          4
+        ],
+        [
+          6,
+          52,
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          1,
+          31,
+          17,
+          1,
+          3
+        ],
+        [
+          0,
+          6,
+          6,
+          51,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          4,
+          9,
+          2,
+          0,
+          0,
+          50
+        ]
+      ]
+    },
+    "fit_seconds": 0.19400587491691113
+  },
+  {
+    "key": "6way_candidate6_seed37",
+    "task": "6way",
+    "candidate": 6,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0.5
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7698293944913894,
+      "accuracy": 0.7718832891246684,
+      "balanced_accuracy": 0.7737144444320049,
+      "recall": [
+        0.6,
+        0.8253968253968254,
+        0.6065573770491803,
+        0.875,
+        0.9661016949152542,
+        0.7692307692307693
+      ],
+      "f1": [
+        0.6290322580645161,
+        0.7938931297709924,
+        0.6491228070175439,
+        0.8235294117647058,
+        0.9421487603305785,
+        0.78125
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          39,
+          7,
+          6,
+          2,
+          2,
+          9
+        ],
+        [
+          6,
+          52,
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          11,
+          0,
+          37,
+          9,
+          1,
+          3
+        ],
+        [
+          1,
+          1,
+          6,
+          56,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          2,
+          8,
+          1,
+          4,
+          0,
+          50
+        ]
+      ]
+    },
+    "fit_seconds": 0.2065081251785159
+  },
+  {
+    "key": "6way_candidate6_seed53",
+    "task": "6way",
+    "candidate": 6,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0.5
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7417153395996658,
+      "accuracy": 0.7453580901856764,
+      "balanced_accuracy": 0.7471403113052704,
+      "recall": [
+        0.5846153846153846,
+        0.7619047619047619,
+        0.5081967213114754,
+        0.828125,
+        1.0,
+        0.8
+      ],
+      "f1": [
+        0.6129032258064516,
+        0.768,
+        0.5486725663716814,
+        0.7794117647058824,
+        0.959349593495935,
+        0.7819548872180451
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          3,
+          12,
+          2,
+          3,
+          7
+        ],
+        [
+          8,
+          48,
+          1,
+          1,
+          0,
+          5
+        ],
+        [
+          9,
+          0,
+          31,
+          15,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          8,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          59,
+          0
+        ],
+        [
+          3,
+          9,
+          0,
+          1,
+          0,
+          52
+        ]
+      ]
+    },
+    "fit_seconds": 0.18838820816017687
+  },
+  {
+    "key": "6way_candidate6_seed71",
+    "task": "6way",
+    "candidate": 6,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 0.5
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.773822983122022,
+      "accuracy": 0.7745358090185677,
+      "balanced_accuracy": 0.7759291883115341,
+      "recall": [
+        0.7384615384615385,
+        0.8095238095238095,
+        0.5901639344262295,
+        0.734375,
+        0.9830508474576272,
+        0.8
+      ],
+      "f1": [
+        0.7272727272727273,
+        0.7727272727272727,
+        0.6206896551724138,
+        0.746031746031746,
+        0.9508196721311475,
+        0.8253968253968254
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          48,
+          5,
+          6,
+          0,
+          3,
+          3
+        ],
+        [
+          6,
+          51,
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          9,
+          1,
+          36,
+          13,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          10,
+          47,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          1,
+          9,
+          1,
+          2,
+          0,
+          52
+        ]
+      ]
+    },
+    "fit_seconds": 0.21736458293162286
+  },
+  {
+    "key": "6way_candidate7_seed11",
+    "task": "6way",
+    "candidate": 7,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 1
+    },
+    "seed": 11,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7433350652400197,
+      "accuracy": 0.7480106100795756,
+      "balanced_accuracy": 0.7495184481712859,
+      "recall": [
+        0.5846153846153846,
+        0.7936507936507936,
+        0.4918032786885246,
+        0.859375,
+        0.9830508474576272,
+        0.7846153846153846
+      ],
+      "f1": [
+        0.6031746031746031,
+        0.7751937984496124,
+        0.5405405405405406,
+        0.7971014492753623,
+        0.928,
+        0.816
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          38,
+          7,
+          14,
+          1,
+          2,
+          3
+        ],
+        [
+          7,
+          50,
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          10,
+          0,
+          30,
+          15,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          4,
+          55,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          58,
+          0
+        ],
+        [
+          5,
+          7,
+          1,
+          1,
+          0,
+          51
+        ]
+      ]
+    },
+    "fit_seconds": 0.19233129196800292
+  },
+  {
+    "key": "6way_candidate7_seed23",
+    "task": "6way",
+    "candidate": 7,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 1
+    },
+    "seed": 23,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7282903315659127,
+      "accuracy": 0.7320954907161804,
+      "balanced_accuracy": 0.733619472805271,
+      "recall": [
+        0.5692307692307692,
+        0.8253968253968254,
+        0.45901639344262296,
+        0.828125,
+        0.9661016949152542,
+        0.7538461538461538
+      ],
+      "f1": [
+        0.6166666666666667,
+        0.7536231884057971,
+        0.49557522123893805,
+        0.7681159420289855,
+        0.957983193277311,
+        0.7777777777777778
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          37,
+          9,
+          12,
+          1,
+          2,
+          4
+        ],
+        [
+          6,
+          52,
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          7,
+          1,
+          28,
+          19,
+          1,
+          5
+        ],
+        [
+          0,
+          4,
+          7,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          57,
+          0
+        ],
+        [
+          5,
+          9,
+          2,
+          0,
+          0,
+          49
+        ]
+      ]
+    },
+    "fit_seconds": 0.19906616699881852
+  },
+  {
+    "key": "6way_candidate7_seed37",
+    "task": "6way",
+    "candidate": 7,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 1
+    },
+    "seed": 37,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7610279036357076,
+      "accuracy": 0.7639257294429708,
+      "balanced_accuracy": 0.766150210510189,
+      "recall": [
+        0.5538461538461539,
+        0.8253968253968254,
+        0.6229508196721312,
+        0.859375,
+        0.9661016949152542,
+        0.7692307692307693
+      ],
+      "f1": [
+        0.6101694915254238,
+        0.8,
+        0.6551724137931034,
+        0.8088235294117647,
+        0.9344262295081968,
+        0.7575757575757576
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          36,
+          6,
+          6,
+          2,
+          2,
+          13
+        ],
+        [
+          7,
+          52,
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          9,
+          0,
+          38,
+          9,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          8,
+          55,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          57,
+          0
+        ],
+        [
+          1,
+          8,
+          1,
+          5,
+          0,
+          50
+        ]
+      ]
+    },
+    "fit_seconds": 0.1897003329358995
+  },
+  {
+    "key": "6way_candidate7_seed53",
+    "task": "6way",
+    "candidate": 7,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 1
+    },
+    "seed": 53,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7342696149896676,
+      "accuracy": 0.7374005305039788,
+      "balanced_accuracy": 0.7391071192148749,
+      "recall": [
+        0.5692307692307692,
+        0.7619047619047619,
+        0.5081967213114754,
+        0.796875,
+        0.9830508474576272,
+        0.8153846153846154
+      ],
+      "f1": [
+        0.6065573770491803,
+        0.7741935483870968,
+        0.5391304347826087,
+        0.7611940298507462,
+        0.9508196721311475,
+        0.7737226277372263
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          37,
+          3,
+          12,
+          2,
+          3,
+          8
+        ],
+        [
+          8,
+          48,
+          1,
+          1,
+          0,
+          5
+        ],
+        [
+          8,
+          1,
+          31,
+          15,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          10,
+          51,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          58,
+          0
+        ],
+        [
+          3,
+          8,
+          0,
+          1,
+          0,
+          53
+        ]
+      ]
+    },
+    "fit_seconds": 0.2048574169166386
+  },
+  {
+    "key": "6way_candidate7_seed71",
+    "task": "6way",
+    "candidate": 7,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 30,
+      "support_prior_mix": 1
+    },
+    "seed": 71,
+    "split": "train_selection",
+    "metrics": {
+      "macro_f1": 0.7870527841799984,
+      "accuracy": 0.7877984084880637,
+      "balanced_accuracy": 0.7891194313941953,
+      "recall": [
+        0.7384615384615385,
+        0.8253968253968254,
+        0.6065573770491803,
+        0.78125,
+        0.9830508474576272,
+        0.8
+      ],
+      "f1": [
+        0.7441860465116279,
+        0.7938931297709924,
+        0.6271186440677966,
+        0.7874015748031497,
+        0.9508196721311475,
+        0.8188976377952756
+      ],
+      "support": [
+        65,
+        63,
+        61,
+        64,
+        59,
+        65
+      ],
+      "confusion": [
+        [
+          48,
+          5,
+          6,
+          0,
+          3,
+          3
+        ],
+        [
+          5,
+          52,
+          0,
+          0,
+          1,
+          5
+        ],
+        [
+          10,
+          1,
+          37,
+          11,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          11,
+          50,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          58,
+          0
+        ],
+        [
+          0,
+          9,
+          2,
+          2,
+          0,
+          52
+        ]
+      ]
+    },
+    "fit_seconds": 0.19032462500035763
+  },
+  {
+    "key": "2way_candidate4_seed11",
+    "task": "2way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 11,
+    "split": "dev",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7824450327629576,
+      "accuracy": 0.8752085418752086,
+      "balanced_accuracy": 0.7920340280240225,
+      "recall": [
+        0.6673346693386774,
+        0.9167333867093675
+      ],
+      "f1": [
+        0.6403846153846153,
+        0.9245054501412999
+      ],
+      "support": [
+        499,
+        2498
+      ],
+      "confusion": [
+        [
+          333,
+          166
+        ],
+        [
+          208,
+          2290
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_candidate4_seed23",
+    "task": "2way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 23,
+    "split": "dev",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.807029845547681,
+      "accuracy": 0.8875542208875542,
+      "balanced_accuracy": 0.8226934252813072,
+      "recall": [
+        0.7254509018036072,
+        0.9199359487590072
+      ],
+      "f1": [
+        0.6823751178133836,
+        0.9316845732819785
+      ],
+      "support": [
+        499,
+        2498
+      ],
+      "confusion": [
+        [
+          362,
+          137
+        ],
+        [
+          200,
+          2298
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_candidate4_seed37",
+    "task": "2way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 37,
+    "split": "dev",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7935423197492163,
+      "accuracy": 0.8812145478812146,
+      "balanced_accuracy": 0.8044571930089162,
+      "recall": [
+        0.6893787575150301,
+        0.9195356285028022
+      ],
+      "f1": [
+        0.6590038314176245,
+        0.9280808080808081
+      ],
+      "support": [
+        499,
+        2498
+      ],
+      "confusion": [
+        [
+          344,
+          155
+        ],
+        [
+          201,
+          2297
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_candidate4_seed53",
+    "task": "2way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 53,
+    "split": "dev",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.7882620104965685,
+      "accuracy": 0.8785452118785452,
+      "balanced_accuracy": 0.798044848704615,
+      "recall": [
+        0.6773547094188377,
+        0.9187349879903923
+      ],
+      "f1": [
+        0.65,
+        0.9265240209931369
+      ],
+      "support": [
+        499,
+        2498
+      ],
+      "confusion": [
+        [
+          338,
+          161
+        ],
+        [
+          203,
+          2295
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "2way_candidate4_seed71",
+    "task": "2way",
+    "candidate": 4,
+    "family": "support_prior",
+    "params": {
+      "c": 1,
+      "prior_strength": 30,
+      "support_prior_mix": 0
+    },
+    "seed": 71,
+    "split": "dev",
+    "metrics": {
+      "label_order": [
+        "Real",
+        "Fake"
+      ],
+      "mapping": "internal 0=Real,1=Fake; source six-way True vs other five",
+      "macro_f1": 0.801755874584297,
+      "accuracy": 0.8838838838838838,
+      "balanced_accuracy": 0.8188879761123529,
+      "recall": [
+        0.7214428857715431,
+        0.9163330664531625
+      ],
+      "f1": [
+        0.6741573033707865,
+        0.9293544457978076
+      ],
+      "support": [
+        499,
+        2498
+      ],
+      "confusion": [
+        [
+          360,
+          139
+        ],
+        [
+          209,
+          2289
+        ]
+      ],
+      "task": "2way"
+    }
+  },
+  {
+    "key": "6way_candidate2_seed11",
+    "task": "6way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 11,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.7569136502477524,
+      "accuracy": 0.7577577577577578,
+      "balanced_accuracy": 0.7576733466933868,
+      "recall": [
+        0.6533066132264529,
+        0.786,
+        0.6392785571142284,
+        0.76,
+        0.98,
+        0.7274549098196392
+      ],
+      "f1": [
+        0.6506986027944112,
+        0.7705882352941177,
+        0.6477157360406092,
+        0.7407407407407407,
+        0.9560975609756097,
+        0.7756410256410257
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          326,
+          42,
+          88,
+          14,
+          3,
+          26
+        ],
+        [
+          49,
+          393,
+          6,
+          25,
+          7,
+          20
+        ],
+        [
+          50,
+          30,
+          319,
+          74,
+          8,
+          18
+        ],
+        [
+          21,
+          15,
+          60,
+          380,
+          16,
+          8
+        ],
+        [
+          2,
+          0,
+          1,
+          5,
+          490,
+          2
+        ],
+        [
+          55,
+          40,
+          12,
+          28,
+          1,
+          363
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_candidate2_seed23",
+    "task": "6way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 23,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.7509134705655867,
+      "accuracy": 0.7540874207540874,
+      "balanced_accuracy": 0.7539893119572477,
+      "recall": [
+        0.6713426853707415,
+        0.788,
+        0.5470941883767535,
+        0.798,
+        0.97,
+        0.749498997995992
+      ],
+      "f1": [
+        0.6740442655935613,
+        0.7533460803059273,
+        0.6127946127946128,
+        0.7571157495256167,
+        0.9556650246305419,
+        0.7525150905432596
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          335,
+          48,
+          64,
+          10,
+          2,
+          40
+        ],
+        [
+          34,
+          394,
+          9,
+          20,
+          7,
+          36
+        ],
+        [
+          65,
+          28,
+          273,
+          94,
+          10,
+          29
+        ],
+        [
+          18,
+          17,
+          43,
+          399,
+          10,
+          13
+        ],
+        [
+          4,
+          3,
+          0,
+          5,
+          485,
+          3
+        ],
+        [
+          39,
+          56,
+          3,
+          26,
+          1,
+          374
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_candidate2_seed37",
+    "task": "6way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 37,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.7671297435351639,
+      "accuracy": 0.7691024357691024,
+      "balanced_accuracy": 0.7690140280561123,
+      "recall": [
+        0.6693386773547094,
+        0.764,
+        0.6432865731462926,
+        0.826,
+        0.982,
+        0.7294589178356713
+      ],
+      "f1": [
+        0.6733870967741935,
+        0.7468230694037146,
+        0.6910656620021528,
+        0.7829383886255924,
+        0.9580487804878048,
+        0.7505154639175258
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          334,
+          54,
+          36,
+          16,
+          2,
+          57
+        ],
+        [
+          42,
+          382,
+          11,
+          29,
+          10,
+          26
+        ],
+        [
+          76,
+          14,
+          321,
+          60,
+          8,
+          20
+        ],
+        [
+          13,
+          10,
+          48,
+          413,
+          12,
+          4
+        ],
+        [
+          4,
+          0,
+          1,
+          4,
+          491,
+          0
+        ],
+        [
+          24,
+          63,
+          13,
+          33,
+          2,
+          364
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_candidate2_seed53",
+    "task": "6way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 53,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.7552276387110051,
+      "accuracy": 0.7574240907574241,
+      "balanced_accuracy": 0.7573400133600535,
+      "recall": [
+        0.6913827655310621,
+        0.77,
+        0.5671342685370742,
+        0.79,
+        0.964,
+        0.7615230460921844
+      ],
+      "f1": [
+        0.6818181818181818,
+        0.751219512195122,
+        0.6240352811466373,
+        0.7459867799811143,
+        0.9488188976377953,
+        0.7794871794871795
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          345,
+          47,
+          66,
+          17,
+          3,
+          21
+        ],
+        [
+          46,
+          385,
+          7,
+          29,
+          8,
+          25
+        ],
+        [
+          70,
+          18,
+          283,
+          83,
+          11,
+          34
+        ],
+        [
+          16,
+          15,
+          49,
+          395,
+          11,
+          14
+        ],
+        [
+          10,
+          2,
+          1,
+          3,
+          482,
+          2
+        ],
+        [
+          26,
+          58,
+          2,
+          32,
+          1,
+          380
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6way_candidate2_seed71",
+    "task": "6way",
+    "candidate": 2,
+    "family": "support_prior",
+    "params": {
+      "c": 10,
+      "prior_strength": 10,
+      "support_prior_mix": 0.5
+    },
+    "seed": 71,
+    "split": "dev",
+    "metrics": {
+      "macro_f1": 0.7683741932212292,
+      "accuracy": 0.7697697697697697,
+      "balanced_accuracy": 0.7697114228456914,
+      "recall": [
+        0.7274549098196392,
+        0.77,
+        0.6412825651302605,
+        0.732,
+        0.982,
+        0.7655310621242485
+      ],
+      "f1": [
+        0.7110675808031341,
+        0.7541625857002938,
+        0.6779661016949152,
+        0.7379032258064516,
+        0.958984375,
+        0.7701612903225806
+      ],
+      "support": [
+        499,
+        500,
+        499,
+        500,
+        500,
+        499
+      ],
+      "confusion": [
+        [
+          363,
+          50,
+          40,
+          12,
+          1,
+          33
+        ],
+        [
+          41,
+          385,
+          6,
+          18,
+          12,
+          38
+        ],
+        [
+          69,
+          14,
+          320,
+          64,
+          6,
+          26
+        ],
+        [
+          19,
+          13,
+          74,
+          366,
+          14,
+          14
+        ],
+        [
+          3,
+          0,
+          1,
+          5,
+          491,
+          0
+        ],
+        [
+          27,
+          59,
+          4,
+          27,
+          0,
+          382
+        ]
+      ]
+    }
+  }
+]

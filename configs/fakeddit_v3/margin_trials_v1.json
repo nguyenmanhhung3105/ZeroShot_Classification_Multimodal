@@ -1,0 +1,13 @@
+{
+  "version": "relation-margin-trials-v1",
+  "source_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "linear_C": [0.01, 0.1, 1, 10, 100, 1000],
+  "poly_C": [0.1, 1, 10],
+  "poly_degree": [2, 3],
+  "rbf_C": [1, 10],
+  "rbf_gamma": [0.5, 2, 8],
+  "feature": "vtr_raw",
+  "quota": 64,
+  "test_enabled": false,
+  "note": "Second bounded exploratory round, six settings per family, no extra labels or dev gradients. Signed margins are not probabilities."
+}

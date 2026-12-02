@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "manifest": {
+      "type": "object",
+      "required": ["version", "cohort", "config", "word_pattern", "normalization", "dedup", "split_files", "synthetic", "cohort_fingerprint"],
+      "properties": {
+        "version": {"type": "string"}, "cohort": {"const": "fakeddit_min5words_v3"},
+        "cohort_fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "split_files": {"type": "object", "required": ["train", "dev", "test"]}, "synthetic": {"type": "boolean"}
+      }
+    },
+    "sample": {
+      "type": "object",
+      "required": ["id", "split", "source_file", "source_sha256", "source_row", "raw_title", "text", "text_sha256", "word_count", "image", "image_relative", "image_sha256", "pixel_sha256", "image_size", "oriented_size", "exif_orientation", "group_id", "status"],
+      "properties": {"id": {"type": "string"}, "split": {"enum": ["train", "dev", "test"]}, "word_count": {"type": "integer", "minimum": 5}, "status": {"const": "accepted"}}
+    },
+    "label": {"type": "object", "required": ["id", "split", "label"], "additionalProperties": false, "properties": {"id": {"type": "string"}, "split": {"enum": ["train", "dev", "test"]}, "label": {"type": "integer", "minimum": 0, "maximum": 5}}},
+    "rejection": {"type": "object", "required": ["id", "split", "source_file", "source_sha256", "source_row", "reason"], "properties": {"reason": {"enum": ["INVALID_ID", "INVALID_LABEL", "TITLE_LT_5_WORDS", "MISSING_IMAGE", "INVALID_IMAGE", "CROSS_SPLIT_DUPLICATE", "CONFLICTING_DUPLICATE_LABEL", "WITHIN_SPLIT_DUPLICATE"]}}}
+  },
+  "$ref": "#/$defs/manifest"
+}

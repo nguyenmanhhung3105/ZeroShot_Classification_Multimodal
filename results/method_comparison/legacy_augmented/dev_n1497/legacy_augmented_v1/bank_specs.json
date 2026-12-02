@@ -1,0 +1,134 @@
+{
+  "2way": [
+    {
+      "family": "native",
+      "prompt_seed": null
+    },
+    {
+      "family": "dclip",
+      "prompt_seed": null
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 0
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 0
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 1
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 1
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 2
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 2
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 3
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 3
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 4
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 4
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 5
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 5
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 6
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 6
+    }
+  ],
+  "6way": [
+    {
+      "family": "native",
+      "prompt_seed": null
+    },
+    {
+      "family": "dclip",
+      "prompt_seed": null
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 0
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 0
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 1
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 1
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 2
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 2
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 3
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 3
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 4
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 4
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 5
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 5
+    },
+    {
+      "family": "waffle",
+      "prompt_seed": 6
+    },
+    {
+      "family": "waffle_semantic",
+      "prompt_seed": 6
+    }
+  ]
+}

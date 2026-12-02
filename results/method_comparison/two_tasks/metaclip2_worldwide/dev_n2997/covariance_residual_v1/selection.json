@@ -1,0 +1,205 @@
+{
+  "families": [
+    {
+      "task": "2way",
+      "kind": "covariance",
+      "candidates": [
+        {
+          "task": "2way",
+          "kind": "covariance",
+          "candidate": 0,
+          "mean": 0.7767508206091016,
+          "std": 0.02130679269640783
+        },
+        {
+          "task": "2way",
+          "kind": "covariance",
+          "candidate": 1,
+          "mean": 0.7830796305808685,
+          "std": 0.014591711825111995
+        },
+        {
+          "task": "2way",
+          "kind": "covariance",
+          "candidate": 2,
+          "mean": 0.7834909035629509,
+          "std": 0.01822946435339162
+        },
+        {
+          "task": "2way",
+          "kind": "covariance",
+          "candidate": 3,
+          "mean": 0.7830796305808685,
+          "std": 0.014591711825111995
+        },
+        {
+          "task": "2way",
+          "kind": "covariance",
+          "candidate": 4,
+          "mean": 0.7834909035629509,
+          "std": 0.01822946435339162
+        },
+        {
+          "task": "2way",
+          "kind": "covariance",
+          "candidate": 5,
+          "mean": 0.7824205115871448,
+          "std": 0.015313025303849837
+        },
+        {
+          "task": "2way",
+          "kind": "covariance",
+          "candidate": 6,
+          "mean": 0.782826581379375,
+          "std": 0.016924361040740653
+        },
+        {
+          "task": "2way",
+          "kind": "covariance",
+          "candidate": 7,
+          "mean": 0.7822445290221653,
+          "std": 0.013428638315340094
+        }
+      ],
+      "selected": {
+        "task": "2way",
+        "kind": "covariance",
+        "candidate": 2,
+        "mean": 0.7834909035629509,
+        "std": 0.01822946435339162
+      }
+    },
+    {
+      "task": "2way",
+      "kind": "threshold",
+      "candidates": [
+        {
+          "task": "2way",
+          "kind": "threshold",
+          "candidate": -2,
+          "mean": 0.5433991650325067,
+          "std": 0.03639377582779282
+        },
+        {
+          "task": "2way",
+          "kind": "threshold",
+          "candidate": -1,
+          "mean": 0.6947780788711292,
+          "std": 0.0591394993731853
+        },
+        {
+          "task": "2way",
+          "kind": "threshold",
+          "candidate": -0.5,
+          "mean": 0.7413100044669872,
+          "std": 0.03289358662094103
+        },
+        {
+          "task": "2way",
+          "kind": "threshold",
+          "candidate": 0,
+          "mean": 0.7767508206091016,
+          "std": 0.02130679269640783
+        },
+        {
+          "task": "2way",
+          "kind": "threshold",
+          "candidate": 0.5,
+          "mean": 0.7738389584258403,
+          "std": 0.014936839835720485
+        },
+        {
+          "task": "2way",
+          "kind": "threshold",
+          "candidate": 1,
+          "mean": 0.7361598378342122,
+          "std": 0.005901623779403227
+        },
+        {
+          "task": "2way",
+          "kind": "threshold",
+          "candidate": 2,
+          "mean": 0.6150121014754977,
+          "std": 0.01655067431067552
+        }
+      ],
+      "selected": {
+        "task": "2way",
+        "kind": "threshold",
+        "candidate": 0,
+        "mean": 0.7767508206091016,
+        "std": 0.02130679269640783
+      }
+    },
+    {
+      "task": "6way",
+      "kind": "covariance",
+      "candidates": [
+        {
+          "task": "6way",
+          "kind": "covariance",
+          "candidate": 0,
+          "mean": 0.7577928863099894,
+          "std": 0.015538374814097202
+        },
+        {
+          "task": "6way",
+          "kind": "covariance",
+          "candidate": 1,
+          "mean": 0.7577142329401669,
+          "std": 0.01820023043617275
+        },
+        {
+          "task": "6way",
+          "kind": "covariance",
+          "candidate": 2,
+          "mean": 0.7617921441232682,
+          "std": 0.017575791936272393
+        },
+        {
+          "task": "6way",
+          "kind": "covariance",
+          "candidate": 3,
+          "mean": 0.7583160833855189,
+          "std": 0.015878601580405126
+        },
+        {
+          "task": "6way",
+          "kind": "covariance",
+          "candidate": 4,
+          "mean": 0.7617833293007286,
+          "std": 0.017569826796925803
+        },
+        {
+          "task": "6way",
+          "kind": "covariance",
+          "candidate": 5,
+          "mean": 0.7599292572908107,
+          "std": 0.01573614797991265
+        },
+        {
+          "task": "6way",
+          "kind": "covariance",
+          "candidate": 6,
+          "mean": 0.7623963839938545,
+          "std": 0.018031407115554336
+        },
+        {
+          "task": "6way",
+          "kind": "covariance",
+          "candidate": 7,
+          "mean": 0.7548991581158415,
+          "std": 0.021439227057056
+        }
+      ],
+      "selected": {
+        "task": "6way",
+        "kind": "covariance",
+        "candidate": 6,
+        "mean": 0.7623963839938545,
+        "std": 0.018031407115554336
+      }
+    }
+  ],
+  "selected_on": "train_selection_only"
+}

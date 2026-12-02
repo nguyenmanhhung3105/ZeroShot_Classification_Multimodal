@@ -1,0 +1,59 @@
+{
+  "full": {
+    "n": 1497,
+    "removed_dev_ids": [],
+    "source_label_counts": [
+      249,
+      250,
+      249,
+      250,
+      250,
+      249
+    ]
+  },
+  "strict_reviewed": {
+    "n": 1496,
+    "removed_dev_ids": [
+      "5bckiz"
+    ],
+    "source_label_counts": [
+      249,
+      250,
+      249,
+      250,
+      250,
+      248
+    ]
+  },
+  "broad_policy_control": {
+    "n": 1493,
+    "removed_dev_ids": [
+      "1l7kkx",
+      "8up0n3",
+      "ddddbp",
+      "5bckiz"
+    ],
+    "source_label_counts": [
+      248,
+      250,
+      249,
+      249,
+      250,
+      247
+    ]
+  },
+  "all_machine_flags_control": {
+    "n": 1496,
+    "removed_dev_ids": [
+      "5bckiz"
+    ],
+    "source_label_counts": [
+      249,
+      250,
+      249,
+      250,
+      250,
+      248
+    ]
+  }
+}

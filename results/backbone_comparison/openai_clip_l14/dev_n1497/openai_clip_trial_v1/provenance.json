@@ -1,0 +1,39 @@
+{
+  "prepared": "artifacts/fakeddit_v3/prepared/openai_clip_trial_v1",
+  "encoded": "artifacts/fakeddit_v3/diagnostics/openai_clip_trial_v1_encoded_mps",
+  "runtime": {
+    "encoder": {
+      "architecture": "ViT-L-14-quickgelu",
+      "checkpoint_sha256": "9ce2e8a8ebfff3793d7d375ad6d3c35cb9aebf3de7ace0fc7308accab7cd207e",
+      "checkpoint_origin": "timm/vit_large_patch14_clip_224.openai",
+      "checkpoint_revision": "18d0535469bb561bf468d76c1d73aa35156c922b",
+      "tokenizer": "OpenAI CLIP BPE49408",
+      "tokenizer_vocabulary_sha256": "fad311813d2ed6cab2719da1823b026da2cc813b1b379ece3018b6fa7306634f",
+      "tokenizer_merges_sha256": "d370d1466978554731efd57b66b8029e275293fa003046f64147641d265f5aa8",
+      "model_config_sha256": "c08a7a18bca4f3311f0555aee279dc147aa98ff390925c516a8faf052216361a",
+      "preprocessing": "Compose(\n    Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    MaybeConvertMode()\n    MaybeToTensor()\n    Normalize(mean=(0.48145466, 0.4578275, 0.40821073), std=(0.26862954, 0.26130258, 0.27577711))\n)",
+      "context_length": 77,
+      "feature_policy": "unit_norm_pooled_image_and_text_v1",
+      "dtype": "torch.float32",
+      "device": "mps",
+      "execution_mode": "live_local_reference",
+      "dependencies": {
+        "open_clip_torch": "3.3.0",
+        "torch": "2.11.0",
+        "Pillow": "10.2.0",
+        "ftfy": "6.3.1",
+        "regex": "2026.2.28"
+      }
+    },
+    "cache_fingerprint": "4612a1fea3ff67b75a61dacbd3d8a3937f10b96b16c1d776e2aa0531a3a1db62",
+    "prepared": "artifacts/fakeddit_v3/prepared/openai_clip_trial_v1",
+    "prepared_plan_sha256": "78ad13158cf101b75500fd2a8f702532c323d825661e01b7d7dc57694afb6cc0",
+    "native_forward_parity_max_error": 1.33514404296875e-05,
+    "wall_seconds": 270.52387362509035,
+    "test_opened": false
+  },
+  "test_opened": false,
+  "calibration_validated": false,
+  "semantic_explanations_validated": false,
+  "code_sha256": "449e14c7a64e4942bf7f45e62c14fc27ab61ea83a66cd1dfe40c231be83efece"
+}

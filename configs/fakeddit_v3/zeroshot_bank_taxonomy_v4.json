@@ -1,0 +1,124 @@
+{
+  "version": "fakeddit-zs-descriptors-v3",
+  "method_version": "taxonomy_coverage_transfer_v1",
+  "provenance": {
+    "design": "Project adaptation of evidence-awareness and explicit label definitions; not LEMMA or GPT4o reproduction.",
+    "sources": [
+      "https://arxiv.org/html/2402.11943v2",
+      "https://arxiv.org/html/2509.22377v1",
+      "https://arxiv.org/abs/1911.03854"
+    ],
+    "history": "Designed after prior dev diagnostics; not blind independent test. No per-example dev labels used to write prompts.",
+    "limitations": "Image prompts referring to provenance/caption context may not be visually verifiable; text prompts describe hypotheses, not proof."
+  },
+  "classes": [
+    {
+      "label": 0,
+      "name": "True",
+      "pairs": [
+        {
+          "image": "A news photograph documenting a genuine event or scene.",
+          "title": "A factual headline reporting an event as it happened."
+        },
+        {
+          "image": "A photograph used in its original factual context.",
+          "title": "A straightforward statement accurately describing its subject."
+        },
+        {
+          "image": "An authentic image accompanying a truthful report.",
+          "title": "A factual description without an invented or deceptive claim."
+        }
+      ]
+    },
+    {
+      "label": 1,
+      "name": "Satire/Parody",
+      "pairs": [
+        {
+          "image": "An image accompanying a satirical or parody news story.",
+          "title": "A satirical headline using an invented event for humor or criticism."
+        },
+        {
+          "image": "An illustration of an intentionally absurd fictional news event.",
+          "title": "A parody of news reporting with an exaggerated or absurd premise."
+        },
+        {
+          "image": "A humorous edited or staged scene used as satire.",
+          "title": "An intentionally fictional statement presented in a satirical style."
+        }
+      ]
+    },
+    {
+      "label": 2,
+      "name": "False Connection",
+      "pairs": [
+        {
+          "image": "A real photograph assigned an unrelated meaning by its caption.",
+          "title": "A headline making a claim that the attached image does not support."
+        },
+        {
+          "image": "An image presented as a different event, subject, or context.",
+          "title": "A caption attributing a different identity or event to the image."
+        },
+        {
+          "image": "An ordinary object whose appearance suggests a different object.",
+          "title": "A caption interpreting a resemblance rather than the actual object."
+        }
+      ]
+    },
+    {
+      "label": 3,
+      "name": "Imposter Content",
+      "pairs": [
+        {
+          "image": "An image attached to content imitating a genuine source or author.",
+          "title": "A post imitating another source or author rather than an authentic report."
+        },
+        {
+          "image": "An image accompanying an automatically generated imitation of a discussion.",
+          "title": "A machine-generated imitation of a Reddit discussion."
+        },
+        {
+          "image": "A news-style image accompanying impersonated content.",
+          "title": "A simulated post assembled from other online discussions."
+        }
+      ]
+    },
+    {
+      "label": 4,
+      "name": "Manipulated Content",
+      "pairs": [
+        {
+          "image": "A photograph altered by adding, removing, or replacing visual elements.",
+          "title": "A caption accompanying an image with digitally altered content."
+        },
+        {
+          "image": "A composite image combining parts of different photographs.",
+          "title": "A description of a fabricated scene created through photo editing."
+        },
+        {
+          "image": "An image with a deliberately modified person, object, or background.",
+          "title": "A post showing a scene changed through visual manipulation."
+        }
+      ]
+    },
+    {
+      "label": 5,
+      "name": "Misleading Content",
+      "pairs": [
+        {
+          "image": "An image framed to give a misleading impression of an event.",
+          "title": "A headline using selective or distorted facts to mislead the reader."
+        },
+        {
+          "image": "A persuasive political illustration or propaganda poster.",
+          "title": "A claim presented through propaganda or deceptive framing."
+        },
+        {
+          "image": "A genuine image selectively presented to distort its original context.",
+          "title": "A statement that omits relevant context or exaggerates a factual claim."
+        }
+      ]
+    }
+  ]
+}

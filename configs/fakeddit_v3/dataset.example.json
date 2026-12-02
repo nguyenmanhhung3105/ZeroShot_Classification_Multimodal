@@ -1,0 +1,14 @@
+{
+  "cohort": "fakeddit_min5words_v3",
+  "synthetic": false,
+  "text_field": "clean_title",
+  "min_words": 5,
+  "word_rule": "english_words_v2",
+  "image_pattern": "{id}.jpg",
+  "image_root": "AUTHORIZED_SOURCE/images",
+  "sources": {
+    "train": "AUTHORIZED_SOURCE/multimodal_train.tsv",
+    "dev": "AUTHORIZED_SOURCE/multimodal_validate.tsv",
+    "test": "AUTHORIZED_SOURCE/multimodal_test_public.tsv"
+  }
+}

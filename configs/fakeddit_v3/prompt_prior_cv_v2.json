@@ -1,0 +1,13 @@
+{
+  "version": "prompt-prior-support-cv-v2",
+  "source_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
+  "base_source": "artifacts/fakeddit_v3/diagnostics/block_regularization_v1",
+  "C": 100,
+  "strengths": [0, 30, 60, 100, 200, 300],
+  "folds": 4,
+  "quota": 64,
+  "seeds": [11, 23, 37, 53, 71],
+  "selection": "each_seed_own_support_oof_macro_f1_tie_smaller_strength",
+  "test_enabled": false,
+  "note": "Original prompt bank fixed. Extend prior strength beyond earlier boundary; select strength using own support labels only, not dev labels or other seeds. One final model per seed. Exploratory protocol design informed by earlier dev, not independent validation."
+}
