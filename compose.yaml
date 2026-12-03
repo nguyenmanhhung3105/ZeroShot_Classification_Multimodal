@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    init: true
+    restart: "no"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+  tunnel:
+    image: cloudflare/cloudflared:2026.11.2
+    profiles: [kaggle]
+    network_mode: "service:web"
+    command: ["tunnel", "--no-autoupdate", "--url", "http://127.0.0.1:8766"]
+    depends_on:
+      web:
+        condition: service_healthy
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    restart: "no"

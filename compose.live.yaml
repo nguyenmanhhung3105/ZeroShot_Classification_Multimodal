@@ -1,0 +1,6 @@
+# Compatibility overlay: v3 live inference now runs on the outbound Kaggle worker.
+# Start with: docker compose -f compose.yaml -f compose.live.yaml --profile kaggle up -d
+services:
+  web:
+    environment:
+      PYTHONUNBUFFERED: "1"

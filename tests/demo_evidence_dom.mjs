@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+class Element {
+  constructor(tag){this.tagName=tag;this.children=[];this.attributes={};this.dataset={};this.style={};this._text='';}
+  append(...nodes){this.children.push(...nodes);}
+  setAttribute(k,v){this.attributes[k]=String(v);}
+  set textContent(v){this._text=String(v);this.children=[];}
+  get textContent(){return this._text+this.children.map(n=>n.textContent).join('');}
+  set innerHTML(v){throw new Error('Untrusted evidence must never be parsed as HTML');}
+}
+const context=vm.createContext({window:{},document:{createElement:t=>new Element(t),createElementNS:(_,t)=>new Element(t)}});
+vm.runInContext(fs.readFileSync('src/fakeddit_v3/web/evidence-ui.js','utf8'),context);
+const ui=context.window.EvidenceUI;
+const title='🙂 Paris café <img onerror=bad>';
+const utf16=title.indexOf('Paris');
+assert.equal(JSON.stringify(ui.cpSpan(title,utf16,utf16+5)),JSON.stringify([2,7]));
+const record={task:'2way',labels:['Real','Fake'],predicted_name:'Real',evidence_status:'insufficient',execution_mode:'synthetic_demo',method_version:'QA-ONLY',
+  metadata:{title,image_size:[100,80],display_image:'data:image/png;base64,AAAA'},
+  evidence:{target:0,score_units:'model_logit',evaluations:9,budget:49,evidence_reason_codes:['EXPLANATION_RULES_NOT_VALIDATED'],interventions:[
+    {kind:'text',pair:'t',start:2,end:7,text:'Paris',before:3,after:2,delta:1,control:false},
+    {kind:'text',pair:'unsafe',start:13,end:Array.from(title).length,text:Array.from(title).slice(13).join(''),before:3,after:3,delta:0,control:false},
+    {kind:'image',pair:'i1',x1:0,y1:0,x2:50,y2:40,before:3,after:2.9,delta:.1,control:false},
+    {kind:'image',pair:'i2',x1:50,y1:40,x2:100,y2:80,before:3,after:3.2,delta:-.2,control:false},
+    {kind:'image',pair:'control',x1:1,y1:1,x2:51,y2:41,before:3,after:2.8,delta:.2,control:true}
+  ]}};
+const walk=node=>[node,...node.children.flatMap(walk)];
+const view=ui.render(record),nodes=walk(view);
+assert.ok(view.textContent.includes('bằng chứng chưa được xác nhận'));
+assert.ok(view.textContent.includes('không phải dự đoán GPU thật'));
+assert.equal(nodes.filter(n=>n.tagName==='g'&&n.attributes.role==='button').length,2);
+assert.equal(nodes.filter(n=>n.className?.includes('evidence-word ')).length,2);
+assert.equal(nodes.filter(n=>n.tagName==='img').length,1);
+assert.equal(nodes.filter(n=>n.tagName==='img'&&n.attributes.onerror).length,0);
+const region=nodes.find(n=>n.dataset.pair==='i2');region.onclick();
+assert.ok(view.textContent.includes('Δ = -0.2000'));
+assert.ok(view.textContent.includes('Thành phần này làm giảm điểm nhãn.'));
+assert.ok(ui.csv(record).includes('control'));
+const unsafe=structuredClone(record);unsafe.evidence.interventions[0].text='=2+3';
+assert.ok(ui.csv(unsafe).includes("'=2+3"));
+const missing=structuredClone(record);delete missing.metadata.display_image;
+assert.equal(walk(ui.render(missing)).filter(n=>n.tagName==='svg').length,0);
+const empty=ui.render({metadata:{title},evidence_status:'not_computed',evidence:{interventions:[]}});
+assert.ok(empty.textContent.includes('Chưa có phép đo'));
+// Small uploads use the same SVG viewBox as large images. Labels must stay in cells.
+const small=structuredClone(record);
+small.metadata.image_size=[32,24];
+for(const grid of [1,4,8]){
+small.evidence.interventions=Array.from({length:grid*grid},(_,i)=>({kind:'image',pair:`small-${i}`,x1:(i%grid)*32/grid,y1:Math.floor(i/grid)*24/grid,x2:(i%grid+1)*32/grid,y2:(Math.floor(i/grid)+1)*24/grid,before:3,after:2.9,delta:.1,control:false}));
+for(const group of walk(ui.render(small)).filter(node=>node.tagName==='g'&&node.attributes.role==='button')){
+  const rect=group.children.find(node=>node.tagName==='rect'),label=group.children.find(node=>node.tagName==='text');
+  const a=rect.attributes,t=label.attributes,font=Number(t['font-size']),stroke=Number(t['stroke-width']);
+  assert.ok(Number(t.y)-font*1.2-stroke/2>=Number(a.y),'Label ascenders must not escape above the image/region');
+  assert.ok(Number(t.y)+font*.3+stroke/2<=Number(a.y)+Number(a.height),'Label descenders must stay in the region');
+  assert.ok(Number(t.x)+font*1.4+stroke/2<=Number(a.x)+Number(a.width),'Two-digit labels must fit the cell');
+}
+}
+console.log('PASS: Unicode offsets, multiple measured regions/words, signed deltas, control exclusion, unvalidated/QA labels, safe DOM and CSV, missing-image fallback');

@@ -78,12 +78,18 @@ def main(argv=None):
     p = commands.add_parser("replay")
     p.add_argument("--input", required=True)
     p.add_argument("--output", required=True)
+    p = commands.add_parser("serve-gateway", help="Original web + authenticated Kaggle worker queue")
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--web-host", choices=["127.0.0.1", "0.0.0.0"], default="127.0.0.1")
     p = commands.add_parser("serve")
     p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--host", choices=["127.0.0.1", "0.0.0.0"], default="127.0.0.1")
+    p.add_argument("--public-origin", help="Exact browser HTTP origin for container binding")
     group = p.add_mutually_exclusive_group()
     group.add_argument("--synthetic", action="store_true")
     group.add_argument("--bundle")
     group.add_argument("--zero-config")
+    group.add_argument("--demo-cases")
     p = commands.add_parser("smoke")
     p.add_argument("--output", required=True)
     p = commands.add_parser("download-images")
@@ -291,10 +297,25 @@ def main(argv=None):
         with exclusive_output(args.output) as stage:
             write_json(stage / "result.json", result)
             seal_files(stage)
+    elif args.command == "serve-gateway":
+        from .demo_service import serve
+
+        serve(args.port, web_host=args.web_host)
+        return
     elif args.command == "serve":
         from .demo import InferenceService, make_server
 
-        server = make_server(InferenceService(synthetic=args.synthetic, bundle=args.bundle, zero_config=args.zero_config), args.port)
+        server = make_server(
+            InferenceService(
+                synthetic=args.synthetic,
+                bundle=args.bundle,
+                zero_config=args.zero_config,
+                demo_cases=args.demo_cases,
+            ),
+            args.port,
+            host=args.host,
+            public_origin=args.public_origin,
+        )
         print(f"Demo: http://127.0.0.1:{server.server_port} (Ctrl+C to stop)", flush=True)
         try:
             server.serve_forever()

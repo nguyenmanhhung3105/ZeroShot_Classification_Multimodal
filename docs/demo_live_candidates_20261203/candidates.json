@@ -1,0 +1,582 @@
+{
+  "mode": "live_candidates",
+  "split": "dev",
+  "source_run": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000",
+  "source_logits_sha256": "6a97babe521787c8dea2c06e64a673bd16fa4273bff50181bf15ee4dc10d6bdb",
+  "source_truth_sha256": "395fa748772ac4f0893273eba857e42c58a44b641e7bce4f2de32531bb0e9180",
+  "selection": "Reviewed candidate inputs from correctly predicted final dev cases, fixed seed 11. Historical success is not proof of current native worker success.",
+  "candidates": [
+    {
+      "id": "58wpoj",
+      "task": "2way",
+      "label": "Real",
+      "title": "more than inmates escape haitian prison",
+      "phrases": [
+        "inmates",
+        "escape",
+        "haitian prison"
+      ],
+      "image": "images/58wpoj.jpg",
+      "image_sha256": "d45849ff358f7a3faebe17067748bbc17a0c865055f69b4ddfec4f23c1ab44a4",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 0,
+        "few_shot": 0
+      }
+    },
+    {
+      "id": "cq1fpso",
+      "task": "2way",
+      "label": "Fake",
+      "title": "that should balance the scales",
+      "phrases": [
+        "that should",
+        "balance",
+        "the scales"
+      ],
+      "image": "images/cq1fpso.jpg",
+      "image_sha256": "498db910b1e073e6dca547c90f4ddb7f72775afeb803af355d374fa8b8eea65c",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 1,
+        "few_shot": 1
+      }
+    },
+    {
+      "id": "3ivtld",
+      "task": "6way",
+      "label": "True",
+      "title": "earthquake safety drill in japan",
+      "phrases": [
+        "earthquake safety drill",
+        "in japan"
+      ],
+      "image": "images/3ivtld.jpg",
+      "image_sha256": "cbad06743e2c669d81d30f75483f2139ab92fcb5ed35ddf8adbb5076610e185d",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 0,
+        "few_shot": 0
+      }
+    },
+    {
+      "id": "72vwgz",
+      "task": "6way",
+      "label": "Satire/Parody",
+      "title": "charlie kelly king of the rats",
+      "phrases": [
+        "charlie kelly",
+        "king of the rats"
+      ],
+      "image": "images/72vwgz.jpg",
+      "image_sha256": "73cccfcee047804e4c774cdac007007ad64e7f097ede73d20da27a7b6bb66fc4",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 1,
+        "few_shot": 1
+      }
+    },
+    {
+      "id": "cyovhv",
+      "task": "6way",
+      "label": "False Connection",
+      "title": "the trees on this plate in my grandparents house look like a dinosaur",
+      "phrases": [
+        "the trees on this plate",
+        "my grandparents house",
+        "look like a dinosaur"
+      ],
+      "image": "images/cyovhv.jpg",
+      "image_sha256": "ca2e7742b9e54ffd51dba7bc797dfd1b6ff36945df032c2fc3f8f86879d9ec3e",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 2,
+        "few_shot": 2
+      }
+    },
+    {
+      "id": "8rwwwg",
+      "task": "6way",
+      "label": "Imposter Content",
+      "title": "theres never such thing as a way to settle an argument",
+      "phrases": [
+        "theres never",
+        "such thing",
+        "settle an argument"
+      ],
+      "image": "images/8rwwwg.jpg",
+      "image_sha256": "44989ddbb57465c7abda1ec81374e9a66631ecd78d33c06ab79d260be27ee626",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 3,
+        "few_shot": 3
+      }
+    },
+    {
+      "id": "cq1fpso",
+      "task": "6way",
+      "label": "Manipulated Content",
+      "title": "that should balance the scales",
+      "phrases": [
+        "that should",
+        "balance",
+        "the scales"
+      ],
+      "image": "images/cq1fpso.jpg",
+      "image_sha256": "498db910b1e073e6dca547c90f4ddb7f72775afeb803af355d374fa8b8eea65c",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 4,
+        "few_shot": 4
+      }
+    },
+    {
+      "id": "6yju3i",
+      "task": "6way",
+      "label": "Misleading Content",
+      "title": "i am the bomber wwii motor industry poster uk s",
+      "phrases": [
+        "the bomber",
+        "motor industry poster"
+      ],
+      "image": "images/6yju3i.jpg",
+      "image_sha256": "38137866bfa8938b63ac44e5ea530cea5046ebd5080f7b64581a1fe43812ab96",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 5,
+        "few_shot": 5
+      }
+    },
+    {
+      "id": "ca26qe",
+      "task": "6way",
+      "label": "True",
+      "title": "watermelons used as signs in a buffet",
+      "phrases": [
+        "watermelons",
+        "as signs",
+        "in a buffet"
+      ],
+      "image": "images/ca26qe.jpg",
+      "image_sha256": "c45f1fbe2916f6e5d7f4f795f17c271a4e4429fefa15eb7c8a1a02fd43400425",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 0,
+        "few_shot": 0
+      }
+    },
+    {
+      "id": "cs7v8k",
+      "task": "6way",
+      "label": "Satire/Parody",
+      "title": "miami sunset the seinfeld tapes",
+      "phrases": [
+        "miami sunset",
+        "the seinfeld tapes"
+      ],
+      "image": "images/cs7v8k.jpg",
+      "image_sha256": "283932819edcdc651574b97da40b1dd9d1b24c012265b1a147945339c1b5bce9",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 1,
+        "few_shot": 1
+      }
+    },
+    {
+      "id": "52ylqv",
+      "task": "6way",
+      "label": "False Connection",
+      "title": "this candle holder of ours looks terrified",
+      "phrases": [
+        "this candle holder",
+        "of ours",
+        "looks terrified"
+      ],
+      "image": "images/52ylqv.jpg",
+      "image_sha256": "227020d3a6cd1b225f254d8b522bb5bc20d016f0fedf070848c56d913cb11209",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 2,
+        "few_shot": 2
+      }
+    },
+    {
+      "id": "4ano8b",
+      "task": "6way",
+      "label": "Imposter Content",
+      "title": "i did not read the card and therefore we human should implement in their home",
+      "phrases": [
+        "did not read the card",
+        "we human",
+        "in their home"
+      ],
+      "image": "images/4ano8b.jpg",
+      "image_sha256": "84eea0ec9232a036c9a8c4480abc1f0d3cd4ffc2a1e440e7e6bfbbbefd91d384",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 3,
+        "few_shot": 3
+      }
+    },
+    {
+      "id": "hhdev",
+      "task": "6way",
+      "label": "Misleading Content",
+      "title": "american wwii loose talk can cause this",
+      "phrases": [
+        "american wwii",
+        "loose talk",
+        "cause this"
+      ],
+      "image": "images/hhdev.jpg",
+      "image_sha256": "88b201f7492c74d778e5935bfdd6c95501ab1b29d1e75477e50fb37777a81969",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 5,
+        "few_shot": 5
+      }
+    },
+    {
+      "id": "36rffl",
+      "task": "6way",
+      "label": "True",
+      "title": "the duke of edinburgh smiling at people at a garden party",
+      "phrases": [
+        "the duke of edinburgh",
+        "smiling at people",
+        "at a garden party"
+      ],
+      "image": "images/36rffl.jpg",
+      "image_sha256": "db9f09ddc24b369f125853d2dc61e2173dfbe8ff9240dc846aae80648403b559",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 0,
+        "few_shot": 0
+      }
+    },
+    {
+      "id": "b87pqm",
+      "task": "6way",
+      "label": "Satire/Parody",
+      "title": "tony forest my mix u",
+      "phrases": [
+        "tony forest",
+        "my mix"
+      ],
+      "image": "images/b87pqm.jpg",
+      "image_sha256": "1a52e97213b41cec1638f44cf8b258d43580e8d26605bbcfba608fbbd937f838",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 1,
+        "few_shot": 1
+      }
+    },
+    {
+      "id": "1bo3q3",
+      "task": "6way",
+      "label": "False Connection",
+      "title": "my nose is too long",
+      "phrases": [
+        "my nose",
+        "too long"
+      ],
+      "image": "images/1bo3q3.jpg",
+      "image_sha256": "b33cef4c9eea11bd817e90f424d9080b7be0890aab592ccc7e8255ef8e2c5403",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 2,
+        "few_shot": 2
+      }
+    },
+    {
+      "id": "7f0ie2",
+      "task": "6way",
+      "label": "Imposter Content",
+      "title": "years ago today and was the first species to achieve interstellar travel",
+      "phrases": [
+        "years ago today",
+        "the first species",
+        "interstellar travel"
+      ],
+      "image": "images/7f0ie2.jpg",
+      "image_sha256": "368cfc6e924ce5a407fe073d22424222ddf44f5452033f2457e54ff00d352664",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 3,
+        "few_shot": 3
+      }
+    },
+    {
+      "id": "23wtca",
+      "task": "6way",
+      "label": "Misleading Content",
+      "title": "this is the opportunity get up and move forward by initiating fight for independence leaflet dropped by japanese forces on northern india during wwii text written in both hindi bangla x",
+      "phrases": [
+        "the opportunity",
+        "fight for independence",
+        "japanese forces",
+        "northern india",
+        "both hindi bangla"
+      ],
+      "image": "images/23wtca.jpg",
+      "image_sha256": "ce23ba2a9f38fcb3af511d0c490ca14818a42212f373d128d82ae30ec7b506fd",
+      "historical_seed": 11,
+      "historical_predictions": {
+        "zero_shot": 5,
+        "few_shot": 5
+      }
+    },
+    {
+      "id": "3amock",
+      "task": "6way",
+      "label": "Satire/Parody",
+      "title": "fossil fuel memes oil spills are a beach",
+      "phrases": [
+        "fossil fuel memes",
+        "oil spills",
+        "a beach"
+      ],
+      "image": "images/3amock.jpg",
+      "image_sha256": "a0ddcf1f8812c13a27c15817685f9043582e65a5fb5c242c7dcfd323e74db729",
+      "historical_proof": {
+        "source": "results/zero_shot/fixed_vt/dev_n1500/20261129T194100Z_zs_v1/fixed/predictions.tsv",
+        "method": "fixed_vt_v1",
+        "prediction": 1
+      }
+    },
+    {
+      "id": "4c1s93",
+      "task": "6way",
+      "label": "False Connection",
+      "title": "a painting of a city skyline",
+      "phrases": [
+        "a painting",
+        "a city skyline"
+      ],
+      "image": "images/4c1s93.jpg",
+      "image_sha256": "b5f6fd5e317ee406fc222e57cd3403effd5fcdeed2f65f682d919810ab193c75",
+      "historical_proof": {
+        "source": "results/zero_shot/fixed_vt/dev_n1500/20261129T194100Z_zs_v1/fixed/predictions.tsv",
+        "method": "fixed_vt_v1",
+        "prediction": 2
+      }
+    },
+    {
+      "id": "4wjr0i",
+      "task": "6way",
+      "label": "Misleading Content",
+      "title": "fly the flag advertisement made by air canada drawing from nationalisticpatriotic themes",
+      "phrases": [
+        "fly the flag",
+        "air canada",
+        "nationalisticpatriotic themes"
+      ],
+      "image": "images/4wjr0i.jpg",
+      "image_sha256": "74fea7f3989a45142693685f1252ca2290fbba92ef50f26818979bac45700378",
+      "historical_proof": {
+        "source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000/dev_logits.npz",
+        "array": "zero_shot_6way_11",
+        "prediction": 5
+      }
+    },
+    {
+      "id": "86kvii",
+      "task": "6way",
+      "label": "Satire/Parody",
+      "title": "us military announces plan to consolidate all wars into final epic battle",
+      "phrases": [
+        "us military",
+        "consolidate all wars",
+        "final epic battle"
+      ],
+      "image": "images/86kvii.jpg",
+      "image_sha256": "cb737a1469fc299647224a86c7bcacc27acdc669ce7f79dabf89a5811d46a96f",
+      "historical_proof": {
+        "source": "results/zero_shot/fixed_vt/dev_n1500/20261129T194100Z_zs_v1/fixed/predictions.tsv",
+        "method": "fixed_vt_v1",
+        "prediction": 1
+      }
+    },
+    {
+      "id": "28xfev",
+      "task": "6way",
+      "label": "False Connection",
+      "title": "an abstract painting of the new york city skyline",
+      "phrases": [
+        "an abstract painting",
+        "the new york city skyline"
+      ],
+      "image": "images/28xfev.jpg",
+      "image_sha256": "b02eac7460be1555a5c18e7054e127a3c9ac776405e17a5b4366972ec2818ed6",
+      "historical_proof": {
+        "source": "results/zero_shot/fixed_vt/dev_n1500/20261129T194100Z_zs_v1/fixed/predictions.tsv",
+        "method": "fixed_vt_v1",
+        "prediction": 2
+      }
+    },
+    {
+      "id": "bbzhzx",
+      "task": "6way",
+      "label": "Misleading Content",
+      "title": "you are invited to walmart walmarts first advertisement",
+      "phrases": [
+        "invited to walmart",
+        "first advertisement"
+      ],
+      "image": "images/bbzhzx.jpg",
+      "image_sha256": "2cef57476a0dca8c73af2d7b08a768466502531240562fc9e99bc66cc13b5317",
+      "historical_proof": {
+        "source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000/dev_logits.npz",
+        "array": "zero_shot_6way_11",
+        "prediction": 5
+      }
+    },
+    {
+      "id": "3xmi2x",
+      "task": "6way",
+      "label": "Satire/Parody",
+      "title": "call to ban juggling whilst driving",
+      "phrases": [
+        "ban juggling",
+        "whilst driving"
+      ],
+      "image": "images/3xmi2x.jpg",
+      "image_sha256": "b6e6157c83d63fa4789df779274d9df3cae1811fd8babdde2877ce377b516314",
+      "historical_proof": {
+        "source": "results/zero_shot/fixed_vt/dev_n1500/20261129T194100Z_zs_v1/fixed/predictions.tsv",
+        "method": "fixed_vt_v1",
+        "prediction": 1
+      }
+    },
+    {
+      "id": "81z4rm",
+      "task": "6way",
+      "label": "False Connection",
+      "title": "space x falcon heavy prepping for launch th",
+      "phrases": [
+        "space x",
+        "falcon heavy",
+        "prepping for launch"
+      ],
+      "image": "images/81z4rm.jpg",
+      "image_sha256": "17269b8aea33afa8e3869c606e78ba4e5fab391d45514877b4db40aaf99098c1",
+      "historical_proof": {
+        "source": "results/zero_shot/fixed_vt/dev_n1500/20261129T194100Z_zs_v1/fixed/predictions.tsv",
+        "method": "fixed_vt_v1",
+        "prediction": 2
+      }
+    },
+    {
+      "id": "qhwud",
+      "task": "6way",
+      "label": "Misleading Content",
+      "title": "is your washroom breeding bolsheviks ad for scottissue that promotes employers keeping clean facilities to help prevent workers from becoming dissatisfied s",
+      "phrases": [
+        "your washroom",
+        "breeding bolsheviks",
+        "employers keeping clean facilities",
+        "workers from becoming dissatisfied"
+      ],
+      "image": "images/qhwud.jpg",
+      "image_sha256": "a0de884dbc34d6a7fa26ba2d319b47496678e7961711422a5b5d485cf9a91114",
+      "historical_proof": {
+        "source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000/dev_logits.npz",
+        "array": "zero_shot_6way_11",
+        "prediction": 5
+      }
+    },
+    {
+      "id": "c25yyr",
+      "task": "6way",
+      "label": "Misleading Content",
+      "title": "why buzzfeed doesnt do clickbait",
+      "phrases": [
+        "why buzzfeed",
+        "doesnt do clickbait"
+      ],
+      "image": "images/c25yyr.jpg",
+      "image_sha256": "ee4e3302dc9e0b2fb40db415e0c11bf2499d4eefb0ea6b97fc30788c234bbdca",
+      "historical_proof": {
+        "source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000/dev_logits.npz",
+        "array": "zero_shot_6way_11",
+        "prediction": 5
+      }
+    },
+    {
+      "id": "5k0zdh",
+      "task": "6way",
+      "label": "Misleading Content",
+      "title": "game theory the real reason youtube is broken",
+      "phrases": [
+        "game theory",
+        "the real reason",
+        "youtube is broken"
+      ],
+      "image": "images/5k0zdh.jpg",
+      "image_sha256": "547404eb6e37e83073699b602f5d110b713392e173191020a71b6f9d4210e805",
+      "historical_proof": {
+        "source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000/dev_logits.npz",
+        "array": "zero_shot_6way_11",
+        "prediction": 5
+      }
+    },
+    {
+      "id": "1m1re6",
+      "task": "6way",
+      "label": "Misleading Content",
+      "title": "some call him pig police billboard from ann arbor michigan psa",
+      "phrases": [
+        "some call him pig",
+        "police billboard",
+        "ann arbor michigan"
+      ],
+      "image": "images/1m1re6.jpg",
+      "image_sha256": "1339c4c3d34a008425fe3511b98caae8eab1888a73a4196c99d5bcae9bc4f401",
+      "historical_proof": {
+        "source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000/dev_logits.npz",
+        "array": "zero_shot_6way_11",
+        "prediction": 5
+      }
+    },
+    {
+      "id": "6to1y4",
+      "task": "6way",
+      "label": "Misleading Content",
+      "title": "sign on a store owned by japanese in little tokyo la thanking customers for their patronage after their forced evacuation and internment by executive order",
+      "phrases": [
+        "sign on a store",
+        "japanese in little tokyo la",
+        "thanking customers",
+        "their forced evacuation",
+        "executive order"
+      ],
+      "image": "images/6to1y4.jpg",
+      "image_sha256": "410100a6579eaede91ce034f741698ffebb10057af3b7bb27ac7c5614c8294f4",
+      "historical_proof": {
+        "source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000/dev_logits.npz",
+        "array": "zero_shot_6way_11",
+        "prediction": 5
+      }
+    },
+    {
+      "id": "1heuxi",
+      "task": "6way",
+      "label": "Misleading Content",
+      "title": "for the oldest canadians a new future canadian residential school video",
+      "phrases": [
+        "the oldest canadians",
+        "a new future",
+        "canadian residential school"
+      ],
+      "image": "images/1heuxi.jpg",
+      "image_sha256": "ecbcfc82341e61e22a113534ceafe3d542b43db00b08b204bb3d72da00ea9ab3",
+      "historical_proof": {
+        "source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000/dev_logits.npz",
+        "array": "zero_shot_6way_11",
+        "prediction": 5
+      }
+    }
+  ],
+  "additional_candidates_note": "Nine extra inputs for the three missing classes only; use --resume to keep prior captures and skip all previously attempted inputs. Worker configuration unchanged.",
+  "last_addition": "Five additional Misleading candidates only; worker/model unchanged. This is a bounded candidate list, not a guarantee of success."
+}

@@ -1,6 +1,550 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fakeddit · Image & Title Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
-<body><header><span class="wordmark">F / 06</span><span>IMAGE & TITLE LAB <small>Fakeddit v3</small></span><span id="mode" class="badge">Đang kết nối…</span></header>
-<main><section class="intro"><p class="eyebrow">HAI TASK · ẢNH VÀ TIÊU ĐỀ</p><h1>Đọc ảnh. Đọc tiêu đề.<br>Kiểm tra điều mô hình sử dụng.</h1><p>Điểm dự đoán và chất lượng bằng chứng là hai trạng thái độc lập. Kết quả không xác nhận sự thật của sự kiện.</p></section>
-<div class="layout"><section class="panel"><h2>01 / Đầu vào</h2><form id="form"><label for="image">Ảnh</label><input id="image" type="file" accept="image/*" required><label for="title">Tiêu đề gốc</label><textarea id="title" rows="4" placeholder="Nhập tiêu đề bằng ngôn ngữ gốc…" required></textarea><label for="task">Task phân loại</label><select id="task"><option value="6way">Sáu lớp Fakeddit</option><option value="2way">Real / Fake trực tiếp</option></select><label for="language">Ngôn ngữ</label><select id="language"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="und">Khác / chưa xác định</option></select><label class="check"><input id="explain" type="checkbox"> Đo bằng chứng bằng occlusion (tối đa 49 lượt)</label><p class="hint">Để bảo toàn tên riêng và phủ định, chọn cụm đã rà soát trong tiêu đề; nếu bỏ trống sẽ chỉ kiểm ảnh.</p><label for="spans">Offset cụm đã rà soát — JSON [[start,end],…]</label><input id="spans" value="[]" aria-describedby="offset-note"><p id="offset-note" class="hint">Unicode code point, bắt đầu từ 0; không chọn cụm cắt giữa tên riêng hoặc phủ định.</p><button id="run" type="submit">Phân tích cặp ảnh–tiêu đề →</button></form><hr><h3>Xem lại kết quả</h3><label for="saved">Mở JSON đã lưu — không tính lại mô hình</label><input id="saved" type="file" accept="application/json"></section>
-<section class="panel result" aria-live="polite"><h2>02 / Kết quả</h2><p id="message">Chưa có dự đoán. Tải ảnh và nhập tiêu đề, hoặc mở kết quả đã lưu.</p><div id="content" hidden><div class="result-head"><h3 id="label"></h3><strong id="score"></strong></div><p id="states"></p><p id="reason"></p><figure id="figure"><img id="preview" alt="Ảnh đầu vào và vùng bằng chứng"><svg id="overlay" aria-label="Vùng ảnh ảnh hưởng"></svg></figure><p id="marked-title"></p><p id="explanation"></p><div id="branches"></div><button id="download" type="button" class="secondary">Lưu JSON để xem lại</button><details><summary>Chi tiết phép đo và metadata</summary><pre id="details"></pre></details></div></section></div><footer>MetaCLIP2 Worldwide · Frozen encoder · Không OCR hoặc mô hình sinh lời giải thích</footer></main></body></html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Thực nghiệm phân loại nội dung ảnh–tiêu đề trên Fakeddit: zero-shot, thích nghi không nhãn và few-shot.">
+<title>VLM Classifier · Phân loại nội dung đa phương thức</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/simulations.css">
+<script src="/analytics.js" defer></script>
+<script src="/simulations-recipes.js" defer></script>
+<script src="/simulations-stage.js" defer></script>
+<script src="/simulations.js" defer></script>
+<script src="/evidence-ui.js" defer></script>
+<script src="/app.js" defer>
+</script>
+</head>
+<body>
+<a class="skip" href="#workspace">Đến nội dung chính</a>
+<aside class="sidebar">
+<a class="brand" href="#view-overview" aria-label="VLM Classifier — Bài toán">
+<svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+<rect x="3" y="5" width="18" height="16" rx="4"/>
+<path d="m6 17 4-5 4 3 4-4M8 9h1"/>
+<rect x="3" y="27" width="18" height="16" rx="4"/>
+<path d="M8 32h8m-4 0v7M23 13h6v22h-6m6-11h6"/>
+<rect x="36" y="18" width="9" height="12" rx="3"/>
+</svg>
+<span>VLM <span class="brand-second">Classifier</span>
+</span>
+</a>
+<p class="sidebar-caption">PHÂN LOẠI ẢNH–TIÊU ĐỀ</p>
+<nav aria-label="Điều hướng báo cáo">
+<a href="#view-overview" data-page="overview" aria-current="page">
+<span class="nav-icon" aria-hidden="true">▤</span>Bài toán</a>
+<a href="#view-simulations" data-page="simulations">
+<span class="nav-icon" aria-hidden="true">▷</span>Mô phỏng phương pháp</a>
+<a href="#view-setup" data-page="setup">
+<span class="nav-icon" aria-hidden="true">⊞</span>Cấu hình suy luận</a>
+<a href="#view-results" data-page="results">
+<span class="nav-icon" aria-hidden="true">▥</span>Kết quả suy luận</a>
+<a href="#view-experiments" data-page="experiments">
+<span class="nav-icon" aria-hidden="true">▦</span>Kết quả thực nghiệm</a>
+<a href="#view-history" data-page="history">
+<span class="nav-icon" aria-hidden="true">◷</span>Lịch sử</a>
+</nav>
+<div class="sidebar-bottom">
+<span class="sidebar-rule">
+</span>
+<strong>Phân loại nội dung</strong>
+<span>Demo Fakeddit · Biểu đồ benchmark</span>
+<span>Zero-shot · Thích nghi · Few-shot</span>
+</div>
+</aside>
+<div class="app-shell">
+<header class="topbar">
+<span class="breadcrumb">THỰC NGHIỆM <span>/</span> <strong id="current-section">Bài toán</strong>
+</span>
+<div class="top-actions">
+<span id="local-state" class="local-state">Đang kiểm tra API</span>
+<button id="connection-open" class="button secondary small">Thiết lập kết nối</button>
+</div>
+</header>
+<main id="workspace" tabindex="-1">
+<div id="app-error" class="notice danger" role="alert" hidden>
+</div>
+<section id="view-overview" class="page-view" aria-labelledby="overview-title">
+<div class="page-heading">
+<div>
+<p class="eyebrow">BÀI TOÁN NGHIÊN CỨU</p>
+<h1 id="overview-title" tabindex="-1">Phân loại nội dung<br>đa phương thức</h1>
+<p class="lead">Phân loại bài đăng từ hình ảnh và tiêu đề theo hệ nhãn Fakeddit.</p>
+</div>
+<span class="dataset-label">ẢNH + VĂN BẢN</span>
+</div>
+<article class="panel overview-flow">
+<div class="panel-heading">
+<div>
+<span class="section-label">LUỒNG XỬ LÝ</span>
+<h2>Quy trình phân loại</h2>
+</div>
+<span class="chip neutral">Bộ mã hóa đóng băng</span>
+</div>
+<div class="flow" aria-label="Ảnh và tiêu đề được mã hóa thành đặc trưng, sau đó phân loại theo cấu hình đã chọn">
+<div class="flow-node">
+<span class="flow-index">ĐẦU VÀO</span>
+<strong>Ảnh &amp; tiêu đề</strong>
+<p>Nội dung bài đăng</p>
+<div class="flow-symbols" aria-hidden="true">
+<span>IMG</span>
+<span>TXT</span>
+</div>
+</div>
+<span class="flow-arrow" aria-hidden="true">→</span>
+<div class="flow-node">
+<span class="flow-index">BIỂU DIỄN</span>
+<strong>Backbone VLM</strong>
+<p>Vector đặc trưng ảnh và văn bản</p>
+<div class="embedding" aria-hidden="true">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+</div>
+<span class="flow-arrow" aria-hidden="true">→</span>
+<div class="flow-node">
+<span class="flow-index">PHÂN LOẠI</span>
+<strong>Phương pháp phân loại</strong>
+<p>Zero-shot, thích nghi hoặc few-shot</p>
+<span class="technical-pill">2-way / 6-way</span>
+</div>
+<span class="flow-arrow" aria-hidden="true">→</span>
+<div class="flow-node output">
+<span class="flow-index">ĐẦU RA</span>
+<strong>Nhãn dự đoán</strong>
+<p>Nhị phân hoặc sáu lớp</p>
+<span class="technical-pill">Real / Fake / Subtype</span>
+</div>
+</div>
+</article>
+<div class="overview-columns">
+<article class="panel taxonomy-panel">
+<div class="panel-heading">
+<div>
+<span class="section-label">HỆ NHÃN</span>
+<h2>Hai task độc lập</h2>
+</div>
+</div>
+<div class="taxonomy-level">
+<span class="level-label">NHỊ PHÂN</span>
+<div class="label-list">
+<span class="class-label real">Real</span>
+<span class="class-label fake">Fake</span>
+</div>
+</div>
+<div class="taxonomy-level">
+<span class="level-label">SÁU LỚP</span>
+<div class="label-list">
+<span class="class-label real">True / Real</span>
+<span class="class-label">Satire/Parody</span>
+<span class="class-label">False Connection</span>
+<span class="class-label">Imposter Content</span>
+<span class="class-label">Manipulated Content</span>
+<span class="class-label">Misleading Content</span>
+</div>
+</div>
+<p class="panel-note">Hệ nhãn theo bộ dữ liệu Fakeddit. Kết quả phân loại không thay thế việc xác minh thông tin.</p>
+</article>
+<article class="panel protocol-panel">
+<div class="panel-heading">
+<div>
+<span class="section-label">CẤU TRÚC SUY LUẬN</span>
+<h2>Hai task độc lập 2-way và 6-way</h2>
+</div>
+</div>
+<div class="protocol-line">
+<span class="protocol-tag">2-way</span>
+<div>
+<strong>Phân loại trực tiếp</strong>
+<p>Chọn nhãn từ tập lớp của bài toán.</p>
+</div>
+</div>
+<div class="protocol-line">
+<span class="protocol-tag">6-way</span>
+<div>
+<strong>Phân loại sáu lớp trực tiếp</strong>
+<p>Task 2-way có hai logit riêng; không collapse dự đoán từ 6-way.</p>
+</div>
+</div>
+<p class="panel-note">Bộ mã hóa, phương pháp và nguồn đầu vào được ghi riêng trong từng kết quả.</p>
+</article>
+</div>
+<article class="panel method-overview">
+<div class="panel-heading">
+<div>
+<span class="section-label">NHÓM PHƯƠNG PHÁP</span>
+<h2>Cơ chế học và suy luận</h2>
+</div>
+<a href="#view-setup" class="button primary">Cấu hình suy luận</a>
+</div>
+<div class="method-family-grid">
+<div class="family-summary zero">
+<span class="family-line">
+</span>
+<h3>Zero-shot</h3>
+<p>So sánh đặc trưng đầu vào với mô tả lớp, không huấn luyện bộ phân loại bằng nhãn train.</p>
+<span>MetaCLIP2 · Prompt cố định · Fusion 0,75 / 0,25</span>
+</div>
+<div class="family-summary adaptation">
+<span class="family-line">
+</span>
+<h3>Thích nghi không nhãn</h3>
+<p>Sử dụng một nhóm mẫu không nhãn để điều chỉnh dự đoán. Khi demo, cần có nhóm tham chiếu.</p>
+<span>Contextual · ảnh–tiêu đề</span>
+</div>
+<div class="family-summary fewshot">
+<span class="family-line">
+</span>
+<h3>Few-shot</h3>
+<p>Bộ phân loại tuyến tính được huấn luyện bằng tập hỗ trợ có nhãn; trọng số backbone được giữ nguyên.</p>
+<span>Ảnh · Ảnh + tiêu đề</span>
+</div>
+</div>
+</article>
+</section>
+<section id="view-simulations" class="page-view" aria-labelledby="simulations-title" hidden>
+<div class="page-heading compact"><div>
+<h1 id="simulations-title" tabindex="-1">Mô phỏng phương pháp</h1>
+</div><span class="chip neutral">Cơ chế minh họa · không suy luận</span></div>
+<div id="sim-families" class="sim-families" role="group" aria-label="Nhóm phương pháp"></div>
+<div id="sim-tabs" class="simulation-tabs" role="tablist" aria-label="Chọn mô phỏng phương pháp"></div>
+<div id="sim-workspace" role="tabpanel" aria-labelledby="sim-tab-stata">
+<div class="simulation-topline"><div><h2 id="sim-method-title"></h2><p id="sim-stage"></p></div>
+<label for="sim-case" class="simulation-case-label">Tình huống<select id="sim-case"></select></label></div>
+<article class="simulation-theater">
+<div id="sim-input-preview" class="sim-input-preview"></div>
+<div id="sim-visual" class="simulation-visual"></div>
+<div id="sim-calculation" class="sim-calculation" aria-live="polite"></div>
+<div class="simulation-player">
+<div class="simulation-actions"><button id="sim-play" type="button" class="button primary small">▶ Chạy mô phỏng</button><button id="sim-prev" type="button" class="button secondary small">← Trước</button><button id="sim-next" type="button" class="button secondary small">Tiếp →</button><button id="sim-restart" type="button" class="text-button">↺ Từ đầu</button></div>
+<div class="simulation-options"><label for="sim-speed">Tốc độ<select id="sim-speed"><option value="1">1×</option><option value="0.75">0,75×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label><button id="sim-present" type="button" class="button secondary small" aria-pressed="false">Trình chiếu</button></div>
+<div id="sim-timeline" class="sim-timeline" role="group" aria-label="Chọn bước mô phỏng"></div>
+</div>
+<div id="sim-output" class="simulation-output" aria-live="polite" aria-atomic="true"></div>
+</article>
+<details id="sim-details" class="sim-details"><summary>Giải thích bước đang xem</summary>
+<p id="sim-method-note"></p><p id="sim-source" class="field-note"></p>
+<div id="sim-explanation" class="simulation-explanation" aria-live="polite" aria-atomic="true"></div>
+</details>
+</div>
+</section>
+<section id="view-setup" class="page-view" aria-labelledby="setup-title" hidden>
+<div class="page-heading compact">
+<div>
+<p class="eyebrow">THIẾT LẬP THỰC NGHIỆM</p>
+<h1 id="setup-title" tabindex="-1">Cấu hình suy luận</h1>
+<p class="lead">So sánh dự đoán chỉ dùng ảnh với dự đoán dùng cả ảnh và tiêu đề của cùng bài đăng.</p>
+</div>
+</div>
+<section class="panel demo-examples" aria-labelledby="demo-title">
+<div class="panel-heading"><h2 id="demo-title">Chọn mẫu chạy thử</h2><span id="demo-count" class="chip neutral" role="status"></span></div>
+<p>Chọn mẫu để điền ảnh và tiêu đề, sau đó bấm Chạy phân loại. Nhãn trên thẻ là nhãn tham chiếu của dữ liệu.</p>
+<div class="demo-task-tabs" role="group" aria-label="Bài toán của bộ mẫu">
+<button type="button" class="button secondary" data-demo-task="2way" aria-pressed="true">2-way · 2 mẫu</button>
+<button type="button" class="button secondary" data-demo-task="6way" aria-pressed="false">6-way · 6 mẫu</button>
+</div>
+<div id="demo-picker" class="demo-sample-grid"></div>
+<p id="demo-selection" class="field-note" role="status" aria-live="polite"></p>
+</section>
+<form id="classify-form" data-ready="false">
+<div class="configuration-grid">
+<div class="input-column">
+<section class="panel input-panel">
+<div class="panel-heading">
+<h2>Bài đăng đầu vào</h2>
+<span class="chip neutral">Fakeddit</span>
+</div>
+<label for="image" class="upload" id="upload-zone">
+<span id="upload-prompt">
+<svg aria-hidden="true" viewBox="0 0 48 48">
+<rect x="7" y="7" width="34" height="34" rx="6"/>
+<circle cx="18" cy="18" r="4"/>
+<path d="m8 35 10-10 8 8 6-6 9 9"/>
+</svg>
+<strong>Chọn hình ảnh</strong>
+<span>hoặc kéo thả tệp</span>
+<small>JPEG, PNG, WebP · ≤ 8 MB</small>
+</span>
+<img id="preview" alt="Ảnh đầu vào đã chọn" hidden>
+</label>
+<input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required>
+<div class="file-line">
+<span id="file-name">Chưa chọn tệp</span>
+<button type="button" id="image-change" class="text-button">Đổi ảnh</button>
+</div>
+<label for="title">Tiêu đề bài đăng</label>
+<textarea id="title" name="title" rows="3" maxlength="2000" required placeholder="Tiêu đề gốc đi kèm ảnh">
+</textarea>
+<p class="field-note">Ảnh và tiêu đề gốc của cùng bài đăng được gửi cho các phương pháp đã chọn.</p>
+<div class="explanation-settings">
+<label class="explanation-toggle"><input id="explain" type="checkbox" checked> Phân tích vùng ảnh và cụm chữ ảnh hưởng đến nhãn</label>
+<div id="explanation-controls">
+<p class="field-note">Ảnh được chia thành 16 vùng để đo. Chọn tối đa 8 từ/cụm để đo cùng ảnh; chọn nguyên cụm, tránh cắt giữa tên riêng hoặc phủ định.</p>
+<label for="explanation-language">Ngôn ngữ tiêu đề</label><select id="explanation-language"><option value="en">English · mẫu Fakeddit</option><option value="vi">Tiếng Việt</option><option value="und">Khác / chưa xác định</option></select>
+<div id="evidence-words" class="evidence-word-choices" role="group" aria-label="Chọn từ trong tiêu đề để đo ảnh hưởng"></div>
+<div class="evidence-editor-actions"><button id="evidence-add-span" type="button" class="text-button">Thêm cụm đang bôi đen</button><button id="evidence-clear-spans" type="button" class="text-button">Bỏ các cụm đã chọn</button></div>
+<div id="evidence-selected" class="evidence-word-choices" aria-label="Các cụm đã chọn"></div>
+<p id="evidence-selection-note" class="field-note" role="status"></p>
+</div>
+</div>
+</section>
+<section class="panel settings-panel">
+<div class="panel-heading">
+<h2>Bài toán &amp; backbone</h2>
+</div>
+<label for="task">Bài toán</label>
+<select id="task">
+<option value="2way">Nhị phân · Real / Fake</option>
+<option value="6way">Phân loại 6 lớp</option>
+</select>
+<label for="pipeline">Pipeline</label>
+<select id="pipeline"><option value="single">Trực tiếp · hai task độc lập</option></select>
+<fieldset>
+<legend>Backbone</legend>
+<div id="backbones" class="choice-list backbone-list">
+</div>
+</fieldset>
+</section>
+</div>
+<section class="panel methods-panel">
+<div class="panel-heading">
+<div>
+<span class="section-label">PHƯƠNG PHÁP SO SÁNH</span>
+<h2>Phương pháp <span id="method-count" class="count-label">
+</span>
+</h2>
+</div>
+</div>
+<div class="selection-actions">
+<button type="button" id="select-all" class="text-button">Chọn tất cả phù hợp</button>
+<button type="button" id="select-none" class="text-button">Bỏ chọn</button>
+</div>
+<div id="methods">
+</div>
+<p class="panel-note">Worker phục vụ zero-shot ảnh–tiêu đề; few-shot cần bundle đã nạp. Contextual là pipeline trong dự án và chưa được tích hợp vào worker native. Phương pháp thiếu tài nguyên sẽ hiển thị lý do trong bảng kết quả.</p>
+</section>
+</div>
+<div class="run-toolbar">
+<div>
+<strong>Cấu hình đã chọn</strong>
+<span>
+<b id="backbone-count">1</b> backbone <span class="separator">/</span> <b id="selection-count">0</b> phương pháp</span>
+</div>
+<div class="run-actions">
+<a href="#view-results" class="button secondary">Kết quả hiện tại</a>
+<button type="submit" id="run" class="button primary" disabled>Chạy phân loại</button>
+</div>
+</div>
+<p id="form-error" class="notice danger" role="alert" hidden>
+</p>
+</form>
+</section>
+<section id="view-results" class="page-view" aria-labelledby="results-title" hidden>
+<div class="page-heading compact">
+<div>
+<p class="eyebrow">ĐỐI CHIẾU PHƯƠNG PHÁP</p>
+<h1 id="results-title" tabindex="-1">Kết quả suy luận</h1>
+<p class="lead">So sánh dự đoán của các phương pháp trên cùng bài đăng.</p>
+</div>
+<button class="button secondary" id="download" disabled>Tải JSON</button>
+</div>
+<div id="result-context" class="result-context" hidden>
+<span class="section-label">BÀI ĐĂNG ĐANG PHÂN LOẠI</span>
+<p id="result-subtitle">
+</p>
+<span id="job-status" class="chip neutral">
+</span>
+</div>
+<div class="stats">
+<div>
+<span>CÓ DỰ ĐOÁN</span>
+<strong id="completed-count">—</strong>
+</div>
+<div>
+<span>KHÔNG THỰC THI / LỖI</span>
+<strong id="unavailable-count">—</strong>
+</div>
+<div>
+<span>THỜI GIAN WORKER</span>
+<strong id="total-time">—</strong>
+</div>
+<div>
+<span>MÃ HÓA ĐẦU VÀO</span>
+<strong id="encoding-time">—</strong>
+</div>
+</div>
+<section class="panel results-panel" aria-label="Bảng dự đoán">
+<div class="panel-heading">
+<h2>Dự đoán theo phương pháp</h2>
+<span id="row-count" class="count-label">0 kết quả</span>
+</div>
+<div class="result-filters" role="group" aria-label="Lọc nhóm phương pháp">
+<button type="button" data-family="all" aria-pressed="true">Tất cả</button>
+<button type="button" data-family="zero" aria-pressed="false">Zero-shot</button>
+
+<button type="button" data-family="fewshot" aria-pressed="false">Few-shot</button>
+
+</div>
+<div id="job-progress" hidden>
+<div class="progress-copy">
+<span id="job-message" role="status" aria-live="polite">
+</span>
+<button id="cancel" type="button" class="text-button danger-text">Hủy yêu cầu</button>
+</div>
+<progress id="progress" max="100" value="0" aria-label="Tiến độ xử lý">
+</progress>
+</div>
+<div id="empty" class="empty">
+<svg viewBox="0 0 64 64" aria-hidden="true">
+<rect x="10" y="12" width="44" height="40" rx="5"/>
+<path d="M10 24h44M25 24v28m10-19h12m-12 9h12m-31-9h3m-3 9h3"/>
+</svg>
+<h3>Chưa có kết quả suy luận</h3>
+<p>Chọn ảnh, nhập tiêu đề và chạy phân loại tại trang Cấu hình suy luận.</p>
+<a href="#view-setup" class="button secondary">Cấu hình suy luận</a>
+</div>
+<div id="filtered-empty" class="empty compact-empty" hidden>
+<h3>Không có kết quả thuộc nhóm này</h3>
+<p>Chọn nhóm khác hoặc chọn Tất cả để xem các kết quả còn lại.</p>
+</div>
+<div class="table-wrap" id="table-wrap" hidden>
+<table>
+<caption class="sr-only">Kết quả phân loại theo nhóm phương pháp trên đầu vào đã chọn</caption>
+<thead>
+<tr>
+<th scope="col">Phương pháp / Backbone</th>
+<th scope="col">Đầu vào</th>
+<th scope="col">Dự đoán</th>
+<th scope="col">Điểm mô hình</th>
+<th scope="col">Thời gian phương pháp</th>
+<th scope="col">
+<span class="sr-only">Chi tiết</span>
+</th>
+</tr>
+</thead>
+<tbody id="results">
+</tbody>
+</table>
+</div>
+</section>
+<section id="evidence-panel" class="panel evidence-panel" aria-labelledby="evidence-heading" hidden>
+<div class="panel-heading"><h2 id="evidence-heading">Vùng ảnh &amp; cụm chữ ảnh hưởng</h2><div><label for="evidence-method">Phương pháp</label><select id="evidence-method"></select></div></div>
+<div id="evidence-content"></div>
+</section>
+<details class="panel interpretation">
+<summary>Quy ước đọc kết quả</summary>
+<div class="interpretation-grid">
+<div>
+<h3>Điểm và chỉ số đánh giá</h3>
+<p>Điểm mô hình chưa được hiệu chuẩn thành xác suất tin cậy. Một ảnh chưa có nhãn đối chiếu không đủ để tính Accuracy hoặc Macro-F1.</p>
+</div>
+<div>
+<h3>Thời gian xử lý</h3>
+<p>Thời gian worker không bao gồm thời gian chờ và truyền dữ liệu. Thời gian mỗi phương pháp gồm suy luận và các phép đo ảnh hưởng nếu bật phân tích.</p>
+</div>
+<div>
+<h3>Giới hạn so sánh</h3>
+<p>Phương pháp thiếu bộ phân loại hoặc nhóm tham chiếu sẽ không được thực thi. Cần kết quả trên tập đánh giá để so sánh chất lượng giữa các phương pháp.</p>
+</div>
+</div>
+</details>
+</section>
+<section id="view-experiments" class="page-view" aria-labelledby="experiments-title" hidden>
+<div class="page-heading compact"><div><p class="eyebrow">KẾT QUẢ ĐÃ LƯU VÀ KIỂM TRA</p><h1 id="experiments-title" tabindex="-1">Kết quả thực nghiệm</h1><p class="lead">Biểu đồ sử dụng kết quả đánh giá đã lưu. Có thể xem khi chưa kết nối GPU.</p></div><button type="button" id="exp-download-json" class="button secondary" disabled>Tải dữ liệu thí nghiệm</button></div>
+<div id="exp-status" class="notice" role="status">Đang tải danh mục kết quả.</div>
+<section class="panel experiment-controls" aria-label="Chọn thí nghiệm">
+<div class="experiment-run"><label for="exp-run">Bộ kết quả thực nghiệm</label><select id="exp-run" disabled><option>Đang tải danh mục…</option></select></div>
+<div><label for="exp-metric">Chỉ số tổng hợp</label><select id="exp-metric"><option value="macro_f1">Macro-F1</option><option value="accuracy">Accuracy</option><option value="balanced_accuracy">Balanced Accuracy</option><option value="top5">Top-5 Accuracy</option></select></div>
+<div id="exp-method-control" hidden><label for="exp-method">Phương pháp phân tích</label><select id="exp-method"></select></div>
+</section>
+<div id="exp-meta" class="experiment-meta"></div>
+<div id="exp-tabs" class="experiment-tabs" role="group" aria-label="Loại biểu đồ"></div>
+<section class="panel experiment-panel" aria-labelledby="exp-chart-title">
+<div class="panel-heading"><div><span class="section-label" id="exp-chart-kicker">ĐỐI CHIẾU THỰC NGHIỆM</span><h2 id="exp-chart-title">So sánh phương pháp</h2></div><div class="experiment-actions"><button type="button" id="exp-download-csv" class="button secondary small" disabled>Tải bảng CSV</button><button type="button" id="exp-download-svg" class="button secondary small" disabled>Tải SVG chính</button></div></div>
+<p id="exp-chart-note" class="chart-description"></p>
+<div id="exp-extra-controls" class="chart-controls"></div>
+<div id="exp-chart"></div>
+<details id="exp-table-details" class="chart-table"><summary>Bảng số liệu của biểu đồ</summary><div id="exp-data-table" class="table-wrap"></div></details>
+</section>
+<details class="panel experiment-provenance"><summary>Nguồn dữ liệu và quy ước thống kê</summary><div id="exp-source"></div><p>Thanh sai số biểu diễn độ lệch chuẩn mẫu giữa các seed (ddof = 1), không phải khoảng tin cậy. Lặp lại trên cùng tập mẫu không thay thế việc đánh giá trên một tập độc lập.</p><p>Các thí nghiệm này không lưu đường loss huấn luyện. NLL, nếu có, được tính từ đầu ra trên tập đánh giá, không phải loss huấn luyện backbone.</p></details>
+</section>
+<section id="view-history" class="page-view" aria-labelledby="history-title" hidden>
+<div class="page-heading compact">
+<div>
+<p class="eyebrow">THEO DÕI PHIÊN THỰC NGHIỆM</p>
+<h1 id="history-title" tabindex="-1">Lịch sử suy luận</h1>
+<p class="lead">Chọn một yêu cầu của phiên hiện tại để xem lại kết quả.</p>
+</div>
+</div>
+<section class="panel history-panel">
+<div class="panel-heading">
+<h2>Yêu cầu đã tạo</h2>
+<span class="chip neutral">Tối đa 20 lượt</span>
+</div>
+<div id="history" class="history">
+<p class="empty-text">Chưa có yêu cầu.</p>
+</div>
+</section>
+<p class="page-note">Lịch sử được lưu trong RAM và sẽ mất khi server khởi động lại.</p>
+</section>
+</main>
+<footer>
+<span>VLM Classifier <span class="separator">/</span> Phân loại nội dung ảnh–tiêu đề</span>
+<span>Fakeddit</span>
+</footer>
+</div>
+<dialog id="connection" aria-labelledby="connection-title">
+<div class="dialog-heading">
+<div>
+<span class="section-label">HẠ TẦNG SUY LUẬN</span>
+<h2 id="connection-title">Kết nối Kaggle worker</h2>
+</div>
+<button id="connection-close" class="button secondary small">Đóng</button>
+</div>
+<div class="runtime">
+<span class="runtime-label">TRẠNG THÁI WORKER</span>
+<strong id="gpu-state">Đang kiểm tra kết nối</strong>
+<span id="gpu-detail">Chưa nhận được tín hiệu từ worker</span>
+</div>
+<p class="dialog-copy">Worker Kaggle lấy yêu cầu từ gateway local, chạy model và gửi kết quả về qua HTTPS.</p>
+<ol class="connection-steps">
+<li>Lấy URL HTTPS từ log tunnel. Gateway mặc định: <code id="gateway-address">http://127.0.0.1:8766</code>.</li>
+<li>Lưu URL vào Kaggle Secret <code>DEMO_BROKER_URL</code>.</li>
+<li>Lưu mã phiên vào <code>DEMO_WORKER_TOKEN</code>; cấp quyền cả hai Secrets cho notebook.</li>
+<li>Bật GPU và Internet, chạy notebook worker.</li>
+</ol>
+<button id="show-token" class="button secondary">Lấy mã kết nối phiên này</button>
+<div id="token-box" hidden>
+<label for="connection-token">Token phiên</label>
+<div class="token-controls">
+<input id="connection-token" type="password" readonly autocomplete="off">
+<button id="copy-token" class="button secondary">Sao chép mã</button>
+</div>
+</div>
+<p id="connection-message" role="status">
+</p>
+<p class="field-note">Token thay đổi khi server khởi động lại. URL Quick Tunnel có thể thay đổi sau khi tạo lại tunnel.</p>
+</dialog>
+<dialog id="details" aria-labelledby="details-title">
+<div class="dialog-heading">
+<h2 id="details-title">Chi tiết dự đoán</h2>
+<button id="details-close" class="button secondary small">Đóng</button>
+</div>
+<div id="details-body">
+</div>
+</dialog>
+</body>
+</html>

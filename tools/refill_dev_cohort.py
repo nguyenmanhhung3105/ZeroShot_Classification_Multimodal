@@ -21,6 +21,7 @@ from fakeddit_v3.common import (
     write_json,
 )
 from fakeddit_v3.dataset import image_identity, normalize_title, read_split, word_audit
+from fakeddit_v3.evaluation import partition_validate
 
 
 def prepare(config, output):
@@ -225,8 +226,13 @@ def publish(prepared, acquired, review, output):
             split_files[split] = {
                 name: file_hash(stage / split / name) for name in ["samples.jsonl", "labels.jsonl"]
             }
-        roles = read_json(parent / "validate_roles.json")
-        roles.update({r["id"]: "dev_model" for r in selected})
+        roles = partition_validate([{**r, "label": y["label"]} for r, y in zip(rows, labels, strict=True)])
+        role_counts = {
+            role: dict(
+                Counter(str(y["label"]) for r, y in zip(rows, labels, strict=True) if roles[r["id"]] == role)
+            )
+            for role in ["dev_model", "cal_fit", "cal_eval", "dev_review"]
+        }
         write_json(stage / "validate_roles.json", roles)
         manifest = dict(
             version="fakeddit_dev_refill_v34",
@@ -240,6 +246,7 @@ def publish(prepared, acquired, review, output):
             selection=dict(policy=plan["selection"], plan_fingerprint=plan["fingerprint"]),
             validate_roles=dict(file="validate_roles.json", sha256=file_hash(stage / "validate_roles.json")),
             context_audit=plan["context_audit"],
+            role_counts=role_counts,
             test_opened=False,
             study_ready=False,
             note="Only dev quota refilled. Train unchanged2999. Old caches/results stay tied to old cohort. Shared immutable hardlinked images.",

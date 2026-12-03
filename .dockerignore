@@ -1,0 +1,7 @@
+**
+!pyproject.toml
+!src/
+!src/fakeddit_v3/
+!src/fakeddit_v3/**
+src/**/__pycache__/
+src/**/*.pyc

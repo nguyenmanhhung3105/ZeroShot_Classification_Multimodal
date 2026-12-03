@@ -1,3 +1,23 @@
+# Lượt cuối: 3.000 train / 3.000 dev / 3.000 test
+
+Lệnh hiện tại từ root dự án:
+
+```sh
+.venv/bin/python tools/run_final_kaggle.py
+```
+
+Bundle đã chuẩn bị cục bộ ở `artifacts/fakeddit_v3/final9000_kaggle_v2`, khoảng716MB. Lệnh tự in quota trước, upload dataset riêng tư (bao gồm code/scorer đã khóa), đợi ready, gửi một kernel GPU, theo dõi rồi tải và kiểm checksum. Nếu gián đoạn, chạy lại đúng lệnh để resume; không tự push job mới khi receipt chưa xác định trạng thái. Trường hợp API auth lỗi, đăng nhập bằng `.venv/bin/kaggle auth login` rồi chạy lại.
+
+Phương pháp: zero-shot ContextualZero conservative v2, tham chiếu train lịch sử được đóng băng và đóng gói cùng scorer; few-shot Semantic–Covariance, binary C1 balanced, six C10 unbalanced. Cả hai task độc lập. Few-shot64mẫu/lớp nguồn=384support/seed,5seed11/23/37/53/71; đây không phải lượt1.200support. Binary dùng cùng384support nguồn, không phải128support của runner hai-task cũ. Không tìm grid mới hoặc đổi cấu hình theo dev/test.
+
+Support giữ nguyên ID từ plan train-selected đã kiểm. Calibration fit/eval/review đều dùng train riêng, không giao union support5seed hoặc nhau; role chia từ dev trong manifest kế thừa không được final executor dùng. Toàn bộ dev3.000 được đánh giá; test3.000 chỉ mở để dự đoán sau khi ghi `test_lock.json` chứa hash head, calibration, zero state và cấu hình. Việc kiểm input/hash của test trước đó là QA dữ liệu. Tất cả lựa chọn được ghi là đã tiếp xúc dev lịch sử; không gọi kết quả là zero-shot thuần không có chọn phương pháp bằng nhãn.
+
+Output: `results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/<timestamp>/.../final9000/`, có summary/runs, logits, ID/nhãn riêng, head, calibration, risk–coverage, test_lock, feature fingerprint inputs và seal. Std zero-shot là seed chia batch; std few-shot là support seed. Không chọn seed tốt nhất. Test không được dùng chỉnh temperature hoặc threshold. Bulk explanation được đánh dấu not_computed/FINAL_BULK_EXPLANATION_NOT_RUN; lượt này không tạo bằng chứng giả. Runtime/weights/input chỉ ở/tmp trên Kaggle, không trả về.
+
+Đã kiểm local: parity serialize/restore cả2zero scorers trên feature tổng hợp; đầy đủ9.000ID/3split và support/role disjoint;23test model/scorer/launcher cũ +3test guard launcher cuối; Ruff/compile. Chưa chạy GPU Kaggle và chưa upload ở bước setup này. Không dùng launcher mặc định `tools/run_kaggle.py` cho lượt cuối vì vẫn thuộc job dev cũ.
+
+---
+
 # Chạy dev zero-shot và thu kết quả
 
 ## Lượt so sánh toàn bộ v3 — 30/11/2026
@@ -117,3 +137,7 @@ Không đọc dataset, nạp weights hoặc gửi job. Code chuẩn bị ở `to
 Kaggle tạo URL thực `nguyenhung3105/fakeddit-v3-zero-shot-dev/1` từ title. Launcher nay lấy URL/version từ phản hồi push và kiểm owner; bộ metadata sửa nằm ở `kaggle_slugfix/`, giữ bộ chuẩn bị cũ để truy vết. Receipt `artifacts/fakeddit_v3/kaggle_launches/20261129T192420_835042Z/launch.json` đã sửa theo URL thật, xác minh read-only QUEUED, không gửi lại job. Theo dõi tiếp bằng `tools/run_kaggle.py --resume` với receipt đó.
 
 Launcher nhận cả URL `/code/owner/slug` và `/owner/slug` từ phản hồi push, khóa đúng version. Receipt version 2 tại `artifacts/fakeddit_v3/kaggle_launches/20261129T193017_556066Z/launch.json` đã khôi phục, xác minh RUNNING; không tạo version mới.
+
+### Khôi phục lỗi403 sau upload dataset cuối
+
+Nếu create trả upload thành công nhưng GetDatasetStatus403, chạy lại `.venv/bin/python tools/run_final_kaggle.py` sau cập nhật launcher.403 không được coi là dataset vắng để create/upload lại. Launcher thử files API và yêu cầu thấy chính xác `final9000_payload.zip` trước khi tiếp tục; nếu cả files API bị từ chối hoặc thiếu payload thì dừng, không gửi job. Chỉ tự create khi API trả404. Sáu test launcher đạt, gồm403+file xác nhận,403+thiếu payload,403cả hai API, processing, quota/auth và receipt guards. Kiểm tra online trong lượt sửa chưa hoàn tất vì yêu cầu quyền mạng còn chờ duyệt; không tuyên bố đã xác minh dataset từ API thật.

@@ -1,0 +1,82 @@
+{
+  "source": "outputs/report_metrics_20261203/verified_metrics.json",
+  "source_sha256": "f319406c791ae7b3cfd25fc211170b1a545429949a7f5500728d27c0bc4a860f",
+  "summary_source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000/summary.json",
+  "zero_seed_meaning": "batch grouping",
+  "few_seed_meaning": "support sampling",
+  "evidence_status": "not_computed",
+  "results": [
+    {
+      "method": "zero_shot",
+      "task": "2way",
+      "split": "dev",
+      "accuracy": 0.7690666666666666,
+      "accuracy_std": 0.0038108033565407372,
+      "macro_f1": 0.6399859618348309,
+      "macro_f1_std": 0.003561072450269969
+    },
+    {
+      "method": "zero_shot",
+      "task": "6way",
+      "split": "dev",
+      "accuracy": 0.544,
+      "accuracy_std": 0.0006236095644622994,
+      "macro_f1": 0.5481026749725032,
+      "macro_f1_std": 0.0007346799318396862
+    },
+    {
+      "method": "few_shot",
+      "task": "2way",
+      "split": "dev",
+      "accuracy": 0.8814,
+      "accuracy_std": 0.004751607914988147,
+      "macro_f1": 0.7949581769206081,
+      "macro_f1_std": 0.009913202733393602
+    },
+    {
+      "method": "few_shot",
+      "task": "6way",
+      "split": "dev",
+      "accuracy": 0.7672666666666667,
+      "accuracy_std": 0.006592925501373896,
+      "macro_f1": 0.7658230325290482,
+      "macro_f1_std": 0.0067116817472435706
+    },
+    {
+      "method": "zero_shot",
+      "task": "2way",
+      "split": "test",
+      "accuracy": 0.768,
+      "accuracy_std": 0.006132789830991352,
+      "macro_f1": 0.6323417091233259,
+      "macro_f1_std": 0.006849036490025936
+    },
+    {
+      "method": "zero_shot",
+      "task": "6way",
+      "split": "test",
+      "accuracy": 0.5478666666666667,
+      "accuracy_std": 0.0005577733510227087,
+      "macro_f1": 0.5488426767501823,
+      "macro_f1_std": 0.0006313167415232205
+    },
+    {
+      "method": "few_shot",
+      "task": "2way",
+      "split": "test",
+      "accuracy": 0.8721333333333332,
+      "accuracy_std": 0.0023758039574940863,
+      "macro_f1": 0.7781877237820045,
+      "macro_f1_std": 0.006164876968187581
+    },
+    {
+      "method": "few_shot",
+      "task": "6way",
+      "split": "test",
+      "accuracy": 0.7670666666666667,
+      "accuracy_std": 0.0072625370528792655,
+      "macro_f1": 0.7651309923338546,
+      "macro_f1_std": 0.0073471755435239715
+    }
+  ]
+}
