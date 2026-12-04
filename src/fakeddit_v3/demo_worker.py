@@ -120,16 +120,30 @@ def run(runtime_lock, bank, bundle=None, max_seconds=14400):
             bank_sha256=digest(prompt_bank),
             notice="Native prompt demo. No cached-feature or final-runner metric parity claimed.",
         )
-        few = InferenceService(bundle=bundle, encoder=encoder) if bundle else None
-        engine = Engine(service, few)
+        services = {}
+        few = None
+        if bundle:
+            from pathlib import Path
+
+            if (Path(bundle) / "serving-manifest.json").is_file():
+                from .serving import load_services
+
+                services = load_services(bundle, encoder)
+            else:
+                few = InferenceService(bundle=bundle, encoder=encoder)
+        engine = Engine(service, few, services=services)
         state.update(
             state="ready",
             message="GPU sẵn sàng",
             capabilities={
                 "tasks": ["2way", "6way"],
-                "methods": ["clip_image_title"]
-                + (["fewshot_flat"] if few else []),
-                "regime": "native_zero_shot",
+                "methods": ["clip_image_title"] + list(services) + (["fewshot_flat"] if few else []),
+                "method_tasks": {
+                    "clip_image_title": ["2way", "6way"],
+                    **{method: item.metadata["tasks"] for method, item in services.items()},
+                    **({"fewshot_flat": ["6way"]} if few else {}),
+                },
+                "regime": "complete_serving" if services else "native_zero_shot",
                 "explanations": True,
                 "explanation_limits": {"spans": 8, "evaluations": 49, "seconds": 30, "grid_size": 4},
                 "bank_sha256": digest(prompt_bank),

@@ -37,6 +37,12 @@ def main():
                         "modality": "image_title",
                         "pipeline": "single",
                     },
+                    {
+                        "id": "contextual_zero",
+                        "name": "Contextual zero-shot",
+                        "modality": "image_title",
+                        "pipeline": "single",
+                    },
                 ],
                 "connection_mode": "automatic",
             }
@@ -116,11 +122,24 @@ def main():
         page.wait_for_function("!document.getElementById('connection').open")
         assert "sẵn sàng" in page.locator("#gpu-state").inner_text()
         assert sum(path == "/api/connection" for _, path in calls) == 1
-        page.reload()
+        page.locator('[data-page="setup"]').first.click()
+        page.locator("#task").select_option("6way")
+        assert page.locator('input[value="fewshot_flat"]').is_disabled()
+        state["capabilities"]["methods"] = ["clip_image_title", "contextual_zero", "fewshot_flat"]
+        page.clock.run_for(21000)
+        page.wait_for_function("!document.querySelector('input[value=fewshot_flat]').disabled")
+        for task in ("2way", "6way"):
+            page.locator("#task").select_option(task)
+            for method in state["capabilities"]["methods"]:
+                choice = page.locator(f'#methods input[value="{method}"]')
+                assert choice.count() == 1 and choice.is_enabled(), (task, method)
+                choice.check()
+            assert page.locator("#methods input:checked").count() == 3
+        with context.expect_event(
+            "request", predicate=lambda request: request.url.endswith("/api/connection/disconnect")
+        ):
+            page.reload()
         page.wait_for_function("document.getElementById('classify-form').dataset.ready === 'true'")
-        assert any(path == "/api/connection/disconnect" for _, path in calls), (
-            "Reload/navigation should send a disconnect beacon"
-        )
         assert not page.locator("#connection").is_visible(), "Reload must not auto-start or open a popup"
         state.update(fail_next=True)
         page.locator("#connection-open").click()

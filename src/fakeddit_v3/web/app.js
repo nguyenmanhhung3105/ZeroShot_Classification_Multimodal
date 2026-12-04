@@ -5,7 +5,8 @@ const statuses = {queued: 'Chờ worker', running: 'Đang xử lý', complete: '
 const modalities = {image: 'Ảnh', title: 'Tiêu đề', image_title: 'Ảnh + tiêu đề'};
 const families = {
   zero: {title:'Zero-shot',description:'MetaCLIP2 đóng băng, prototype mô tả lớp, điểm ảnh và tiêu đề.'},
-  fewshot: {title:'Few-shot',description:'Head học từ support có nhãn; cần bundle phù hợp.'}
+  contextual: {title:'Contextual zero-shot',description:'Suy luận cùng nhóm tham chiếu train cố định, không dùng nhãn của ảnh tải lên.'},
+  fewshot: {title:'Few-shot',description:'Head độc lập cho 2-way và 6-way từ support có nhãn.'}
 };
 const selectedMethods = new Set(['clip_image_title']);
 let catalog, activeJob = null, file = null, previewURL = null, polling = false, resultFilter = 'all';
@@ -20,7 +21,7 @@ const el = (tag, text, className) => {
   if (className) node.className = className;
   return node;
 };
-function familyOf(method) { return method.startsWith('fewshot_') ? 'fewshot' : 'zero'; }
+function familyOf(method) { return method.startsWith('fewshot_') ? 'fewshot' : method === 'contextual_zero' ? 'contextual' : 'zero'; }
 function openView(name, focus = true) {
   if (!(name in pages)) name = 'overview';
   for (const key of Object.keys(pages)) $('view-' + key).hidden = key !== name;
@@ -73,11 +74,12 @@ function error(message, global = false) {
   if (!global && $('home-error')) { $('home-error').textContent = message; $('home-error').hidden = !message; }
 }
 function applicable(method) {
-  return $('task').value==='6way' || method.id!=='fewshot_flat';
+  return true;
 }
 function workerSupports(method) {
   const methods = workerHealth?.capabilities?.methods;
-  return !workerHealth?.online || !Array.isArray(methods) || methods.includes(method.id);
+  const tasks = workerHealth?.capabilities?.method_tasks?.[method.id];
+  return !workerHealth?.online || ((!Array.isArray(methods) || methods.includes(method.id)) && (!Array.isArray(tasks) || tasks.includes($('task').value)));
 }
 function renderExamples() {
   const task = $('task').value;
@@ -296,9 +298,9 @@ async function refreshHistory() {
   }
 }
 function healthState(health) {
-  const methodsBefore = JSON.stringify([workerHealth?.online, workerHealth?.capabilities?.methods]);
+  const methodsBefore = JSON.stringify([workerHealth?.online, workerHealth?.capabilities?.methods, workerHealth?.capabilities?.method_tasks]);
   workerHealth=health;
-  if (catalog && methodsBefore !== JSON.stringify([health.online, health.capabilities?.methods])) renderMethods();
+  if (catalog && methodsBefore !== JSON.stringify([health.online, health.capabilities?.methods, health.capabilities?.method_tasks])) renderMethods();
   syncMode(health);
   if (health.mode === 'saved_examples') {
     if($('explain')){$('explain').checked=false;$('explanation-controls').hidden=true;}

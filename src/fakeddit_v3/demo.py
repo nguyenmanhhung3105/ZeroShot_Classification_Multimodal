@@ -159,7 +159,7 @@ class InferenceService:
             )
         language = payload.get("language", "und")
         task = payload.get("task", "6way")
-        if task not in {"2way", "6way"} or (task == "2way" and not self.zero):
+        if task not in self.metadata.get("tasks", ["2way", "6way"] if self.zero else ["6way"]):
             raise ValueError("Task is not supported by the loaded method")
 
         def record(logits, **kwargs):

@@ -1,5 +1,5 @@
 {
-  "sha256": "e6db63f954786ac73c6c3c4e53ce8ace05bbecdd13dc3a84e0ccac6439a58a0a",
+  "sha256": "9d2c40804dd4690e3fd5a6ab2fef58c59db008a9ed4719d6d469cef6f0eb4f91",
   "modules": [
     "__init__",
     "adaptation",
@@ -16,10 +16,18 @@
     "encoding",
     "evaluation",
     "evidence",
+    "graph_reference",
     "head_trials",
+    "legacy_fusion",
     "models",
     "output",
     "protocol",
+    "pseudo_memory",
+    "refined_head",
+    "serving",
+    "workflow",
+    "zero_adapt",
+    "zero_context",
     "zero_demo",
     "zeroshot"
   ],

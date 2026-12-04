@@ -51,7 +51,7 @@ def prepare():
         archive.write(destination / "run_worker.py", "run_worker.py")
         archive.writestr(
             "dependencies.json",
-            json.dumps(project["dependencies"] + project["optional-dependencies"]["encoder"]),
+            json.dumps(project["dependencies"] + project["optional-dependencies"]["encoder"] + ["scipy>=1.10,<2"]),
         )
         archive.writestr("worker-settings.json", json.dumps({"fewshot_bundle": None}))
     digest = hashlib.sha256((destination / "runtime.zip").read_bytes()).hexdigest()

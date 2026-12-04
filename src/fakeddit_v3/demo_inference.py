@@ -6,10 +6,11 @@ from .demo_service import METHODS
 
 
 class Engine:
-    def __init__(self, zero_service, few_service=None):
+    def __init__(self, zero_service, few_service=None, *, services=None):
         if zero_service.mode != "live_inference" or not zero_service.zero:
             raise ValueError("A live native zero-shot service is required")
         self.zero_service, self.few_service = zero_service, few_service
+        self.services = services or {}
 
     def run(self, payload, emit):
         start = time.monotonic()
@@ -18,8 +19,18 @@ class Engine:
             began = time.monotonic()
             name, modality, pipeline = METHODS[method]
             row = dict(method=method, name=name, modality=modality, pipeline=pipeline, backbone="metaclip2")
-            service = self.few_service if method == "fewshot_flat" else self.zero_service
-            if service is None or (method == "fewshot_flat" and payload["task"] != "6way"):
+            service = self.services.get(method)
+            if service is None:
+                service = (
+                    self.few_service
+                    if method == "fewshot_flat"
+                    else self.zero_service
+                    if method != "contextual_zero"
+                    else None
+                )
+            if service is None or payload["task"] not in service.metadata.get(
+                "tasks", ["6way"] if method == "fewshot_flat" else ["2way", "6way"]
+            ):
                 row.update(status="unavailable", message="Chưa nạp bundle few-shot phù hợp cho task này")
             else:
                 # A worker processes one job at a time; branch choice is not learned.

@@ -11,6 +11,29 @@ from PIL import Image
 
 
 class ApiTests(unittest.TestCase):
+    def test_all_methods_can_be_submitted_for_both_tasks(self):
+        headers = self.session()
+        run, code = self.launcher.launch.call_args.args
+        token = self.broker.bootstrap(run, code)["token"]
+        methods = ["clip_image_title", "contextual_zero", "fewshot_flat"]
+        self.broker.worker_heartbeat(token, {"state": "ready", "capabilities": {"methods": methods}})
+        image = io.BytesIO()
+        Image.new("RGB", (4, 4)).save(image, format="PNG")
+        for task in ("2way", "6way"):
+            response = self.post(
+                "/api/jobs",
+                dict(
+                    image=base64.b64encode(image.getvalue()).decode(),
+                    title="Fresh input",
+                    task=task,
+                    pipeline="single",
+                    methods=methods,
+                    backbones=["metaclip2"],
+                ),
+                headers,
+            )
+            self.assertEqual(response.status_code, 201, response.text)
+
     def setUp(self):
         self.launcher = Mock()
         self.broker = Broker(MemoryRepository(), self.launcher, "test-key" * 8)

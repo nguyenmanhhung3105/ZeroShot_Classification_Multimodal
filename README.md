@@ -57,8 +57,11 @@ Phần encoder thật cần cài thêm `.[encoder,research]` và tài nguyên tr
 Luồng popup kết nối, khởi chạy worker Kaggle và ngắt khi đóng phiên đã có mã và test local.
 Chưa cấu hình hoặc nghiệm thu dịch vụ thật. Xem [hướng dẫn deploy](web-app/DEPLOY.md).
 
-Worker web mặc định dùng native zero-shot; không đồng nhất với contextual final runner
-trong bảng kết quả. Few-shot của demo cần bundle tương thích riêng và hiện hỗ trợ 6-way.
+Worker web hỗ trợ zero-shot trực tiếp, contextual và few-shot cho cả 2-way/6-way
+khi nạp bundle `final_serving_v1`. Few-shot dùng head cuối seed 11 riêng cho từng
+task. Contextual online dùng nhóm feature train cố định cùng query, khác cách nhóm
+batch của bảng benchmark. Điểm online chưa được hiệu chuẩn; giải thích đo can thiệp
+trên đúng phương pháp được chọn. Xem [cấu hình worker](web-app/README.md).
 
 ## Cấu trúc repo
 

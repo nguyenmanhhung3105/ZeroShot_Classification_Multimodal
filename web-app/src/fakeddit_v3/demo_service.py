@@ -22,6 +22,7 @@ MAX_BODY = 12 * 1024 * 1024
 BACKBONES = {"metaclip2": "MetaCLIP2 Worldwide · frozen"}
 METHODS = {
     "clip_image_title": ("Zero-shot · fusion 0,75 / 0,25", "image_title", "single"),
+    "contextual_zero": ("Contextual zero-shot · tham chiếu train cố định", "image_title", "single"),
     "fewshot_flat": ("Few-shot · head support", "image_title", "single"),
 }
 
@@ -62,8 +63,6 @@ def validate_request(value):
             raise ValueError(f"Chọn {key} hợp lệ, không trùng lặp")
     if value["pipeline"] != "single":
         raise ValueError("v3 dùng task 2way/6way trực tiếp, không có cascade demo")
-    if value["task"] == "2way" and "fewshot_flat" in value["methods"]:
-        raise ValueError("Bundle few-shot hiện chỉ hỗ trợ 6way")
     encoded = value.get("image")
     if not isinstance(encoded, str) or len(encoded) > (MAX_IMAGE * 4 // 3 + 4):
         raise ValueError("Ảnh vượt giới hạn 8 MB")

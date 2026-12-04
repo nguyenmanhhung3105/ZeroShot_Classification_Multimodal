@@ -71,9 +71,19 @@ Kiểm tra local không chứng nhận suy luận GPU hoặc kết nối dịch 
 
 ## Giới hạn
 
-Web dùng luồng native demo của src, nhận ảnh/tiêu đề cho task 2-way/6-way.
-Demo native không đồng nhất với runner đánh giá cuối hoặc contextual StatA.
-Few-shot cần bundle tương thích riêng; mặc định chỉ zero-shot được nạp.
+Web hỗ trợ zero-shot trực tiếp, contextual zero-shot và few-shot cho cả 2-way/6-way.
+Bundle `final_serving_v1` cung cấp head cuối seed 11 riêng cho từng task và trạng thái
+contextual đã đóng băng. Hai phương pháp này dùng chung encoder GPU với zero-shot.
+Contextual online ghép query với 149 (2-way) hoặc 74 (6-way) feature train cố định,
+không dùng nhãn query hoặc lịch sử người dùng. Cách ghép này khác batch benchmark;
+điểm online chưa được hiệu chuẩn bằng calibration của benchmark.
+
+Upload nội dung `dist/kaggle-complete-serving.zip` thành một version mới của
+Kaggle Dataset riêng tư đang dùng. Giữ thư mục `bundle/` ở gốc dataset. Hai biến
+`KAGGLE_DATASET_SOURCES` và `KAGGLE_FEWSHOT_BUNDLE_PATH` tiếp tục trỏ đến dataset
+và thư mục đó; không đổi token. Dừng worker cũ sau khi triển khai code rồi kết nối lại.
+Bundle chỉ có head 6-way định dạng cũ vẫn nạp được để tương thích, nhưng không cung
+cấp contextual hoặc few-shot 2-way. UI chỉ bật phương pháp/task worker đã nạp.
 Ảnh tối đa 8 MB như trước, ảnh lớn gửi từng phần, không resize làm đổi đầu vào.
 Mỗi phiên: 20 job lưu, 20 lượt gửi/giờ, 4 ảnh lớn/30 phút. Tối đa 20 phiên đồng thời;
 mặc định 3 lần khởi chạy Kaggle/ngày toàn hệ thống.

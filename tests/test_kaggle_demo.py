@@ -109,9 +109,13 @@ class KaggleDemoTests(unittest.TestCase):
         for override in [
             dict(task="3way"),
             dict(pipeline="cascade"),
-            dict(task="2way", methods=["fewshot_flat"]),
         ]:
             payload = self.payload()
             payload.update(override)
             with self.assertRaises(ValueError):
                 validate_request(payload)
+
+    def test_independent_binary_fewshot_request_is_supported(self):
+        payload = self.payload()
+        payload.update(task="2way", methods=["fewshot_flat", "contextual_zero"])
+        self.assertEqual(validate_request(payload)["task"], "2way")
