@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import io
 import json
+import os
 import secrets
 import threading
 import time
@@ -200,6 +201,26 @@ class Store:
 
 def make_handler(store, token, *, worker_only=False, web_port=8765):
     assets = Path(__file__).parent / "web"
+    # Trang chủ công khai (landing/) là tĩnh; Docker đặt LANDING_DIR, chạy từ mã nguồn thì lấy thư mục repo.
+    landing = Path(os.environ.get("LANDING_DIR") or Path(__file__).resolve().parents[2] / "landing")
+    landing = landing if (landing / "index.html").is_file() else None
+    landing_types = {
+        ".html": "text/html", ".css": "text/css", ".js": "application/javascript",
+        ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".woff2": "font/woff2",
+    }
+
+    def landing_page(path):
+        """Trả (bytes, mime) cho tệp của trang chủ, hoặc None nếu không thuộc trang chủ."""
+        if landing is None:
+            return None
+        if path == "/config.js":
+            return b'window.DEMO_URL = "/classifier";', "application/javascript"
+        rel = "index.html" if path == "/" else path.lstrip("/")
+        target = (landing / rel).resolve()
+        mime = landing_types.get(target.suffix)
+        if mime is None or not target.is_relative_to(landing.resolve()) or not target.is_file():
+            return None
+        return target.read_bytes(), mime
 
     def experiment_asset(identity=None):
         file = assets / "experiment-results.json"
@@ -242,7 +263,7 @@ def make_handler(store, token, *, worker_only=False, web_port=8765):
                 and status == 200
                 and isinstance(value, bytes)
                 and len(data) > 1024
-                and not content_type.startswith("image/")
+                and not content_type.startswith(("image/", "font/"))
             )
             compressed = compressible and "gzip" in encodings
             if compressed:
@@ -306,7 +327,12 @@ def make_handler(store, token, *, worker_only=False, web_port=8765):
                     if not isinstance(body, dict):
                         raise ValueError("Cần JSON object")
                 if self.command == "GET" and not worker_only:
-                    if path == "/api/catalog":
+                    page = None if path.startswith("/api/") else landing_page(path)
+                    if path in ("/classifier", "/classifier/"):
+                        self.respond((assets / "index.html").read_bytes(), content_type="text/html; charset=utf-8")
+                    elif page is not None:
+                        self.respond(page[0], content_type=page[1] + "; charset=utf-8")
+                    elif path == "/api/catalog":
                         self.respond(catalog())
                     elif path == "/api/health":
                         self.respond(store.health())

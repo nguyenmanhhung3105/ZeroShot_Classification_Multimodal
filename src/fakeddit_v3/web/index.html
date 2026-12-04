@@ -46,6 +46,7 @@
 <span class="nav-icon" aria-hidden="true">◷</span>Lịch sử</a>
 </nav>
 <div class="sidebar-bottom">
+<a class="home-link" href="/">Về trang chủ</a>
 <span class="sidebar-rule">
 </span>
 <strong>Phân loại nội dung</strong>
@@ -58,22 +59,94 @@
 <span class="breadcrumb">THỰC NGHIỆM <span>/</span> <strong id="current-section">Bài toán</strong>
 </span>
 <div class="top-actions">
+<button id="present-toggle" type="button" class="button secondary small" aria-pressed="false">Chế độ trình chiếu</button>
 <span id="local-state" class="local-state">Đang kiểm tra API</span>
 <button id="connection-open" class="button secondary small">Thiết lập kết nối</button>
 </div>
 </header>
 <main id="workspace" tabindex="-1">
+<div id="mode-banner" class="mode-banner" role="status" hidden>
+<p><strong id="mode-banner-title"></strong> <span id="mode-banner-text"></span></p>
+<div class="mode-banner-actions">
+<a href="#view-simulations" class="button primary small">Mở mô phỏng phương pháp</a>
+<a href="#view-experiments" class="button secondary small">Xem kết quả thực nghiệm đã lưu</a>
+<button type="button" id="mode-banner-connect" class="text-button">Thiết lập kết nối</button>
+</div>
+</div>
 <div id="app-error" class="notice danger" role="alert" hidden>
 </div>
 <section id="view-overview" class="page-view" aria-labelledby="overview-title">
-<div class="page-heading">
+<div class="page-heading home-heading">
 <div>
-<p class="eyebrow">BÀI TOÁN NGHIÊN CỨU</p>
-<h1 id="overview-title" tabindex="-1">Phân loại nội dung<br>đa phương thức</h1>
-<p class="lead">Phân loại bài đăng từ hình ảnh và tiêu đề theo hệ nhãn Fakeddit.</p>
+<h1 id="overview-title" tabindex="-1">Bài toán</h1>
+<p class="lead">Phân loại bài đăng Fakeddit từ ảnh và tiêu đề gốc.</p>
 </div>
-<span class="dataset-label">ẢNH + VĂN BẢN</span>
 </div>
+<section id="home" class="home" data-state="idle" aria-label="Bài đăng và tác vụ chính">
+<div class="hc home-stage">
+<div class="home-photo" id="home-photo">
+<div class="home-imgbox" id="home-imgbox">
+<img id="home-image" alt="Ảnh bài đăng đang chọn" hidden>
+<div id="home-regions" class="home-regions" role="group" aria-label="Vùng ảnh được đo ảnh hưởng"></div>
+</div>
+<div id="home-placeholder" class="home-placeholder">
+<strong>Chưa có ảnh bài đăng</strong>
+<span>Chọn một mẫu bên dưới hoặc tải ảnh của bạn ở Cấu hình suy luận.</span>
+<a href="#view-setup" class="button secondary small">Tải ảnh của bạn</a>
+</div>
+<div class="seg home-task" role="group" aria-label="Bài toán">
+<button type="button" data-home-task="2way" aria-pressed="true">2-way</button>
+<button type="button" data-home-task="6way" aria-pressed="false">6-way</button>
+</div>
+<span id="home-origin" class="home-tag" hidden></span>
+</div>
+<div class="home-caption">
+<small>Tiêu đề gốc</small>
+<p id="home-title" class="home-title-text"></p>
+<div class="home-strip-row">
+<div id="home-strip" class="home-strip" role="group" aria-label="Mẫu có sẵn"></div>
+<span id="home-count" class="home-count"></span>
+</div>
+</div>
+</div>
+<div class="home-side">
+<section id="home-start" class="hc home-card">
+<h2>Bắt đầu</h2>
+<p class="home-sub">Chạy phân loại cho mẫu đang chọn, hoặc xem phương pháp trước.</p>
+<button type="button" id="home-run" class="button primary home-big" disabled>Bắt đầu phân loại</button>
+<p id="home-hint" class="run-hint home-hint" role="status"></p>
+<p id="home-error" class="notice danger" role="alert" hidden></p>
+<div class="home-links">
+<a href="#view-simulations">Mở mô phỏng phương pháp <small>không cần worker</small></a>
+<a href="#view-experiments">Xem kết quả thực nghiệm đã lưu <small>dev · test</small></a>
+</div>
+</section>
+<section id="home-status" class="hc home-card">
+<h2>Trạng thái</h2>
+<dl class="home-rows">
+<div><dt>Chế độ</dt><dd id="home-mode">—</dd></div>
+<div><dt>Worker Kaggle</dt><dd id="home-worker">—</dd></div>
+<div><dt>Bài toán</dt><dd id="home-task-name">—</dd></div>
+</dl>
+</section>
+<div id="home-result" class="home-result" hidden>
+<div id="home-verdicts" class="stage-verdicts" aria-live="polite"></div>
+<section id="home-evidence" class="hc home-card" hidden></section>
+<section id="home-pending-links" class="hc home-card" hidden>
+<h2>Trong lúc chờ</h2>
+<div class="home-links">
+<a href="#view-simulations">Mở mô phỏng phương pháp <small>không cần worker</small></a>
+<a href="#view-experiments">Xem kết quả thực nghiệm đã lưu <small>dev · test</small></a>
+</div>
+</section>
+<section id="home-again-card" class="hc home-card home-again-card">
+<button type="button" id="home-again" class="button primary home-big">Chạy mẫu khác</button>
+<a href="#view-results" class="home-link-plain">Xem bảng chi tiết các phương pháp</a>
+</section>
+</div>
+</div>
+</section>
+<h2 class="home-explain-title">Phương pháp và hệ nhãn</h2>
 <article class="panel overview-flow">
 <div class="panel-heading">
 <div>
@@ -344,6 +417,7 @@
 <b id="backbone-count">1</b> backbone <span class="separator">/</span> <b id="selection-count">0</b> phương pháp</span>
 </div>
 <div class="run-actions">
+<p id="run-hint" class="run-hint" role="status"></p>
 <a href="#view-results" class="button secondary">Kết quả hiện tại</a>
 <button type="submit" id="run" class="button primary" disabled>Chạy phân loại</button>
 </div>
@@ -368,6 +442,17 @@
 <span id="job-status" class="chip neutral">
 </span>
 </div>
+<section id="stage" class="stage" aria-labelledby="stage-heading" hidden>
+<h2 id="stage-heading" class="sr-only">Bài đăng và nhãn dự đoán</h2>
+<figure class="stage-post">
+<img id="stage-image" alt="Ảnh của bài đăng đang phân loại" hidden>
+<figcaption>
+<span class="stage-meta"><span id="stage-task" class="stage-task"></span><span id="stage-status" class="chip neutral"></span></span>
+<p id="stage-title" class="stage-title"></p>
+</figcaption>
+</figure>
+<div id="stage-verdicts" class="stage-verdicts" aria-live="polite"></div>
+</section>
 <div class="stats">
 <div>
 <span>CÓ DỰ ĐOÁN</span>
@@ -414,7 +499,11 @@
 </svg>
 <h3>Chưa có kết quả suy luận</h3>
 <p>Chọn ảnh, nhập tiêu đề và chạy phân loại tại trang Cấu hình suy luận.</p>
-<a href="#view-setup" class="button secondary">Cấu hình suy luận</a>
+<div class="empty-actions">
+<a href="#view-setup" class="button primary">Cấu hình suy luận</a>
+<a href="#view-simulations" class="button secondary">Mở mô phỏng phương pháp</a>
+<a href="#view-experiments" class="button secondary">Xem kết quả thực nghiệm đã lưu</a>
+</div>
 </div>
 <div id="filtered-empty" class="empty compact-empty" hidden>
 <h3>Không có kết quả thuộc nhóm này</h3>

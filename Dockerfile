@@ -1,8 +1,9 @@
 FROM python:3.12-slim-bookworm
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+ENV LANDING_DIR=/app/landing PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /app
 COPY pyproject.toml ./
 COPY src ./src
+COPY landing ./landing
 RUN pip install --no-deps . && pip install 'Pillow>=10'
 RUN useradd --create-home --uid 10001 app
 USER app

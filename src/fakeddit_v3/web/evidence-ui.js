@@ -71,9 +71,9 @@
     if(reasons.length)root.append(el('p',reasons.map(code=>reasonLabels[code]||code).join(' '),'field-note'));
     if(!rows.length){root.append(el('p','Bật phân tích ảnh/cụm chữ trong Cấu hình suy luận rồi chạy lại với worker hỗ trợ chức năng này.'));return root;}
     root.append(el('p',`${evidence.evaluations??'—'}/${evidence.budget??49} lượt model · ${(evidence.latency_seconds||0).toFixed(2)} s · ${evidence.score_kind==='fixed_rival_margin'?'chênh lệch margin với lớp đối thủ cố định':'chênh lệch điểm thô của nhãn cố định'} (${evidence.score_units||'model_logit'}).`,'field-note'));
-    root.append(el('p','Xanh: che vùng/bỏ cụm làm giảm điểm nhãn. Cam: che vùng/bỏ cụm làm tăng điểm nhãn. Xám: chưa đo được thay đổi. Đây là phép đo ảnh hưởng, không phải bản đồ attention.','evidence-legend'));
+    root.append(el('p','Đỏ đậm: ảnh hưởng lớn; đỏ nhạt: ảnh hưởng nhỏ. Dấu + là thành phần nâng điểm nhãn, dấu − là thành phần làm giảm điểm nhãn. Xám: chưa đo được thay đổi. Đây là phép đo ảnh hưởng, không phải bản đồ attention.','evidence-legend'));
     const readout=el('p','Chọn một vùng hoặc cụm để xem điểm trước và sau.','evidence-readout');readout.setAttribute('role','status');readout.setAttribute('aria-live','polite');
-    const select=(row,label)=>{readout.textContent=`${label}: trước ${signed(row.before)}, sau ${signed(row.after)}; Δ = ${signed(row.delta)}. ${row.delta>0?'Thành phần này góp phần nâng điểm nhãn.':row.delta<0?'Thành phần này làm giảm điểm nhãn.':'Chưa đo được thay đổi điểm.'}`;};
+    const select=(row,label)=>{root.querySelectorAll('.evidence-image g[role=button]').forEach(group=>group.classList.toggle('is-selected',row.kind==='image'&&group.dataset.pair===row.pair));root.classList.toggle('has-selection',row.kind==='image');readout.classList.remove('flash');void readout.offsetWidth;readout.classList.add('flash');readout.textContent=`${label}: trước ${signed(row.before)}, sau ${signed(row.after)}; Δ = ${signed(row.delta)}. ${row.delta>0?'Thành phần này góp phần nâng điểm nhãn.':row.delta<0?'Thành phần này làm giảm điểm nhãn.':'Chưa đo được thay đổi điểm.'}`;};
     const grid=el('div',undefined,'evidence-grid'),imagePanel=el('section',undefined,'evidence-image-panel'),textPanel=el('section',undefined,'evidence-text-panel');
     imagePanel.append(el('h4','Các vùng ảnh đã đo'));
     const imageRows=rows.filter(row=>row.kind==='image'),size=record.metadata?.image_size||[];
@@ -84,14 +84,14 @@
       const figure=el('div',undefined,'evidence-image');const image=el('img');image.src=display;image.alt='Ảnh đầu vào đã xoay đúng hướng và các vùng được đo ảnh hưởng';image.style.aspectRatio=`${width} / ${height}`;
       const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('aria-label','Các vùng ảnh được đo bằng occlusion');
       regions.forEach((row,index)=>{
-        const group=document.createElementNS(NS,'g'),rect=document.createElementNS(NS,'rect'),label=document.createElementNS(NS,'text'),color=row.delta>0?'#17695f':row.delta<0?'#b45b25':'#6d7c8b';
+        const group=document.createElementNS(NS,'g'),rect=document.createElementNS(NS,'rect'),label=document.createElementNS(NS,'text'),color=row.delta===0?'#6d7c8b':'#d32f2f';
         group.setAttribute('role','button');group.setAttribute('tabindex','0');group.setAttribute('aria-label',`Vùng ${index+1}, thay đổi ${signed(row.delta)}`);group.dataset.pair=row.pair;
         for(const [key,value] of Object.entries({x:row.x1,y:row.y1,width:row.x2-row.x1,height:row.y2-row.y1,fill:color,'fill-opacity':.07+.43*Math.abs(row.delta)/maxDelta,stroke:color,'stroke-width':2,'vector-effect':'non-scaling-stroke'}))rect.setAttribute(key,value);
         // SVG units are image pixels, not screen pixels. A fixed minimum font can
         // escape a tiny upload and move the group's click target over its heading.
         const cellWidth=row.x2-row.x1,cellHeight=row.y2-row.y1;
         const labelSize=Math.min(width/28,cellWidth*.25,cellHeight*.18);
-        label.setAttribute('x',row.x1+cellWidth*.08);label.setAttribute('y',row.y1+cellHeight*.25);label.setAttribute('font-size',labelSize);label.setAttribute('fill','#12263b');label.setAttribute('paint-order','stroke');label.setAttribute('stroke','white');label.setAttribute('stroke-width',labelSize*.12);label.setAttribute('pointer-events','none');label.setAttribute('aria-hidden','true');label.textContent=String(index+1);
+        label.setAttribute('x',row.x1+cellWidth*.08);label.setAttribute('y',row.y1+cellHeight*.25);label.setAttribute('font-size',labelSize);label.setAttribute('fill','#12263b');label.setAttribute('paint-order','stroke');label.setAttribute('stroke','white');label.setAttribute('stroke-width',labelSize*.12);label.setAttribute('pointer-events','none');label.setAttribute('aria-hidden','true');label.textContent=(row.delta>0?'+':row.delta<0?'−':'')+String(index+1);
         group.append(rect,label);group.onclick=()=>select(row,`Vùng ${index+1}`);group.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select(row,`Vùng ${index+1}`);}};svg.append(group);
       });
       figure.append(image,svg);imagePanel.append(figure);

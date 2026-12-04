@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân loại ảnh và tiêu đề bài đăng Fakeddit · Dự án Công nghệ thông tin</title>
+<meta name="description" content="Đồ án phân loại nội dung đa phương thức trên Fakeddit bằng MetaCLIP2 đóng băng: xem ca mẫu, cách hoạt động, số liệu đánh giá cuối và giới hạn của kết quả.">
+<meta name="theme-color" content="#14263e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Phân loại ảnh và tiêu đề bài đăng Fakeddit">
+<meta property="og:description" content="MetaCLIP2 đóng băng đọc cả ảnh lẫn tiêu đề để gắn nhãn Real/Fake hoặc sáu lớp Fakeddit.">
+<link rel="icon" type="image/svg+xml" href="landing-favicon.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="cases.js" defer></script>
+<script src="results.js" defer></script>
+<script src="landing.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Đến nội dung chính</a>
+
+<header class="top">
+<div class="wrap top-inner">
+<a class="brand" href="#" aria-label="Về đầu trang">
+<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10"/><path d="M10 25l6-7 5 4 9-10"/><circle cx="30" cy="12" r="2.6"/></svg>
+<span>Fakeddit · ảnh + tiêu đề</span>
+</a>
+<nav aria-label="Các phần của trang">
+<a href="#demo">Ca mẫu</a>
+<a href="#phuong-phap">Cách hoạt động</a>
+<a href="#ket-qua">Số liệu</a>
+<a href="#gioi-han">Giới hạn</a>
+<a class="nav-gh" href="https://github.com/nguyenmanhhung3105/ZeroShot_Classification_Multimodal" rel="noopener">GitHub</a>
+</nav>
+</div>
+</header>
+
+<main id="noi-dung">
+
+<section class="hero" id="demo" aria-labelledby="hero-title">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<h1 id="hero-title">Đọc cả ảnh lẫn tiêu đề để gắn nhãn một bài đăng</h1>
+<p class="hero-lead">Đồ án phân loại nội dung đa phương thức trên Fakeddit. Mô hình thị giác–ngôn ngữ MetaCLIP2 được giữ đóng băng; ảnh và tiêu đề gốc của bài đăng được mã hóa riêng rồi kết hợp để ra một nhãn dự đoán.</p>
+<p class="hero-facts">Hai bài toán: Real / Fake và sáu lớp. Ba chế độ suy luận. Số liệu cuối trên 3.000 mẫu mỗi tập, trung bình 5 seed.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" id="demo-link" href="#ket-qua">Mở VLM Classifier</a>
+<a class="btn btn-ghost" href="#ket-qua">Xem số liệu kiểm thử</a>
+<a class="btn btn-ghost" href="https://github.com/nguyenmanhhung3105/ZeroShot_Classification_Multimodal" rel="noopener">Mã nguồn trên GitHub</a>
+</div>
+<p class="demo-note" id="demo-note" hidden>Bản chạy trực tiếp chưa được mở công khai.</p>
+</div>
+
+<div class="viewer" id="viewer" aria-label="Xem ca mẫu">
+<div class="viewer-top">
+<div class="seg" role="group" aria-label="Bài toán">
+<button type="button" data-task="2way" aria-pressed="true">2-way · Real / Fake</button>
+<button type="button" data-task="6way" aria-pressed="false">6-way · sáu lớp</button>
+</div>
+<span class="viewer-count" id="v-count" aria-live="polite"></span>
+</div>
+
+<div class="stage" id="v-stage">
+<img class="stage-img on" id="v-img-a" src="assets/samples/58wpoj.jpg" alt="Ảnh của bài đăng mẫu" width="320" height="168">
+<img class="stage-img" id="v-img-b" src="assets/samples/58wpoj.jpg" alt="" width="320" height="168">
+</div>
+
+<div class="post">
+<p class="post-k">Tiêu đề gốc của bài đăng</p>
+<div class="post-title" id="v-title-wrap">
+<p class="post-title-t on" id="v-title-a"></p>
+<p class="post-title-t" id="v-title-b"></p>
+</div>
+</div>
+
+<div class="verdict" id="v-verdict">
+<div class="verdict-label">
+<p class="verdict-k">Nhãn dự đoán</p>
+<p class="label" id="v-label" aria-live="polite"></p>
+<p class="match" id="v-match"></p>
+</div>
+<div class="verdict-scores">
+<p class="verdict-k">Điểm softmax thô theo lớp</p>
+<ol class="bars" id="v-bars"></ol>
+</div>
+</div>
+
+<div class="thumbs" id="v-thumbs" role="group" aria-label="Chọn ca mẫu"></div>
+<p class="viewer-note">Kết quả đã lưu từ bản demo của đồ án, không chạy mô hình trong trình duyệt. Tám ca do nhóm chọn để minh họa; điểm là softmax thô, chưa hiệu chỉnh.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="bai-toan" aria-labelledby="bt-title">
+<div class="wrap two">
+<div class="sec-head">
+<h2 id="bt-title">Hai bài toán trên cùng một bài đăng</h2>
+<p>Mỗi mẫu gồm một ảnh và tiêu đề gốc. Mô hình chỉ thấy hai thứ đó, không thấy bình luận hay điểm bình chọn.</p>
+</div>
+<div class="tasks">
+<div class="task">
+<h3>2-way: Real / Fake</h3>
+<p>Nhãn True của Fakeddit là Real, năm lớp còn lại gộp thành Fake. Với cohort 500 mẫu mỗi lớp sáu lớp, mỗi tập có 500 Real và 2.500 Fake.</p>
+</div>
+<div class="task">
+<h3>6-way: sáu lớp Fakeddit</h3>
+<dl class="classes">
+<div><dt>True</dt><dd>nội dung thật</dd></div>
+<div><dt>Satire/Parody</dt><dd>châm biếm, nhại</dd></div>
+<div><dt>False Connection</dt><dd>ảnh và tiêu đề không khớp</dd></div>
+<div><dt>Imposter Content</dt><dd>giả mạo nguồn</dd></div>
+<div><dt>Manipulated Content</dt><dd>ảnh bị chỉnh sửa</dd></div>
+<div><dt>Misleading Content</dt><dd>gây hiểu lầm</dd></div>
+</dl>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec sec-alt" id="phuong-phap" aria-labelledby="pp-title">
+<div class="wrap">
+<div class="sec-head wide">
+<h2 id="pp-title">Cách hoạt động</h2>
+<p>Bộ mã hóa không được huấn luyện lại. Ba chế độ khác nhau ở cách biến hai vector thành nhãn và ở lượng nhãn Fakeddit chúng được phép dùng.</p>
+</div>
+
+<ol class="flow">
+<li><span class="flow-n">1</span><div><h3>Đầu vào</h3><p>Ảnh bài đăng và tiêu đề gốc.</p></div></li>
+<li><span class="flow-n">2</span><div><h3>MetaCLIP2 đóng băng</h3><p>Bản ViT-H/14 Worldwide mã hóa ảnh và tiêu đề; không cập nhật trọng số.</p></div></li>
+<li><span class="flow-n">3</span><div><h3>Hai vector chuẩn hóa</h3><p>Vector ảnh và vector tiêu đề, mỗi vector có độ dài bằng 1.</p></div></li>
+<li><span class="flow-n">4</span><div><h3>Chế độ suy luận</h3><p>Điểm theo lớp, rồi lấy lớp có điểm cao nhất làm nhãn dự đoán.</p></div></li>
+</ol>
+
+<div class="modes">
+<table>
+<caption class="sr-only">Ba chế độ suy luận</caption>
+<thead><tr><th scope="col">Chế độ</th><th scope="col">Cách tính nhãn</th><th scope="col">Dùng nhãn Fakeddit?</th></tr></thead>
+<tbody>
+<tr><th scope="row">Zero-shot cố định</th><td>Điểm cosine giữa vector bài đăng và prototype mô tả từng lớp, trộn ảnh 0,75 và tiêu đề 0,25.</td><td>Không</td></tr>
+<tr><th scope="row">Zero-shot contextual</th><td>Thích nghi không nhãn (StatA) trên nhóm bài đăng cần phân loại: nhóm tối đa 150 mẫu ở 2-way, 75 mẫu ở 6-way, 10 vòng cập nhật.</td><td>Không; dùng thông tin của cả nhóm truy vấn không nhãn</td></tr>
+<tr><th scope="row">Few-shot</th><td>Một head học từ mẫu support có nhãn, khởi tạo từ prior của prompt rồi trộn với bộ ước lượng covariance.</td><td>Có: 384 mẫu support mỗi seed</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="sec" id="ket-qua" aria-labelledby="kq-title">
+<div class="wrap">
+<div class="sec-head wide">
+<h2 id="kq-title">Số liệu đánh giá cuối</h2>
+<p>Cohort đã khóa: 3.000 mẫu train, 3.000 dev và 3.000 test. Bảng dưới là trung bình ± độ lệch chuẩn trên 5 seed, tính trên toàn bộ 3.000 mẫu của tập đã chọn.</p>
+</div>
+
+<div class="res-controls">
+<div class="seg seg-light" role="group" aria-label="Tập đánh giá">
+<button type="button" data-split="test" aria-pressed="true">Tập test</button>
+<button type="button" data-split="dev" aria-pressed="false">Tập dev</button>
+</div>
+</div>
+
+<div class="res-grid" id="res-grid"></div>
+
+<ul class="res-notes">
+<li>Dấu ± là độ lệch chuẩn của 5 seed. Với zero-shot contextual, seed là cách chia nhóm; với few-shot, seed là cách lấy mẫu support.</li>
+<li>Hai chế độ không cùng ngân sách nhãn (few-shot dùng nhãn của mẫu support), nên bảng này không phải bảng xếp hạng công bằng giữa chúng.</li>
+<li>Ở 2-way, tập có 500 Real và 2.500 Fake nên Macro-F1 thấp hơn Accuracy.</li>
+</ul>
+</div>
+</section>
+
+<section class="sec sec-alt" id="gioi-han" aria-labelledby="gh-title">
+<div class="wrap two">
+<div class="sec-head">
+<h2 id="gh-title">Cách đọc kết quả cho đúng</h2>
+<p>Những điều dưới đây quyết định mức độ tin cậy của con số và của ca mẫu ở đầu trang.</p>
+</div>
+<ul class="limits">
+<li><strong>Điểm trên ca mẫu là softmax thô.</strong> Chưa hiệu chỉnh, nên 0,99 không có nghĩa là chắc chắn 99%.</li>
+<li><strong>Tám ca mẫu được chọn tay.</strong> Cả tám đều khớp nhãn tham chiếu, nên chúng không đại diện cho tỉ lệ đúng; tỉ lệ đúng nằm ở bảng số liệu.</li>
+<li><strong>Zero-shot trong bảng là contextual.</strong> Nó dùng cả nhóm bài đăng không nhãn, nên kết quả phụ thuộc cách chia nhóm.</li>
+<li><strong>Chưa chứng minh hiểu quan hệ ảnh–tiêu đề như người.</strong> Phần zero-shot chính kết hợp điểm của ảnh và điểm của tiêu đề một cách độc lập.</li>
+<li><strong>Vùng ảnh và cụm chữ ảnh hưởng.</strong> Chỉ có trong bản demo chạy với worker; ca mẫu lưu ở đây không có phép đo đó.</li>
+</ul>
+</div>
+</section>
+
+<section class="sec" id="ve-do-an" aria-labelledby="da-title">
+<div class="wrap two">
+<div class="sec-head">
+<h2 id="da-title">Về đồ án</h2>
+</div>
+<div class="about">
+<p>Đề tài: <em>Zero-Shot Multi-Modal Content Classification Using Pre-Trained Vision–Language Models</em>.</p>
+<p>Dự án Công nghệ thông tin, Khoa Công nghệ thông tin, Trường Đại học Tôn Đức Thắng.</p>
+<p><a class="btn btn-primary" href="https://github.com/nguyenmanhhung3105/ZeroShot_Classification_Multimodal" rel="noopener">Mã nguồn trên GitHub</a></p>
+<h3>Nguồn</h3>
+<ul class="refs">
+<li>K. Nakamura, S. Levy, W. Y. Wang. <em>Fakeddit: A New Multimodal Benchmark Dataset for Fine-grained Fake News Detection.</em> LREC 2020.</li>
+<li>Y.-S. Chuang và cộng sự. <em>Meta CLIP 2: A Worldwide Scaling Recipe.</em> NeurIPS 2025. <a href="https://arxiv.org/abs/2507.22062" rel="noopener">arXiv:2507.22062</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap foot-inner">
+<p>Trang tĩnh: không thu thập dữ liệu người dùng và không gọi dịch vụ ngoài. Ảnh và tiêu đề ca mẫu lấy từ bộ dữ liệu Fakeddit (bài đăng công khai trên Reddit), chỉ dùng cho mục đích học tập và nghiên cứu.</p>
+<p>Phông chữ Be Vietnam Pro theo giấy phép SIL Open Font License.</p>
+</div>
+</footer>
+</body>
+</html>

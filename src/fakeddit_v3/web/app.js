@@ -12,6 +12,8 @@ let catalog, activeJob = null, file = null, previewURL = null, polling = false, 
 let lastJobSnapshot = '', lastHistorySnapshot = '';
 let workerHealth=null,selectedEvidenceMethod=null,lastEvidenceSnapshot='';
 let demoCases = {samples: [], binary_samples: []}, selectedExample = null;
+let stageImage = null, lastStageSig = '', runtimeState = 'online';
+let homeJobId = null, homeBusy = false, runFrom = null, homeRegion = null, lastHomeSig = '';
 const el = (tag, text, className) => {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -26,6 +28,7 @@ function openView(name, focus = true) {
     if (link.dataset.page === name) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
+  document.body.dataset.view = name;
   $('current-section').textContent = pages[name];
   document.title = `${pages[name]} · VLM Classifier`;
   if (name === 'experiments') window.ExperimentCharts?.load();
@@ -51,6 +54,7 @@ function error(message, global = false) {
   const area = $(global ? 'app-error' : 'form-error');
   area.textContent = message;
   area.hidden = !message;
+  if (!global && $('home-error')) { $('home-error').textContent = message; $('home-error').hidden = !message; }
 }
 function applicable(method) {
   return $('task').value==='6way' || method.id!=='fewshot_flat';
@@ -64,6 +68,7 @@ function renderExamples() {
     button.setAttribute('aria-pressed', String(button.dataset.demoTask === task));
     button.disabled = ![...$('task').options].some(option => option.value === button.dataset.demoTask && !option.disabled);
   });
+  renderHome();
   for (const sample of samples) {
     const button = el('button', undefined, 'demo-sample');
     button.type = 'button';
@@ -74,15 +79,7 @@ function renderExamples() {
     image.src = `data:image/jpeg;base64,${sample.image_base64}`;
     image.alt = `Ảnh mẫu ${sample.label}`; image.loading = 'lazy'; image.width = 240; image.height = 150;
     button.append(image, el('strong', sample.label), el('span', sample.title, 'demo-title'), el('small', 'Chọn mẫu này'));
-    button.onclick = () => {
-      const bytes = Uint8Array.from(atob(sample.image_base64), c => c.charCodeAt(0));
-      const input = new File([bytes], sample.image, {type: 'image/jpeg'});
-      const transfer = new DataTransfer(); transfer.items.add(input); $('image').files = transfer.files;
-      setFile(input); $('title').value = sample.title; selectedExample = `${task}:${sample.id}`;
-      window.EvidenceUI?.refreshTitle();
-      renderExamples();
-      $('demo-selection').textContent = `Đã chọn mẫu ${sample.label}. Bấm “Chạy phân loại” để xem kết quả ${task}.`;
-    };
+    button.onclick = () => pickSample(sample, task);
     $('demo-picker').append(button);
   }
 }
@@ -139,6 +136,9 @@ function setFile(next) {
   previewURL = URL.createObjectURL(file);
   $('preview').src = previewURL; $('preview').hidden = false; $('upload-prompt').hidden = true;
   $('file-name').textContent = file.name; error('');
+  homeJobId = null;
+  updateRunHint();
+  renderHome();
 }
 function base64File(value) {
   return new Promise((resolve, reject) => {
@@ -251,7 +251,9 @@ function render(job, force = false) {
   $('encoding-time').textContent = encodings.length ? seconds(encodings.reduce((sum, value) => sum + value, 0)) : '—';
   $('download').disabled = false;
   renderRows();
+  renderStage(job);
   renderEvidence();
+  renderHome();
 }
 async function refreshHistory() {
   const jobs = await api('/api/jobs'), snapshot = JSON.stringify(jobs);
@@ -270,6 +272,7 @@ async function refreshHistory() {
 }
 function healthState(health) {
   workerHealth=health;
+  syncMode(health);
   if (health.mode === 'saved_examples') {
     if($('explain')){$('explain').checked=false;$('explanation-controls').hidden=true;}
     $('local-state').textContent = 'Kết quả thực nghiệm đã lưu';
@@ -282,7 +285,7 @@ function healthState(health) {
   }
   const label = health.online ? ({ready: 'Worker sẵn sàng', loading: 'Worker đang nạp model', busy: 'Worker đang xử lý'}[health.state] || 'Worker đã kết nối') : 'Worker chưa kết nối';
   $('local-state').textContent = label;
-  $('local-state').className = 'local-state connected';
+  $('local-state').className = `local-state ${health.online ? 'connected' : 'disconnected'}`;
   $('gpu-state').textContent = health.online ? ({ready: 'GPU sẵn sàng', loading: 'Đang nạp model', busy: 'GPU đang xử lý'}[health.state] || 'Đã kết nối worker') : 'Chưa kết nối GPU';
   $('gpu-state').closest('.runtime').classList.toggle('online', health.online);
   $('gpu-detail').textContent = health.online ? (health.message || 'Đã nhận tín hiệu từ worker') : 'Chưa nhận được tín hiệu gần đây từ worker';
@@ -294,6 +297,7 @@ async function tick() {
     try { healthState(await api('/api/health')); }
     catch {
       $('local-state').textContent = 'API local không phản hồi'; $('local-state').className = 'local-state disconnected';
+      syncMode(null);
       $('gpu-state').textContent = 'Chưa xác định trạng thái worker';
       $('gpu-detail').textContent = 'Không truy cập được API local';
       $('gpu-state').closest('.runtime').classList.remove('online');
@@ -314,7 +318,7 @@ function bindInterface() {
   $('classify-form').dataset.ready='false';
   $('run').disabled=true;
   // File selection must work even while catalog/sample assets are still loading.
-  $('image').onchange = event => setFile(event.target.files[0]);
+  $('image').onchange = event => { selectedExample = null; setFile(event.target.files[0]); };
   $('image-change').onclick = () => $('image').click();
   const zone = $('upload-zone');
   zone.ondragover = event => { event.preventDefault(); zone.classList.add('dragover'); };
@@ -352,8 +356,291 @@ function bindInterface() {
     catch { $('connection-message').textContent = 'Không truy cập được clipboard.'; }
   };
 }
+// ---- Trình bày cho buổi chia sẻ màn hình: chỉ thay đổi lớp hiển thị, không đổi API hay logic phân loại ----
+const regimeTitles = {zero: 'Zero-shot cố định', contextual: 'Contextual (StatA)', fewshot: 'Few-shot head', saved: 'Kết quả đã lưu', other: 'Phương pháp'};
+function regimeOf(method) {
+  if (method.startsWith('fewshot_')) return 'fewshot';
+  if (method.includes('context')) return 'contextual';
+  if (method === 'recorded_result') return 'saved';
+  if (method === 'clip_image_title') return 'zero';
+  return 'other';
+}
+const svgNS = 'http://www.w3.org/2000/svg';
+function labelIcon(kind) {
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', '0 0 32 32'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'verdict-icon');
+  const circle = document.createElementNS(svgNS, 'circle'), path = document.createElementNS(svgNS, 'path');
+  circle.setAttribute('cx', 16); circle.setAttribute('cy', 16); circle.setAttribute('r', 13);
+  path.setAttribute('d', kind === 'real' ? 'm9.5 16.5 4.5 4.5 8.5-9.5' : 'm11 11 10 10m0-10-10 10');
+  svg.append(circle, path); return svg;
+}
+function rememberStage(job) {
+  if (stageImage?.url) URL.revokeObjectURL(stageImage.url);
+  stageImage = file ? {id: job.id, url: URL.createObjectURL(file)} : null;
+}
+function verdictCard(group, rows, index) {
+  const card = el('article', undefined, 'verdict'), saved = group === 'saved';
+  card.style.setProperty('--i', index);
+  const head = el('div', undefined, 'verdict-head');
+  head.append(el('h3', group === 'saved' || group === 'other' ? rows[0].name : regimeTitles[group]));
+  if (saved) head.append(el('span', 'Đã lưu · không phải suy luận trực tiếp', 'chip neutral'));
+  card.append(head);
+  for (const row of rows) {
+    const line = el('div', undefined, 'verdict-line');
+    if (row.status === 'complete') {
+      const tone = row.predicted === 'Real' ? 'real' : row.predicted === 'Fake' ? 'fake' : 'class';
+      line.classList.add(tone);
+      const label = el('p', undefined, 'verdict-label');
+      if (tone !== 'class') label.append(labelIcon(tone));
+      label.append(el('span', row.predicted));
+      line.append(label, el('p', `Điểm mô hình ${percent(row.score)}`, 'verdict-score'));
+      if (group !== 'saved' && group !== 'other') line.append(el('p', row.name, 'verdict-method'));
+    } else {
+      line.classList.add('fail');
+      line.append(el('p', row.status === 'failed' ? 'Lỗi thực thi' : 'Không thực thi', 'verdict-label'));
+      line.append(el('p', row.message || 'Không có thông tin', 'verdict-score'));
+    }
+    card.append(line);
+  }
+  return card;
+}
+function renderStage(job) {
+  const stage = $('stage'), rows = job.rows || [], pending = ['queued', 'running'].includes(job.status);
+  stage.hidden = false;
+  const image = $('stage-image');
+  if (stageImage && stageImage.id === job.id) { image.src = stageImage.url; image.hidden = false; }
+  else { image.removeAttribute('src'); image.hidden = true; }
+  stage.classList.toggle('no-image', image.hidden);
+  $('stage-task').textContent = job.task === '2way' ? '2-way · Real / Fake' : '6-way · Sáu lớp Fakeddit';
+  $('stage-title').textContent = job.title || '';
+  $('stage-status').textContent = statuses[job.status] || job.status;
+  $('stage-status').className = `chip ${job.status === 'complete' ? 'success' : job.status === 'failed' ? 'error' : 'neutral'}`;
+  const sig = [job.id, job.status, job.expected, image.hidden, ...rows.map(row => `${row.method}:${row.status}:${row.predicted}:${row.score}:${row.message || ''}`)].join('|');
+  if (sig === lastStageSig) return;
+  const firstPaint = !lastStageSig.startsWith(job.id + '|');
+  lastStageSig = sig;
+  const box = $('stage-verdicts'); box.replaceChildren();
+  const order = ['zero', 'contextual', 'fewshot', 'saved', 'other'];
+  let index = 0;
+  for (const group of order) {
+    const part = rows.filter(row => regimeOf(row.method) === group);
+    if (part.length) box.append(verdictCard(group, part, index++));
+  }
+  const missing = Math.max(0, (job.expected || 0) - rows.length);
+  if (pending) for (let i = 0; i < Math.max(1, missing); i++) {
+    const wait = el('article', undefined, 'verdict waiting');
+    wait.append(el('h3', statuses[job.status] || 'Đang xử lý'), el('p', job.message || 'Đang chờ kết quả từ worker', 'verdict-score'));
+    box.append(wait);
+  }
+  if (!pending && !rows.length) box.append(el('p', 'Yêu cầu này chưa có dự đoán nào.', 'verdict-score'));
+  box.classList.toggle('arrive', !pending && rows.length > 0 && firstPaint);
+  if (box.classList.contains('arrive')) { box.classList.remove('arrive'); void box.offsetWidth; box.classList.add('arrive'); }
+}
+function syncMode(health) {
+  const saved = health?.mode === 'saved_examples';
+  runtimeState = !health ? 'api-offline' : saved ? 'saved' : health.online ? 'online' : 'worker-offline';
+  document.body.dataset.runtime = runtimeState;
+  const banner = $('mode-banner'), title = $('mode-banner-title'), text = $('mode-banner-text');
+  banner.hidden = runtimeState === 'online';
+  if (runtimeState === 'saved') {
+    title.textContent = 'Đang ở chế độ xem kết quả đã lưu.';
+    text.textContent = 'Không chạy mô hình mới. Nút chạy sẽ trả kết quả đã ghi cho mẫu có sẵn.';
+  } else if (runtimeState === 'worker-offline') {
+    title.textContent = 'Worker Kaggle chưa kết nối.';
+    text.textContent = 'Chưa phân loại được ảnh mới. Mô phỏng và kết quả thực nghiệm đã lưu vẫn xem được, không cần worker.';
+  } else if (runtimeState === 'api-offline') {
+    title.textContent = 'API local không phản hồi.';
+    text.textContent = 'Kiểm tra Docker rồi tải lại trang. Mô phỏng có thể vẫn mở được nếu trang đã tải xong.';
+  }
+  $('mode-banner-connect').hidden = runtimeState === 'saved' || !$('connection-open') || $('connection-open').hidden;
+  $('run').textContent = runtimeState === 'saved' ? 'Xem kết quả đã lưu' : 'Chạy phân loại';
+  updateRunHint();
+  renderHome();
+}
+function runBlocker() {
+  const noMethod = !$('methods').querySelector(':checked');
+  if (!file && !$('title').value.trim()) return {text: 'Chọn một mẫu chạy thử hoặc nhập ảnh và tiêu đề.', hard: true};
+  if (!file) return {text: 'Còn thiếu ảnh.', hard: true};
+  if (!$('title').value.trim()) return {text: 'Còn thiếu tiêu đề.', hard: true};
+  if (noMethod) return {text: 'Chọn ít nhất một phương pháp ở Cấu hình suy luận.', hard: true};
+  if (runtimeState === 'worker-offline') return {text: 'Worker chưa kết nối: yêu cầu sẽ chờ đến khi worker sẵn sàng.', hard: false};
+  if (runtimeState === 'api-offline') return {text: 'API local không phản hồi.', hard: true};
+  return {text: '', hard: false};
+}
+function updateRunHint() {
+  const hint = $('run-hint'); if (!hint) return;
+  const text = runBlocker().text;
+  hint.textContent = text; hint.hidden = !text;
+  renderHome();
+}
+// ---- Trang Bài toán: ảnh, tiêu đề và tác vụ chính; kết quả và bằng chứng hiện ngay tại đây ----
+function currentSamples() { return ($('task').value === '2way' ? demoCases.binary_samples : demoCases.samples) || []; }
+function pickSample(sample, task) {
+  const bytes = Uint8Array.from(atob(sample.image_base64), c => c.charCodeAt(0));
+  const input = new File([bytes], sample.image, {type: 'image/jpeg'});
+  const transfer = new DataTransfer(); transfer.items.add(input); $('image').files = transfer.files;
+  selectedExample = `${task}:${sample.id}`;
+  setFile(input); $('title').value = sample.title;
+  window.EvidenceUI?.refreshTitle();
+  updateRunHint();
+  renderExamples();
+  homeRegion = null;
+  const photo = $('home-photo'), caption = document.querySelector('.home-caption');
+  for (const node of [photo, caption]) { node.classList.remove('swap'); void node.offsetWidth; node.classList.add('swap'); }
+  $('demo-selection').textContent = `Đã chọn mẫu ${sample.label}. Bấm “Chạy phân loại” để xem kết quả ${task}.`;
+}
+function runHome() {
+  if (homeBusy) return;
+  const blocker = runBlocker();
+  if (blocker.hard) { error(blocker.text); return; }
+  error(''); homeBusy = true; runFrom = 'home'; renderHome();
+  $('classify-form').requestSubmit();
+}
+function bindHome() {
+  document.querySelectorAll('[data-home-task]').forEach(button => {
+    button.onclick = () => {
+      if (button.disabled || $('task').value === button.dataset.homeTask) return;
+      selectedExample = null; $('task').value = button.dataset.homeTask; $('task').onchange();
+      homeJobId = null; const first = currentSamples()[0]; if (first) pickSample(first, $('task').value); else renderHome();
+    };
+  });
+  $('home-run').onclick = runHome;
+  $('home-again').onclick = () => {
+    const samples = currentSamples(), index = samples.findIndex(sample => selectedExample === `${$('task').value}:${sample.id}`);
+    homeJobId = null;
+    if (samples.length > 1) pickSample(samples[(index + 1) % samples.length], $('task').value); else renderHome();
+    $('home-photo').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+    runHome();
+  };
+  $('title').addEventListener('input', () => { homeJobId = null; renderHome(); });
+}
+const fmtDelta = value => Number.isFinite(value) ? `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value).toFixed(4).replace('.', ',')}` : '—';
+function homeRegions(job) {
+  const rows = (job?.rows || []).filter(row => row.status === 'complete' && row.record && window.EvidenceUI);
+  for (const row of rows) {
+    const record = row.record, size = record.metadata?.image_size || [], [width, height] = size;
+    if (!(width > 0 && height > 0)) continue;
+    const regions = window.EvidenceUI.measurements(record).filter(item => item.kind === 'image' && [item.x1, item.y1, item.x2, item.y2].every(Number.isFinite) && item.x1 >= 0 && item.y1 >= 0 && item.x2 > item.x1 && item.y2 > item.y1 && item.x2 <= width && item.y2 <= height);
+    if (regions.length) return {row, regions, width, height};
+  }
+  return null;
+}
+function renderHomeEvidence(job, state) {
+  const overlay = $('home-regions'), card = $('home-evidence');
+  overlay.replaceChildren(); card.replaceChildren();
+  overlay.dataset.selected = '';
+  if (state !== 'result') { card.hidden = true; $('home-photo').classList.remove('has-regions'); return; }
+  const found = homeRegions(job);
+  card.hidden = false;
+  card.append(el('h2', 'Bằng chứng ảnh hưởng'));
+  if (!found) {
+    $('home-photo').classList.remove('has-regions');
+    card.append(el('p', 'Lần chạy này chưa có phép đo vùng ảnh. Bật phân tích ảnh ở Cấu hình suy luận và dùng worker hỗ trợ để xem vùng nào ảnh hưởng đến nhãn.', 'home-sub'));
+    return;
+  }
+  $('home-photo').classList.add('has-regions');
+  const {row, regions, width, height} = found, maxDelta = Math.max(...regions.map(item => Math.abs(item.delta)), 1e-12);
+  const readout = el('p', 'Chọn một vùng trên ảnh hoặc trong danh sách để xem điểm trước và sau.', 'home-readout'); readout.setAttribute('role', 'status'); readout.setAttribute('aria-live', 'polite');
+  const chips = el('div', undefined, 'home-region-chips'), cells = [], buttons = [];
+  const choose = index => {
+    homeRegion = index; overlay.dataset.selected = String(index);
+    const item = regions[index];
+    cells.forEach((cell, i) => cell.classList.toggle('sel', i === index)); buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+    overlay.classList.add('has-selection');
+    readout.textContent = `Vùng ${index + 1}: trước ${fmtDelta(item.before).replace('+', '')}, sau ${fmtDelta(item.after).replace('+', '')}; Δ = ${fmtDelta(item.delta)}. ${item.delta > 0 ? 'Thành phần này nâng điểm nhãn.' : item.delta < 0 ? 'Thành phần này làm giảm điểm nhãn.' : 'Chưa đo được thay đổi điểm.'}`;
+    readout.classList.remove('flash'); void readout.offsetWidth; readout.classList.add('flash');
+  };
+  regions.forEach((item, index) => {
+    const cell = el('button', undefined, 'home-region'); cell.type = 'button';
+    Object.assign(cell.style, {left: `${item.x1 / width * 100}%`, top: `${item.y1 / height * 100}%`, width: `${(item.x2 - item.x1) / width * 100}%`, height: `${(item.y2 - item.y1) / height * 100}%`});
+    cell.style.setProperty('--w', (0.06 + 0.34 * Math.abs(item.delta) / maxDelta).toFixed(3));
+    cell.setAttribute('aria-label', `Vùng ${index + 1}, thay đổi ${fmtDelta(item.delta)}`);
+    cell.append(el('span', `${item.delta > 0 ? '+' : item.delta < 0 ? '−' : ''}${index + 1}`));
+    cell.onclick = () => choose(index); overlay.append(cell); cells.push(cell);
+  });
+  [...regions.keys()].sort((a, b) => Math.abs(regions[b].delta) - Math.abs(regions[a].delta)).slice(0, 6).forEach(index => {
+    const button = el('button', `Vùng ${index + 1} · Δ ${fmtDelta(regions[index].delta)}`, 'home-chip'); button.type = 'button'; button.setAttribute('aria-pressed', 'false');
+    button.onclick = () => choose(index); chips.append(button); buttons[index] = button;
+  });
+  card.append(el('p', `Phương pháp: ${row.name}. Đỏ đậm là ảnh hưởng lớn; dấu + nâng điểm nhãn, dấu − làm giảm điểm nhãn.`, 'home-sub'), chips, readout);
+  card.append(el('a', 'Xem cả cụm chữ và bảng đo đầy đủ', 'home-link-plain')); card.lastChild.href = '#view-results';
+  const top = [...regions.keys()].sort((a, b) => Math.abs(regions[b].delta) - Math.abs(regions[a].delta))[0];
+  if (homeRegion !== null && homeRegion < regions.length) choose(homeRegion); else choose(top);
+}
+function renderHome() {
+  const home = $('home'); if (!home) return;
+  const task = $('task').value, samples = currentSamples();
+  const job = activeJob && activeJob.id === homeJobId ? activeJob : null;
+  const pending = job && ['queued', 'running'].includes(job.status);
+  const state = homeBusy && !job ? 'busy' : !job ? 'idle' : pending ? 'pending' : 'result';
+  home.dataset.state = state;
+  document.querySelectorAll('[data-home-task]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.homeTask === task));
+    button.disabled = ![...$('task').options].some(option => option.value === button.dataset.homeTask && !option.disabled);
+  });
+  const image = $('home-image');
+  if (previewURL && file) { if (image.getAttribute('src') !== previewURL) { image.onload = () => $('home-imgbox').style.setProperty('--ar', (image.naturalWidth / image.naturalHeight).toFixed(4)); image.src = previewURL; } image.hidden = false; }
+  else { image.removeAttribute('src'); image.hidden = true; }
+  $('home-placeholder').hidden = !image.hidden;
+  $('home-imgbox').hidden = image.hidden;
+  $('home-title').textContent = $('title').value.trim() || (file ? '' : 'Chưa có tiêu đề');
+  const sample = samples.find(item => selectedExample === `${task}:${item.id}`), index = sample ? samples.indexOf(sample) : -1;
+  $('home-origin').hidden = !sample; if (sample) $('home-origin').textContent = runtimeState === 'saved' ? 'Mẫu có sẵn · kết quả đã lưu' : 'Mẫu có sẵn';
+  $('home-count').textContent = sample ? `Mẫu ${index + 1} / ${samples.length} · nhãn tham chiếu: ${sample.label}` : (file ? 'Ảnh do bạn chọn' : '');
+  const strip = $('home-strip');
+  if (strip.dataset.key !== `${task}:${samples.length}:${selectedExample}`) {
+    strip.dataset.key = `${task}:${samples.length}:${selectedExample}`; strip.replaceChildren();
+    samples.forEach(item => {
+      const button = el('button', undefined, 'home-thumb'); button.type = 'button';
+      button.setAttribute('aria-pressed', String(selectedExample === `${task}:${item.id}`)); button.setAttribute('aria-label', `Chọn mẫu ${item.label}: ${item.title}`);
+      const thumb = el('img'); thumb.src = `data:image/jpeg;base64,${item.image_base64}`; thumb.alt = ''; thumb.width = 64; thumb.height = 44;
+      button.append(thumb); button.onclick = () => pickSample(item, task); strip.append(button);
+    });
+  }
+  $('home-mode').textContent = runtimeState === 'saved' ? 'Kết quả đã lưu' : runtimeState === 'online' ? 'Suy luận trực tiếp' : runtimeState === 'worker-offline' ? 'Chưa có worker' : 'API không phản hồi';
+  $('home-worker').textContent = runtimeState === 'saved' ? 'Không cần' : runtimeState === 'online' ? 'Đã kết nối' : runtimeState === 'api-offline' ? 'Chưa xác định' : 'Chưa kết nối';
+  $('home-task-name').textContent = task === '2way' ? '2-way · Real / Fake' : '6-way · Sáu lớp';
+  const blocker = runBlocker(), run = $('home-run');
+  run.textContent = homeBusy ? 'Đang gửi yêu cầu…' : runtimeState === 'saved' ? 'Xem kết quả đã lưu' : 'Bắt đầu phân loại';
+  run.disabled = homeBusy || blocker.hard || !catalog;
+  $('home-hint').textContent = blocker.text; $('home-hint').hidden = !blocker.text;
+  $('home-start').hidden = state !== 'idle' && state !== 'busy'; $('home-status').hidden = state !== 'idle' && state !== 'busy';
+  $('home-result').hidden = state !== 'pending' && state !== 'result';
+  $('home-again-card').hidden = state !== 'result'; $('home-pending-links').hidden = state !== 'pending';
+  if (job) {
+    const sig = [job.id, job.status, ...(job.rows || []).map(row => `${row.method}:${row.status}:${row.predicted}:${row.score}`)].join('|');
+    if (sig !== lastHomeSig) {
+      lastHomeSig = sig;
+      const box = $('home-verdicts'); box.replaceChildren();
+      const order = ['zero', 'contextual', 'fewshot', 'saved', 'other']; let n = 0;
+      for (const group of order) { const part = (job.rows || []).filter(row => regimeOf(row.method) === group); if (part.length) box.append(verdictCard(group, part, n++)); }
+      if (pending) { const wait = el('article', undefined, 'verdict waiting'); wait.append(el('h3', statuses[job.status] || 'Đang xử lý'), el('p', job.message || 'Đang chờ kết quả từ worker', 'verdict-score')); box.append(wait); }
+      if (!pending && !(job.rows || []).length) box.append(el('p', 'Yêu cầu này chưa có dự đoán nào.', 'verdict-score'));
+      box.classList.remove('arrive'); void box.offsetWidth; if (!pending) box.classList.add('arrive');
+      renderHomeEvidence(job, pending ? 'pending' : 'result');
+    }
+  } else { lastHomeSig = ''; renderHomeEvidence(null, 'idle'); }
+}
+function bindPresentation() {
+  const button = $('present-toggle');
+  const apply = on => {
+    document.documentElement.dataset.present = on ? 'on' : 'off';
+    button.setAttribute('aria-pressed', String(on));
+    button.textContent = on ? 'Thoát trình chiếu' : 'Chế độ trình chiếu';
+    try { sessionStorage.setItem('present-mode', on ? '1' : '0'); } catch { /* bộ nhớ phiên bị chặn */ }
+  };
+  let initial = false; try { initial = sessionStorage.getItem('present-mode') === '1'; } catch { /* bỏ qua */ }
+  document.querySelectorAll('.sidebar nav a').forEach(link => { link.title = link.textContent.trim(); });
+  apply(initial);
+  button.onclick = () => apply(button.getAttribute('aria-pressed') !== 'true');
+  $('mode-banner-connect').onclick = () => $('connection-open').click();
+  const form = $('classify-form');
+  form.addEventListener('input', updateRunHint); form.addEventListener('change', updateRunHint);
+}
 async function init() {
   bindInterface();
+  bindPresentation();
+  bindHome();
   catalog = await api('/api/catalog');
   const supportedTasks = catalog.tasks || ['2way', '6way'];
   for (const option of $('task').options) option.disabled = !supportedTasks.includes(option.value);
@@ -386,9 +673,11 @@ async function init() {
     $('run').disabled = true;
     try {
       const job = await api('/api/jobs', {image: await base64File(file), title: $('title').value, task: $('task').value, pipeline: $('pipeline').value, methods, backbones,...explanation});
-      render(job); navigate('results'); await tick();
+      rememberStage(job);
+      homeJobId = runFrom === 'home' ? job.id : null;
+      render(job); if (runFrom !== 'home') navigate('results'); await tick();
     } catch (exc) { error(exc.message); }
-    finally { $('run').disabled = false; }
+    finally { $('run').disabled = false; runFrom = null; homeBusy = false; renderHome(); }
   };
   $('cancel').onclick = async () => {
     const id = activeJob?.id; if (!id) return;
@@ -408,6 +697,7 @@ async function init() {
   try {
     demoCases = await api('/demo-cases.json');
     renderExamples();
+    if (!file) { const first = (($('task').value === '2way' ? demoCases.binary_samples : demoCases.samples) || [])[0]; if (first) pickSample(first, $('task').value); }
   } catch (exc) {
     $('demo-selection').textContent = `Không tải được mẫu: ${exc.message}. Bạn vẫn có thể chọn ảnh của mình.`;
   }

@@ -3,5 +3,7 @@
 !src/
 !src/fakeddit_v3/
 !src/fakeddit_v3/**
+!landing/
+!landing/**
 src/**/__pycache__/
 src/**/*.pyc
