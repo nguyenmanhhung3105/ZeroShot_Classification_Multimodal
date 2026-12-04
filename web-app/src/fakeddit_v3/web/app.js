@@ -75,6 +75,10 @@ function error(message, global = false) {
 function applicable(method) {
   return $('task').value==='6way' || method.id!=='fewshot_flat';
 }
+function workerSupports(method) {
+  const methods = workerHealth?.capabilities?.methods;
+  return !workerHealth?.online || !Array.isArray(methods) || methods.includes(method.id);
+}
 function renderExamples() {
   const task = $('task').value;
   const samples = task === '2way' ? demoCases.binary_samples : demoCases.samples;
@@ -118,8 +122,10 @@ function renderMethods() {
     for (const method of methods) {
       const label = el('label', undefined, 'method-option'), input = el('input');
       input.type = 'checkbox'; input.value = method.id; input.checked = selectedMethods.has(method.id);
+      input.disabled = !workerSupports(method);
+      if (input.disabled) { input.checked = false; selectedMethods.delete(method.id); }
       const copy = el('span');
-      copy.append(el('strong', method.name), el('small', `${modalities[method.modality]} · Trực tiếp`));
+      copy.append(el('strong', method.name), el('small', input.disabled ? 'Worker chưa nạp phương pháp này' : `${modalities[method.modality]} · Trực tiếp`));
       input.addEventListener('change', () => {
         input.checked ? selectedMethods.add(method.id) : selectedMethods.delete(method.id);
         count();
@@ -290,7 +296,9 @@ async function refreshHistory() {
   }
 }
 function healthState(health) {
+  const methodsBefore = JSON.stringify([workerHealth?.online, workerHealth?.capabilities?.methods]);
   workerHealth=health;
+  if (catalog && methodsBefore !== JSON.stringify([health.online, health.capabilities?.methods])) renderMethods();
   syncMode(health);
   if (health.mode === 'saved_examples') {
     if($('explain')){$('explain').checked=false;$('explanation-controls').hidden=true;}
@@ -688,7 +696,7 @@ async function init() {
     button.onclick = () => { $('task').value = button.dataset.demoTask; $('task').onchange(); };
   });
   $('pipeline').onchange = renderMethods;
-  $('select-all').onclick = () => { catalog.methods.filter(applicable).forEach(method => selectedMethods.add(method.id)); renderMethods(); };
+  $('select-all').onclick = () => { catalog.methods.filter(method => applicable(method) && workerSupports(method)).forEach(method => selectedMethods.add(method.id)); renderMethods(); };
   $('select-none').onclick = () => { catalog.methods.filter(applicable).forEach(method => selectedMethods.delete(method.id)); renderMethods(); };
   $('classify-form').onsubmit = async event => {
     event.preventDefault(); error('');

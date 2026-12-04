@@ -7,12 +7,24 @@ import copy
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
 requirements = json.loads((root / "dependencies.json").read_text())
+bundle = os.environ.get("DEMO_FEWSHOT_BUNDLE") or None
+if bundle:
+    # Keep preprocessing and model libraries consistent with the sealed training runtime.
+    pinned = json.loads((Path(bundle) / "runtime-lock.json").read_text())["dependencies"]
+
+    def normalize(name):
+        return name.lower().replace("-", "_")
+
+    names = {normalize(name) for name in pinned}
+    requirements = [item for item in requirements if normalize(re.split(r"[<>=!~\[]", item)[0]) not in names]
+    requirements.extend(f"{name}=={version.split('+', 1)[0]}" for name, version in pinned.items())
 subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", *requirements], check=True)
 sys.path.insert(0, str(root / "src"))
 
@@ -89,5 +101,4 @@ for name, expected in spec["tokenizer_files"].items():
 runtime_lock = assets / "runtime-lock.json"
 capture_runtime(checkpoint, tokenizer, spec["revision"], runtime_lock)
 # Optional bundle path is fixed by deployment config, never supplied by an end user.
-bundle = os.environ.get("DEMO_FEWSHOT_BUNDLE") or None
 demo_worker.run(str(runtime_lock), str(root / "bank.json"), bundle=bundle, max_seconds=14400)

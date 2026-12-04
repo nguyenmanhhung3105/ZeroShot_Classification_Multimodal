@@ -22,7 +22,9 @@ from .protocol import verify_lock
 
 
 class InferenceService:
-    def __init__(self, *, bundle=None, synthetic=False, zero_config=None, demo_cases=None):
+    def __init__(self, *, bundle=None, synthetic=False, zero_config=None, demo_cases=None, encoder=None):
+        if encoder is not None and not bundle:
+            raise ValueError("Shared encoder requires a sealed bundle")
         if sum(bool(v) for v in [bundle, synthetic, zero_config, demo_cases]) > 1:
             raise ValueError("Choose live or synthetic, never both")
         self.lock = threading.Lock()
@@ -62,7 +64,8 @@ class InferenceService:
         elif bundle:
             bundle = safe_path(bundle)
             lock = read_json(bundle / "protocol.json")
-            verify_lock(lock)
+            portable = lock.get("portable_paths", False)
+            verify_lock(lock, base_dir=bundle if portable else None)
             required = [
                 bundle / "runtime-lock.json",
                 bundle / "calibration.json",
@@ -70,9 +73,13 @@ class InferenceService:
                 bundle / "head/weights.npz",
                 bundle / "head/checksums.json",
             ]
-            if any(str(p) not in lock["artifacts"] for p in required):
+            if any(
+                (str(p.relative_to(bundle)) if portable else str(p)) not in lock["artifacts"]
+                for p in required
+            ):
                 raise ValueError("Bundle not covered by seal")
-            self.encoder = MetaCLIPEncoder(read_json(bundle / "runtime-lock.json"))
+            source_runtime = read_json(bundle / "runtime-lock.json")
+            self.encoder = encoder or MetaCLIPEncoder(source_runtime)
             self.head = load_head(bundle / "head")
             self.calibration = read_json(bundle / "calibration.json")
             model_metadata = read_json(bundle / "head/model.json")["metadata"]
@@ -82,10 +89,38 @@ class InferenceService:
                     training_dependencies, self.encoder.metadata.get("dependencies", {})
                 )
             identity = model_metadata.get("identity", {})
+            encoder_identity = digest(self.encoder.metadata)
+            if encoder is not None:
+                # Preserve the sealed source identity; relocation changes paths/device only.
+                from .encoding import ARCH, TOKENIZER
+
+                source_metadata = dict(
+                    source_runtime,
+                    architecture=ARCH,
+                    tokenizer=TOKENIZER,
+                    execution_mode="live_inference",
+                    device="cpu",
+                )
+                encoder_identity = digest(source_metadata)
+                invariant_fields = (
+                    "checkpoint_sha256",
+                    "tokenizer_files",
+                    "revision",
+                    "model_config_sha256",
+                    "preprocessing",
+                    "context_length",
+                    "dtype",
+                )
+                if any(
+                    source_runtime.get(key) is None or source_runtime[key] != encoder.metadata.get(key)
+                    for key in invariant_fields
+                ):
+                    raise ValueError("Bundle/runtime encoder mismatch")
+                validate_training_runtime(source_runtime["dependencies"], encoder.metadata["dependencies"])
             calibration_identity = self.calibration.get("classifier_identity") or {}
             if (
                 self.encoder.metadata.get("execution_mode") != "live_inference"
-                or identity.get("backbone") != digest(self.encoder.metadata)
+                or identity.get("backbone") != encoder_identity
                 or calibration_identity.get("weights_sha256") != file_hash(bundle / "head/weights.npz")
                 or calibration_identity.get("model_sha256") != file_hash(bundle / "head/model.json")
                 or calibration_identity.get("cohort") != identity.get("cohort")

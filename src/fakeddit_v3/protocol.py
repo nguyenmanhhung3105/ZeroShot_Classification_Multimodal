@@ -27,12 +27,17 @@ def seal(fields, artifacts, output):
     return record
 
 
-def verify_lock(lock):
+def verify_lock(lock, *, base_dir=None):
     expected = lock.get("fingerprint")
     body = {k: v for k, v in lock.items() if k != "fingerprint"}
     if lock.get("status") != "sealed" or digest(body) != expected:
         raise ValueError("Protocol tampered/unsealed")
     for path, h in lock["artifacts"].items():
+        if base_dir is not None:
+            base = safe_path(base_dir)
+            path = safe_path(base / path)
+            if not path.is_relative_to(base):
+                raise ValueError("Protocol artifact outside bundle")
         if file_hash(path) != h:
             raise ValueError("Protocol artifact modified")
     return True

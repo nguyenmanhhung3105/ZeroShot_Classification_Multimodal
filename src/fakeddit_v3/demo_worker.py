@@ -120,7 +120,7 @@ def run(runtime_lock, bank, bundle=None, max_seconds=14400):
             bank_sha256=digest(prompt_bank),
             notice="Native prompt demo. No cached-feature or final-runner metric parity claimed.",
         )
-        few = InferenceService(bundle=bundle) if bundle else None
+        few = InferenceService(bundle=bundle, encoder=encoder) if bundle else None
         engine = Engine(service, few)
         state.update(
             state="ready",
