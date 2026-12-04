@@ -1,0 +1,67 @@
+{
+  "results": [
+    {
+      "split": "dev",
+      "method": "zero_shot",
+      "task": "2way",
+      "macro_f1_mean": 0.6399859618348309,
+      "macro_f1_std": 0.003561072450269969
+    },
+    {
+      "split": "dev",
+      "method": "zero_shot",
+      "task": "6way",
+      "macro_f1_mean": 0.5481026749725032,
+      "macro_f1_std": 0.0007346799318396862
+    },
+    {
+      "split": "dev",
+      "method": "few_shot",
+      "task": "2way",
+      "macro_f1_mean": 0.7949581769206081,
+      "macro_f1_std": 0.009913202733393602
+    },
+    {
+      "split": "dev",
+      "method": "few_shot",
+      "task": "6way",
+      "macro_f1_mean": 0.7658230325290482,
+      "macro_f1_std": 0.0067116817472435706
+    },
+    {
+      "split": "test",
+      "method": "zero_shot",
+      "task": "2way",
+      "macro_f1_mean": 0.6323417091233259,
+      "macro_f1_std": 0.006849036490025936
+    },
+    {
+      "split": "test",
+      "method": "zero_shot",
+      "task": "6way",
+      "macro_f1_mean": 0.5488426767501823,
+      "macro_f1_std": 0.0006313167415232205
+    },
+    {
+      "split": "test",
+      "method": "few_shot",
+      "task": "2way",
+      "macro_f1_mean": 0.7781877237820045,
+      "macro_f1_std": 0.006164876968187581
+    },
+    {
+      "split": "test",
+      "method": "few_shot",
+      "task": "6way",
+      "macro_f1_mean": 0.7651309923338546,
+      "macro_f1_std": 0.0073471755435239715
+    }
+  ],
+  "zero_seed_meaning": "batch grouping",
+  "few_seed_meaning": "support sampling",
+  "evidence_status": "not_computed",
+  "evidence_reason_codes": [
+    "FINAL_BULK_EXPLANATION_NOT_RUN"
+  ],
+  "artifact_bytes": 76533530
+}

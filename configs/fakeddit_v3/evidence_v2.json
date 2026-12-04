@@ -1,8 +1,0 @@
-{
-  "version": "evidence-fixed-margin-v2",
-  "score_kind": "fixed_rival_margin",
-  "min_delta": 0.1,
-  "fill_rgb": [123, 117, 104],
-  "audit_passed": false,
-  "status": "synthetic_checks_only_real_faithfulness_evaluation_pending"
-}

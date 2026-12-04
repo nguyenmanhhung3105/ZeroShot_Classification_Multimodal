@@ -2021,3 +2021,34 @@ body[data-view=overview] .mode-banner { display:none; }
 }
 .home-link:hover { background:#1d3556; }
 .home-link:focus-visible { outline:3px solid #7fb0ff; outline-offset:2px; }
+
+/* Automatic connection popup; existing page layout stays unchanged. */
+#connection-progress {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;
+  list-style:none;
+  padding:24px 0;
+  margin:0;
+}
+#connection-progress li { position:relative; display:flex; flex-direction:column; gap:6px; padding-right:10px; color:var(--muted); }
+#connection-progress li::before { content:""; position:absolute; top:19px; left:44px; right:4px; height:2px; background:var(--line); }
+#connection-progress li:last-child::before { display:none; }
+.connection-step-number { display:grid; place-items:center; width:40px; height:40px; margin-bottom:10px; border:2px solid var(--line); border-radius:50%; background:white; font-weight:700; }
+#connection-progress strong { font-size:14px; }
+.connection-step-state { font-size:12px; }
+#connection-progress .is-current { color:var(--blue); }
+#connection-progress .is-current .connection-step-number { border-color:var(--blue); outline:2px solid var(--blue); outline-offset:3px; }
+#connection-progress .is-complete { color:var(--teal); }
+#connection-progress .is-complete .connection-step-number { border-color:var(--teal); }
+#connection-progress .is-complete::before { background:var(--teal); }
+#connection-progress .is-error { color:var(--amber); }
+#connection-progress .is-error .connection-step-number { border-color:var(--amber); outline-color:var(--amber); }
+.connection-actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+#connection-progress-message { min-height:3em; }
+@media (max-width:600px) {
+  #connection-progress { grid-template-columns:1fr; gap:16px; }
+  #connection-progress li { display:grid; grid-template-columns:40px 1fr; gap:2px 16px; }
+  #connection-progress li::before { top:42px; left:19px; width:2px; height:16px; }
+  .connection-step-number { grid-row:span 2; margin-bottom:0; }
+}

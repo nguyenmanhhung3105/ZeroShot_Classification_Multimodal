@@ -13,6 +13,7 @@
 <script src="/simulations-stage.js" defer></script>
 <script src="/simulations.js" defer></script>
 <script src="/evidence-ui.js" defer></script>
+<script src="/connection.js" defer></script>
 <script src="/app.js" defer>
 </script>
 </head>
@@ -608,6 +609,7 @@
 <strong id="gpu-state">Đang kiểm tra kết nối</strong>
 <span id="gpu-detail">Chưa nhận được tín hiệu từ worker</span>
 </div>
+<div id="connection-manual">
 <p class="dialog-copy">Worker Kaggle lấy yêu cầu từ gateway local, chạy model và gửi kết quả về qua HTTPS.</p>
 <ol class="connection-steps">
 <li>Lấy URL HTTPS từ log tunnel. Gateway mặc định: <code id="gateway-address">http://127.0.0.1:8766</code>.</li>
@@ -626,6 +628,21 @@
 <p id="connection-message" role="status">
 </p>
 <p class="field-note">Token thay đổi khi server khởi động lại. URL Quick Tunnel có thể thay đổi sau khi tạo lại tunnel.</p>
+</div>
+<div id="connection-automatic" hidden>
+<ol id="connection-progress" aria-label="Tiến trình kết nối">
+<li><span class="connection-step-number">1</span><strong>Gửi yêu cầu</strong><span class="connection-step-state">Chờ</span></li>
+<li><span class="connection-step-number">2</span><strong>Khởi động Kaggle</strong><span class="connection-step-state">Chờ</span></li>
+<li><span class="connection-step-number">3</span><strong>Tải mô hình</strong><span class="connection-step-state">Chờ</span></li>
+<li><span class="connection-step-number">4</span><strong>Sẵn sàng</strong><span class="connection-step-state">Chờ</span></li>
+</ol>
+<p id="connection-progress-message" role="status" aria-live="polite" aria-atomic="true">Chưa gửi yêu cầu kết nối.</p>
+<div class="connection-actions">
+<button id="connection-retry" class="button secondary" hidden>Thử kết nối lại</button>
+<button id="connection-disconnect" class="button secondary">Ngắt phiên của tôi</button>
+</div>
+<p class="field-note">Khi sẵn sàng, cửa sổ tự đóng. Đóng tab sẽ ngắt phiên; GPU tự dừng khi không còn ai sử dụng.</p>
+</div>
 </dialog>
 <dialog id="details" aria-labelledby="details-title">
 <div class="dialog-heading">

@@ -1,0 +1,10 @@
+{
+  "checkpoint_origin": "https://dl.fbaipublicfiles.com/MMPT/metaclip/metaclip2_h14_quickgelu_224px_worldwide.pt",
+  "checkpoint_sha256": "9d28636c949d20d9c2e4cb4fd3824082e12d383851b6bfcd65eb33e165c63e37",
+  "tokenizer_files": {
+    "sentencepiece.bpe.model": "dbee9f6b1c2cba29b335e70d6088eea943c7d5ae55ac7dd17174760bf758e309",
+    "config.json": "25ed3e0d067ca06706bb76a597856c9ac7ba67559d4b2cf0e3f3f5052efd47e2",
+    "tokenizer.json": "43f949ef0c0b1ac18c506551109383d4a8a2bd48956ced0cc95cfd9120d42dca"
+  },
+  "revision": "checkpoint-s3-version:q1ytmT7mOGfw9cj4zNwOgq2jyd40FeEy;tokenizer:68c75dd7733d2640b3a98114e3e94196dc543fe1"
+}

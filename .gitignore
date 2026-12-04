@@ -1,41 +1,38 @@
-# Local data, historical work and generated artifacts
-/data/
-**/dataraw/
-**/data_process/
-/archive/
-/backups/
-/artifacts/
-/results/zero_shot/
-/results/few_shot/
-/results/smoke/
-/graphify-out/
-/configs/**/*.local.json
-
-# Python environments and build/cache files
+# Local research assets and generated runs
+data/
+dataraw/
+data_process/
+artifacts/
+outputs/
+reports/*
+!reports/baocao.pdf
+!reports/baocao-turnitin.pdf
+!reports/kehoach.pdf
+backups/
+archive/
+dist/
+build/
+graphify-out/
+results/*
+!results/final/
+!results/final/**
+# Environments, build products and credentials
+.venv*/
 venv/
-.venv/
-.venv-qwen-probe/
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.coverage
-htmlcov/
 *.egg-info/
-/build/
-/dist/
-
-# Credentials and private machine configuration
+.coverage*
+.ruff_cache/
+.pytest_cache/
+htmlcov/
 .env
 .env.*
 !.env.example
-/.aws/
-/.kaggle/
+.kaggle/
+.aws/
 **/kaggle.json
 *.pem
 *.key
-
-# Editor and operating-system metadata
 .DS_Store
 .ipynb_checkpoints/

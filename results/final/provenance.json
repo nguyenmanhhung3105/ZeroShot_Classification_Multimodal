@@ -1,0 +1,8 @@
+{
+  "source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000",
+  "files": {
+    "summary.json": "008b8bfb43f1b8aef7e08db5d51e17d9aa12dc170dfc79d36303abe78e050247",
+    "plan.json": "c0e9b737542a850e23d1782d8334341e9aeff2a14a1aed019cf6e379292b5879"
+  },
+  "note": "Copied saved final artifacts; no inference or dataset read during release preparation."
+}

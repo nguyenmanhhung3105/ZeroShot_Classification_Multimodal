@@ -43,11 +43,27 @@ function navigate(name) {
   else openView(name);
 }
 async function api(path, body) {
-  const options = {cache: 'no-store', signal: AbortSignal.timeout(8000)};
+  const options = {cache: 'no-store', signal: AbortSignal.timeout(path === '/api/connection' ? 55000 : 15000), headers: {}};
   if (body !== undefined) Object.assign(options, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Demo-Client': 'localhost'}, body: JSON.stringify(body)});
+  const token = window.CloudConnection?.token();
+  if (token) options.headers['X-Web-Session'] = token;
   const response = await fetch(path, options);
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
+  if (!response.ok) { const error = new Error(result.error || `HTTP ${response.status}`); error.status = response.status; throw error; }
+  if (result.id && Array.isArray(result.rows)) {
+    const images = new Map();
+    for (const row of result.rows) {
+      const metadata = row.record?.metadata, ref = metadata?.display_image_ref;
+      if (!ref) continue;
+      if (!images.has(ref.sha256)) {
+        const pieces = [];
+        for (let part = 0; part < ref.parts; part++) pieces.push((await api(`/api/jobs/${result.id}/display/${ref.sha256}/${part}`)).data);
+        images.set(ref.sha256, pieces.join(''));
+      }
+      metadata.display_image = images.get(ref.sha256);
+      delete metadata.display_image_ref;
+    }
+  }
   return result;
 }
 function error(message, global = false) {
@@ -266,7 +282,10 @@ async function refreshHistory() {
     const time = el('time', new Date(job.created * 1000).toLocaleTimeString('vi-VN'));
     time.dateTime = new Date(job.created * 1000).toISOString();
     button.append(text, el('span', statuses[job.status] || job.status, 'chip neutral'), time);
-    button.onclick = () => { render(job); navigate('results'); };
+    button.onclick = async () => {
+      try { render(await api(`/api/jobs/${job.id}`)); navigate('results'); }
+      catch (exc) { error(exc.message, true); }
+    };
     $('history').append(button);
   }
 }
@@ -292,6 +311,13 @@ function healthState(health) {
 }
 async function tick() {
   if (polling) return;
+  if (catalog?.connection_mode === 'automatic') {
+    if (!window.CloudConnection?.token()) {
+      healthState({online: false, state: 'disconnected', message: 'Bấm Kết nối để bắt đầu'});
+      return;
+    }
+    if (window.CloudConnection.monitoring()) return;
+  }
   polling = true;
   try {
     try { healthState(await api('/api/health')); }
@@ -642,6 +668,7 @@ async function init() {
   bindPresentation();
   bindHome();
   catalog = await api('/api/catalog');
+  if (catalog.connection_mode === 'automatic') window.CloudConnection?.bind({api, healthState});
   const supportedTasks = catalog.tasks || ['2way', '6way'];
   for (const option of $('task').options) option.disabled = !supportedTasks.includes(option.value);
   if (!supportedTasks.includes($('task').value)) $('task').value = supportedTasks[0] || '6way';
@@ -672,7 +699,10 @@ async function init() {
     if(explanation.explain&&workerHealth?.online&&workerHealth.capabilities?.explanations!==true){error('Worker đang kết nối chưa hỗ trợ phân tích ảnh/cụm chữ. Hãy cập nhật notebook worker; hoặc tắt phân tích để chỉ dự đoán.');return;}
     $('run').disabled = true;
     try {
-      const job = await api('/api/jobs', {image: await base64File(file), title: $('title').value, task: $('task').value, pipeline: $('pipeline').value, methods, backbones,...explanation});
+      const image = await base64File(file);
+      const picture = window.CloudConnection?.enabled() && image.length > 1024 * 1024
+        ? {image_upload: await window.CloudConnection.upload(image)} : {image};
+      const job = await api('/api/jobs', {...picture, title: $('title').value, task: $('task').value, pipeline: $('pipeline').value, methods, backbones,...explanation});
       rememberStage(job);
       homeJobId = runFrom === 'home' ? job.id : null;
       render(job); if (runFrom !== 'home') navigate('results'); await tick();
@@ -690,7 +720,7 @@ async function init() {
     anchor.href = url; anchor.download = `vlm-demo-${activeJob.id}.json`; anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-  await tick(); setInterval(tick, 2000);
+  await tick(); setInterval(tick, catalog.connection_mode === 'automatic' ? 5000 : 2000);
   $('classify-form').dataset.ready='true';
   $('run').disabled=false;
   // Optional gallery images must not delay binding or readiness of the real form.

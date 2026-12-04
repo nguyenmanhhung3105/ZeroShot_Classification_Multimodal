@@ -24,7 +24,7 @@ def prepare(output):
         archive.write(root / "tools/kaggle_kernel.py", "asset_download.py")
         # Public model manifest only; no credential files, data, cache or model binaries.
         archive.write(
-            root / "artifacts/fakeddit_v3/full_comparison_v3/kaggle/code/assets.json", "assets.json"
+            root / "configs/fakeddit_v3/model_assets.json", "assets.json"
         )
     encoded = base64.b64encode(buffer.getvalue()).decode()
     code = f"""import base64, io, zipfile, pathlib, os, sys, subprocess

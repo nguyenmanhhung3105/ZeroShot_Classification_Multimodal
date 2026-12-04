@@ -1,0 +1,27 @@
+{
+  "sha256": "4209bdb472d6f0ee6eedb78173ae82003e4cd189435dfff9e3f5e7c04dea5199",
+  "modules": [
+    "__init__",
+    "adaptation",
+    "binary",
+    "block_heads",
+    "common",
+    "dataset",
+    "demo",
+    "demo_explanation",
+    "demo_inference",
+    "demo_native",
+    "demo_service",
+    "demo_worker",
+    "encoding",
+    "evaluation",
+    "evidence",
+    "head_trials",
+    "models",
+    "output",
+    "protocol",
+    "zero_demo",
+    "zeroshot"
+  ],
+  "source_only": true
+}

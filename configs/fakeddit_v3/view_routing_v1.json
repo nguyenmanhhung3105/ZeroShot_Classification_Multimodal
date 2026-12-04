@@ -1,9 +1,0 @@
-{
-  "version": "paired-view-routing-v1",
-  "source": "artifacts/fakeddit_v3/diagnostics/full_frame_dev_v1",
-  "reference_config": "configs/fakeddit_v3/hierarchy_trials_v1.json",
-  "title_attention_beta": 30,
-  "methods": ["uniform", "title_attention", "title_max", "class_max_raw", "class_max_centered", "class_max_probability"],
-  "test_enabled": false,
-  "note": "Declared after whole-frame-only failed. Label-free per-input view selection; no mismatch-to-Fake rule. Same two encoded views, no new encodings/support. Adaptive dev search, no independent claim. Max similarity/class scores are controls, not verified semantic evidence or calibrated probabilities."
-}

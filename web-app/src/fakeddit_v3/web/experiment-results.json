@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "audit": "final9000/checksums.json",
+  "default": "final-v3-dev-2way",
+  "runs": [
+    {
+      "id": "final-v3-dev-2way",
+      "kind": "fakeddit_comparison",
+      "dataset": "fakeddit_2way",
+      "model": "metaclip2_worldwide",
+      "split": "dev",
+      "samples": 3000,
+      "cohort": "b5645613eec243b94c5e46a2fd6ec8481568f4e7b856e15fa1abae6e97ce2a45",
+      "source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000",
+      "methods": 2,
+      "sha256": "3178ce9556c9c7eed62de484a80c535b4ab4bbb7c0416bac191193fae951e618"
+    },
+    {
+      "id": "final-v3-dev-6way",
+      "kind": "fakeddit_comparison",
+      "dataset": "fakeddit_6way",
+      "model": "metaclip2_worldwide",
+      "split": "dev",
+      "samples": 3000,
+      "cohort": "b5645613eec243b94c5e46a2fd6ec8481568f4e7b856e15fa1abae6e97ce2a45",
+      "source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000",
+      "methods": 2,
+      "sha256": "ac22a98990bd7c651960e8cdc25c4da581c14f2af5afd26fccb673c3a1327dbe"
+    },
+    {
+      "id": "final-v3-test-2way",
+      "kind": "fakeddit_comparison",
+      "dataset": "fakeddit_2way",
+      "model": "metaclip2_worldwide",
+      "split": "test",
+      "samples": 3000,
+      "cohort": "b5645613eec243b94c5e46a2fd6ec8481568f4e7b856e15fa1abae6e97ce2a45",
+      "source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000",
+      "methods": 2,
+      "sha256": "7b6c7d93b522f1d375f3f7c19182d63e88f3105a4089e5b0d17a94775a00a41e"
+    },
+    {
+      "id": "final-v3-test-6way",
+      "kind": "fakeddit_comparison",
+      "dataset": "fakeddit_6way",
+      "model": "metaclip2_worldwide",
+      "split": "test",
+      "samples": 3000,
+      "cohort": "b5645613eec243b94c5e46a2fd6ec8481568f4e7b856e15fa1abae6e97ce2a45",
+      "source": "results/final_evaluation/metaclip2_worldwide/train3000_dev3000_test3000/2026-12-02T164324.080402_0000/results/final9000",
+      "methods": 2,
+      "sha256": "7f030715c2c760e251bae9cce560828af6efde5546ecd04f52cb20d6a3f56b1a"
+    }
+  ]
+}

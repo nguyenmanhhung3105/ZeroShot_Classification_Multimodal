@@ -1,0 +1,12 @@
+**
+!pyproject.toml
+!src/
+!src/**
+!landing/
+!landing/**
+!backend/
+!backend/**
+!kaggle/
+!kaggle/**
+!app.py
+**/__pycache__/

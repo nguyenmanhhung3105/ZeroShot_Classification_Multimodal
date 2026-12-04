@@ -1,7 +1,0 @@
-{
-  "version": "scale-bounded-stata-transfer-v1",
-  "source": "results/method_comparison/legacy_augmented/dev_n1497/legacy_augmented_v1",
-  "relative_weight": 0.25,
-  "test_enabled": false,
-  "note": "Follow-up after observing unscaled correction dominance; exploratory on the SAME repeatedly inspected dev, not preregistered confirmation. Center StatA log-ratio across classes, downscale only so its centered L2 norm is at most25% of the base logit norm. For binary this bound cannot change argmax, so it is a safety control, not a possible binary accuracy upgrade. All prompt/group/support cells retained. No labels in correction, no new fit/encoding, no calibration/test/job. This is a project score-fusion adaptation, not original StatA."
-}

@@ -53,7 +53,7 @@ with exclusive_output(out) as stage:
     np.savez_compressed(payload / "frozen_zero.npz", **arrays)
     np.savez_compressed(payload / "prior.npz", image=unit(p["image"].mean(1)), title=unit(p["title"].mean(1)))
     write_json(
-        payload / "assets.json", read_json("artifacts/fakeddit_v3/full_comparison_v3/kaggle/code/assets.json")
+        payload / "assets.json", read_json("configs/fakeddit_v3/model_assets.json")
     )
     cfg = dict(
         version="final9000_locked_v1",

@@ -1,8 +1,0 @@
-{
-  "execution_mode": "fresh_classifier_on_captured_native_intervention_features",
-  "source": "results/explanations/refined_zero_v2/two_pairs_v1",
-  "test_opened": false,
-  "new_backbone_encodings": 0,
-  "scope": "Two engineering examples; not explanation-accuracy estimate",
-  "image_runtime_parity_with_historical_cache": false
-}

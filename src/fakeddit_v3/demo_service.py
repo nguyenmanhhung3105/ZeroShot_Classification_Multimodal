@@ -350,6 +350,7 @@ def make_handler(store, token, *, worker_only=False, web_port=8765):
                     elif path in (
                         "/",
                         "/app.js",
+                        "/connection.js",
                         "/analytics.js",
                         "/style.css",
                         "/simulations.js",
@@ -374,6 +375,7 @@ def make_handler(store, token, *, worker_only=False, web_port=8765):
                         mime = {
                             "index.html": "text/html",
                             "app.js": "application/javascript",
+                            "connection.js": "application/javascript",
                             "analytics.js": "application/javascript",
                             "style.css": "text/css",
                             "simulations.js": "application/javascript",
