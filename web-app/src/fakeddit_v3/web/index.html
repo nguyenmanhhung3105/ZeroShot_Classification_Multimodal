@@ -366,12 +366,12 @@
 <div class="explanation-settings">
 <label class="explanation-toggle"><input id="explain" type="checkbox" checked> Phân tích vùng ảnh và cụm chữ ảnh hưởng đến nhãn</label>
 <div id="explanation-controls">
-<p class="field-note">Ảnh được chia thành 16 vùng để đo. Chọn tối đa 8 từ/cụm để đo cùng ảnh; chọn nguyên cụm, tránh cắt giữa tên riêng hoặc phủ định.</p>
+<p class="field-note">Tự động tính đóng góp của các vùng ảnh và từ vào điểm từng nhãn. Không cần chọn cụm chữ. Zero-shot cố định và Few-shot được hỗ trợ; Contextual chưa có bản đồ gradient.</p>
 <label for="explanation-language">Ngôn ngữ tiêu đề</label><select id="explanation-language"><option value="en">English · mẫu Fakeddit</option><option value="vi">Tiếng Việt</option><option value="und">Khác / chưa xác định</option></select>
-<div id="evidence-words" class="evidence-word-choices" role="group" aria-label="Chọn từ trong tiêu đề để đo ảnh hưởng"></div>
-<div class="evidence-editor-actions"><button id="evidence-add-span" type="button" class="text-button">Thêm cụm đang bôi đen</button><button id="evidence-clear-spans" type="button" class="text-button">Bỏ các cụm đã chọn</button></div>
-<div id="evidence-selected" class="evidence-word-choices" aria-label="Các cụm đã chọn"></div>
-<p id="evidence-selection-note" class="field-note" role="status"></p>
+<div id="evidence-words" class="evidence-word-choices" hidden role="group" aria-label="Chọn từ trong tiêu đề để đo ảnh hưởng"></div>
+<div class="evidence-editor-actions" hidden><button id="evidence-add-span" type="button" class="text-button">Thêm cụm đang bôi đen</button><button id="evidence-clear-spans" type="button" class="text-button">Bỏ các cụm đã chọn</button></div>
+<div id="evidence-selected" class="evidence-word-choices" hidden aria-label="Các cụm đã chọn"></div>
+<p id="evidence-selection-note" hidden class="field-note" role="status"></p>
 </div>
 </div>
 </section>

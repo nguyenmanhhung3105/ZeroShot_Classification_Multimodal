@@ -1,8 +1,9 @@
 {
-  "sha256": "9d2c40804dd4690e3fd5a6ab2fef58c59db008a9ed4719d6d469cef6f0eb4f91",
+  "sha256": "25f452884d9519ed252ccef47a01e05b971e3cfd081758af745cc93366856b5c",
   "modules": [
     "__init__",
     "adaptation",
+    "attribution",
     "binary",
     "block_heads",
     "common",

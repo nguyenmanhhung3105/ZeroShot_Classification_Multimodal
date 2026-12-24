@@ -91,25 +91,20 @@ class DemoExplanationTests(unittest.TestCase):
             with self.subTest(fields=fields), self.assertRaises(ValueError):
                 validate_request(request)
 
-    def test_both_tasks_return_measured_regions_and_reviewed_words(self):
+    def test_unsupported_fixture_reports_unavailable_without_occlusion(self):
         for task in ["2way", "6way"]:
             native = service()
-            events = []
-            result = Engine(native).run(validate_request(payload(task)), events.append)
+            result = Engine(native).run(validate_request(payload(task)), lambda event: None)
             row = result["rows"][0]
             self.assertEqual(row["status"], "complete")
-            record, evidence = row["record"], row["record"]["evidence"]
-            observed = [item for item in evidence["interventions"] if not item["control"]]
-            self.assertEqual(len([item for item in observed if item["kind"] == "image"]), 16)
-            self.assertEqual([item["text"] for item in observed if item["kind"] == "text"], ["Paris", "café"])
+            record = row["record"]
+            self.assertEqual(record["evidence"]["method"], "joint_integrated_gradients_v1")
             self.assertEqual(record["evidence_status"], "insufficient")
-            self.assertIn("EXPLANATION_RULES_NOT_VALIDATED", record["evidence_reason_codes"])
-            self.assertEqual(evidence["selected_pairs"], [])
-            self.assertEqual(evidence["evaluations"], native.head.calls - 1)
-            self.assertTrue(record["metadata"]["display_image"].startswith("data:image/png;base64,"))
+            self.assertIn("ATTRIBUTION_SCORER_UNSUPPORTED", record["evidence_reason_codes"])
+            self.assertNotIn("interventions", record["evidence"])
+            self.assertEqual(native.head.calls, 1)
             self.assertLess(len(json.dumps(result).encode()), MAX_BODY)
             self.assertEqual(native.head.demo_modality, "image_title")
-            self.assertTrue(any("đo vùng" in event.get("message", "") for event in events))
 
     def test_disabled_analysis_is_one_prediction_without_display_payload(self):
         native = service()
@@ -119,15 +114,14 @@ class DemoExplanationTests(unittest.TestCase):
         self.assertEqual(record["evidence_status"], "not_computed")
         self.assertNotIn("display_image", record["metadata"])
 
-    def test_eight_spans_leave_budget_for_all_sixteen_image_regions(self):
+    def test_legacy_spans_do_not_trigger_delete_or_occlusion(self):
         request = payload()
         request["title"] = "Paris café one two three four five six seven"
-        request["spans"] = [[word.start(), word.end()] for word in list(re.finditer(r"\S+", request["title"]))[:8]]
-        record = Engine(service()).run(validate_request(request), lambda event: None)["rows"][0]["record"]
-        evidence = record["evidence"]
-        self.assertEqual(evidence["evaluations"], 49)
-        self.assertEqual(len(evidence["regions"]), 16)
-        self.assertEqual(len(evidence["spans"]), 8)
+        request["spans"] = [[w.start(), w.end()] for w in list(re.finditer(r"\S+", request["title"]))[:8]]
+        native = service()
+        record = Engine(native).run(validate_request(request), lambda event: None)["rows"][0]["record"]
+        self.assertNotIn("interventions", record["evidence"])
+        self.assertEqual(native.head.calls, 1)
 
     def test_multi_method_request_returns_explanations_for_each_head(self):
         few = service()
@@ -138,7 +132,7 @@ class DemoExplanationTests(unittest.TestCase):
         self.assertEqual([row["method"] for row in rows], ["clip_image_title", "fewshot_flat"])
         for row in rows:
             self.assertEqual(row["status"], "complete")
-            self.assertEqual(len(row["record"]["evidence"]["regions"]), 16)
+            self.assertEqual(row["record"]["evidence"]["method"], "joint_integrated_gradients_v1")
 
     def test_bounded_display_preserves_upright_coordinate_geometry(self):
         buffer = io.BytesIO()
@@ -151,9 +145,8 @@ class DemoExplanationTests(unittest.TestCase):
         record = Engine(service()).run(validate_request(request), lambda event: None)["rows"][0]["record"]
         self.assertEqual(record["metadata"]["image_size"], [700, 1300])
         self.assertLessEqual(max(record["metadata"]["display_image_size"]), 1024)
-        for region in record["evidence"]["regions"]:
-            self.assertLessEqual(region["x2"], 700)
-            self.assertLessEqual(region["y2"], 1300)
+        self.assertFalse(record["evidence"].get("complete", False))
+        self.assertNotIn("regions", record["evidence"])
 
 
 if __name__ == "__main__":

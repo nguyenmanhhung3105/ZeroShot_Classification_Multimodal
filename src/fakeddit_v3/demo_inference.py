@@ -42,7 +42,7 @@ class Engine:
                             status="running",
                             rows=rows,
                             message=(
-                                f"{name}: đang dự đoán và đo vùng ảnh/cụm chữ"
+                                f"{name}: đang dự đoán và phân rã đóng góp ảnh/chữ"
                                 if requested
                                 else f"{name}: đang dự đoán"
                             ),

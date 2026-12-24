@@ -81,3 +81,25 @@ methodSelect.value='few';methodSelect.onchange();
 assert.ok(homeNodes['home-evidence'].textContent.includes('“Second”'));
 context.renderHomeEvidence(null,'idle');assert.equal(homeNodes['home-evidence'].hidden,true);
 console.log('PASS: home method switching and idle visibility');
+
+// All-class gradient maps use original Unicode spans and additive score tables.
+const relevance={labels:['Real','Fake'],evidence:{method:'joint_integrated_gradients_v1',complete:true,target:1,
+  title:'🙂 chữ',image_size:[14,14],display_image:'data:image/png;base64,AAAA',
+  baseline:[1,2],logits:[7,8],image_total:[2,3],text_total:[3,2],unassigned_text:[0,0],residual:[1,1],steps:16,
+  baseline_description:'Toy baseline',regions:[{x1:0,y1:0,x2:14,y2:14,values:[2,3]}],
+  words:[{start:0,end:1,text:'🙂',values:[1,-1]},{start:2,end:5,text:'chữ',values:[2,3]}]}};
+const relevanceView=ui.render(relevance),relevanceNodes=walk(relevanceView);
+assert.match(relevanceView.textContent,/Tổng đóng góp theo từng nhãn/);
+assert.match(relevanceView.textContent,/Sai số tích phân/);
+const wordButtons=relevanceNodes.filter(n=>n.tag==='button'&&['🙂','chữ'].includes(n.textContent));
+// The fake DOM uses tagName in some versions; locate clickable word by text.
+const words=relevanceNodes.filter(n=>typeof n.onclick==='function'&&['🙂','chữ'].includes(n.textContent));
+assert.equal(words.length,2);words[0].onclick();words[1].onclick();
+assert.match(relevanceView.textContent,/🙂 … chữ/);
+assert.match(relevanceView.textContent,/\+3\.0000/);
+const selectNode=relevanceNodes.find(n=>n.attributes['aria-label']==='Chọn nhãn để xem đóng góp');
+selectNode.value='0';selectNode.onchange();assert.match(relevanceView.textContent,/Nâng điểm Real/);
+const unsupported=ui.render({evidence:{method:'joint_integrated_gradients_v1',evidence_reason_codes:['ATTRIBUTION_SCORER_UNSUPPORTED']}});
+assert.match(unsupported.textContent,/chưa hỗ trợ/);
+assert.doesNotMatch(unsupported.textContent,/Che vùng/);
+console.log('PASS: all-class relevance, automatic Unicode words, group sums, label switching and explicit unsupported state');

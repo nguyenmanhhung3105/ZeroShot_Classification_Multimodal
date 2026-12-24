@@ -44,7 +44,7 @@
     };
     $('evidence-clear-spans').onclick=()=>{reviewed=[];editor();};editor();
   }
-  function options(){if($('title').value!==original)editor();return {explain:$('explain').checked,language:$('explanation-language').value,spans:$('explain').checked?reviewed.map(span=>[...span]):[],protected_spans:[]};}
+  function options(){if($('title').value!==original)editor();return {explain:$('explain').checked,language:$('explanation-language').value,spans:[],protected_spans:[]};}
   const reasonLabels={
     EXPLANATION_NOT_RUN:'Chưa yêu cầu đo ảnh hưởng.',EXPLANATION_RULES_NOT_VALIDATED:'Quy tắc xác nhận bằng chứng chưa được kiểm định cho classifier này.',
     NO_STABLE_LOCAL_EVIDENCE:'Chưa có vùng/cụm vượt điều kiện đối chứng.',UNSUPPORTED_SPAN_SEGMENTATION:'Chưa chọn cụm chữ để đo.',
@@ -58,7 +58,7 @@
     const rows=(record.evidence?.interventions||[]).map(row=>head.map(key=>quote(key==='score_units'?record.evidence.score_units:recordKeys.has(key)?record[key]:row[key])).join(','));
     return [head.join(','),...rows].join('\r\n');
   }
-  function render(record){
+  function renderLegacy(record){
     const root=el('div',undefined,'evidence-view'),evidence=record?.evidence||{},rows=measurements(record);
     const title=record?.metadata?.title||'',chars=Array.from(title),target=record?.labels?.[evidence.target]||record?.predicted_name||'—';
     const available=record?.evidence_status==='available';
@@ -140,6 +140,60 @@
       const url=URL.createObjectURL(new Blob(['\ufeff'+csv(record)],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download=`influence-${record.task||'task'}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     };actions.append(download,el('span','JSON của yêu cầu chứa đầy đủ phép đo, đối chứng và metadata.','field-note'));details.append(actions);root.append(details);
     return root;
+  }
+  function render(record){
+    const ev=record?.evidence||{};
+    if(ev.method!=='joint_integrated_gradients_v1'){
+      const old=renderLegacy(record);
+      old.append(el('p','Kết quả cũ dùng phép che/xóa. Chạy lại với worker mới để xem phân rã đóng góp.','field-note'));
+      return old;
+    }
+    const root=el('section',undefined,'evidence-view relevance-view');
+    root.append(el('h3','Vùng ảnh và từ đóng góp vào từng nhãn'));
+    if(!ev.complete){
+      const codes=ev.evidence_reason_codes||[];
+      root.append(el('p',codes.includes('ATTRIBUTION_SCORER_UNSUPPORTED')?
+        'Phương pháp này chưa hỗ trợ phân rã đóng góp bằng gradient. Kết quả phân loại vẫn hiển thị ở trên.':
+        codes.includes('ATTRIBUTION_TIME_BUDGET')?'Phân tích chưa hoàn tất trong thời gian cho phép. Chưa hiển thị bản đồ đóng góp.':
+        'Chưa tính được đóng góp trên runtime này. Kết quả phân loại vẫn được giữ nguyên.'));
+      const details=el('details');details.append(el('summary','Thông tin kỹ thuật'),el('p',codes.join(', ')));root.append(details);return root;
+    }
+    root.append(el('p','Tự động phân bổ điểm thô về vùng ảnh và các từ bằng Integrated Gradients. Đây là phân rã so với đầu vào nền đã chọn, không phải điểm phân loại độc lập của từng vùng.','field-note'));
+    const picker=el('select');picker.setAttribute('aria-label','Chọn nhãn để xem đóng góp');
+    for(const [i,label] of record.labels.entries()){const option=el('option',label);option.value=String(i);picker.append(option);}
+    picker.value=String(ev.target);root.append(picker);
+    const body=el('div');root.append(body);
+    const rebuild=()=>{
+      body.replaceChildren();const c=Number(picker.value),label=record.labels[c];
+      const legend=el('div',undefined,'evidence-legend');legend.append(el('span','Nâng điểm '+label,'legend-item supports'),el('span','Hạ điểm '+label,'legend-item opposes'));body.append(legend);
+      const readout=el('div',undefined,'evidence-readout');readout.setAttribute('role','status');readout.setAttribute('aria-live','polite');
+      readout.append(el('p','Chọn vùng ảnh hoặc từ để xem đóng góp cho tất cả các nhãn.'));
+      const inspect=(row,name)=>{readout.replaceChildren(el('strong',name));const table=el('table');
+        for(const [i,l] of record.labels.entries()){const tr=el('tr');tr.append(el('th',l),el('td',signed(row.values[i])));table.append(tr);}readout.append(table);};
+      const grid=el('div',undefined,'evidence-grid'),left=el('section'),right=el('section');
+      left.append(el('h4','Ảnh · đóng góp theo vùng 14 × 14 pixel'));
+      const figure=el('div',undefined,'evidence-image'),img=el('img');
+      img.src=ev.display_image;img.alt='Ảnh sau tiền xử lý, đúng phần mô hình nhìn thấy';figure.append(img);
+      const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${ev.image_size.join(' ')}`);
+      const scale=Math.max(...ev.regions.map(r=>Math.abs(r.values[c])),1e-12);
+      ev.regions.forEach((r,i)=>{const rect=document.createElementNS(NS,'rect'),v=r.values[c];
+        for(const [k,val] of Object.entries({x:r.x1,y:r.y1,width:r.x2-r.x1,height:r.y2-r.y1,fill:v>=0?'#087f72':'#b45309','fill-opacity':.65*Math.abs(v)/scale}))rect.setAttribute(k,val);
+        rect.setAttribute('role','button');rect.setAttribute('tabindex','0');rect.setAttribute('aria-label',`Vùng ${i+1}, đóng góp ${signed(v)}`);
+        rect.onclick=()=>inspect(r,`Vùng ${i+1}`);rect.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rect.onclick();}};svg.append(rect);
+      });figure.append(svg);left.append(figure,el('p','Hiển thị đúng ảnh đã resize/crop đưa vào encoder. Màu mô tả đóng góp, không xác định nơi bị chỉnh sửa.','field-note'));
+      right.append(el('h4','Tiêu đề · đóng góp theo từ'));
+      const text=el('p',undefined,'evidence-marked-title'),chars=Array.from(ev.title),textScale=Math.max(...ev.words.map(w=>Math.abs(w.values[c])),1e-12);let cursor=0;
+      const selectedWords=new Set();
+      for(const word of ev.words){text.append(el('span',chars.slice(cursor,word.start).join('')));const v=word.values[c],b=el('button',word.text,'evidence-word '+tone(v));b.type='button';b.style.backgroundColor=`rgba(${v>=0?'8,127,114':'180,83,9'},${.08+.45*Math.abs(v)/textScale})`;b.title=`Đóng góp ${signed(v)}`;b.setAttribute('aria-pressed','false');b.onclick=()=>{if(selectedWords.has(word))selectedWords.delete(word);else selectedWords.add(word);b.setAttribute('aria-pressed',String(selectedWords.has(word)));const rows=[...selectedWords].sort((a,b)=>a.start-b.start);const values=record.labels.map((_,i)=>rows.reduce((sum,w)=>sum+w.values[i],0));inspect({values},rows.length?rows.map(w=>w.text).join(' … '):'Chưa chọn từ');};text.append(b);cursor=word.end;}
+      text.append(el('span',chars.slice(cursor).join('')));right.append(text,el('p','Các từ được tính tự động. Bấm nhiều từ để cộng đóng góp của một nhóm. Đổi nhãn ở phía trên để xem bản đồ tương ứng. Độ đậm được chuẩn hóa riêng trong ảnh và chữ.','field-note'));
+      grid.append(left,right);body.append(grid,readout);
+      const table=el('table',undefined,'relevance-totals'),heading=el('tr');for(const name of ['Thành phần',...record.labels])heading.append(el('th',name));table.append(heading);
+      for(const [name,values] of [['Điểm nền',ev.baseline],['Tổng vùng ảnh',ev.image_total],['Tổng từ',ev.text_total],['Phần token chưa gán vào từ',ev.unassigned_text],['Sai số tích phân',ev.residual],['Điểm dự đoán',ev.logits]]){const tr=el('tr');tr.append(el('th',name));for(const value of values)tr.append(el('td',signed(value)));table.append(tr);}
+      const wrap=el('div',undefined,'relevance-table-wrap');wrap.append(table);body.append(el('h4','Tổng đóng góp theo từng nhãn'),wrap);
+      body.append(el('p','Điểm nền + vùng ảnh + từ + phần chưa gán + sai số = điểm dự đoán. Sai số được báo riêng, không chia ngược vào vùng ảnh hoặc từ.','field-note'));
+      const maxResidual=Math.max(...ev.residual.map(Math.abs));body.append(el('p',`Sai số tuyệt đối lớn nhất: ${maxResidual.toFixed(6)}. Bản đồ cần được đánh giá thêm về độ ổn định. Điểm không phải phần trăm xác suất.`,'field-note'));
+      const details=el('details');details.append(el('summary','Phương pháp và đầu vào nền'),el('p',ev.baseline_description),el('p',`${ev.steps} bước tích phân. Mốc nền là lựa chọn kỹ thuật và có thể ảnh hưởng đến bản đồ.`));body.append(details);
+    };picker.onchange=rebuild;rebuild();return root;
   }
   window.EvidenceUI={initEditor,refreshTitle:editor,options,render,cpSpan,measurements,csv};
 })();

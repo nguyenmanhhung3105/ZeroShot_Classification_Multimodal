@@ -160,6 +160,9 @@ def validate_record(record):
         or evidence.get("evidence_reason_codes") != record["evidence_reason_codes"]
     ):
         raise ValueError("Evidence status/reason mismatch")
+    if evidence.get("method") == "joint_integrated_gradients_v1":
+        from .attribution import validate_attribution
+        validate_attribution(evidence, record["raw_logits"])
     if "target" in evidence:
         if evidence["target"] != record["predicted_label"]:
             raise ValueError("Evidence target differs from prediction")

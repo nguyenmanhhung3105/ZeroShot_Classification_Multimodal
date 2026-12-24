@@ -1,0 +1,276 @@
+"""Joint image/text integrated gradients, with explicit baseline and residual.
+
+Explains classifier logits, not probabilities or semantic truth. No input occlusion.
+Only scorers with a parity-checked differentiable implementation are supported.
+"""
+
+import base64
+import re
+import time
+from io import BytesIO
+
+import numpy as np
+from PIL import Image, ImageOps
+
+
+def integrate(score, image, embeddings, image_base, text_base, *, steps=16, seconds=30):
+    """Midpoint path integral for every class. Residuals are never redistributed."""
+    import torch
+
+    if type(steps) is not int or not 2 <= steps <= 128 or seconds <= 0:
+        raise ValueError("Invalid attribution budget")
+    start = time.monotonic()
+    with torch.no_grad():
+        before = score(image, embeddings).detach().float()
+        base = score(image_base, text_base).detach().float()
+    if before.ndim != 1 or base.shape != before.shape:
+        raise ValueError("One score per class required")
+    ig_image = torch.zeros((len(before), *image.shape), device=image.device)
+    ig_text = torch.zeros((len(before), *embeddings.shape), device=embeddings.device)
+    completed = 0
+    # Each completed step is a prefix of the fixed integration grid. A timeout
+    # returns unavailable rather than rescaling that prefix into a false integral.
+    for step in range(steps):
+        if time.monotonic() - start >= seconds:
+            break
+        alpha = (step + 0.5) / steps
+        x = (image_base + alpha * (image - image_base)).detach().requires_grad_(True)
+        e = (text_base + alpha * (embeddings - text_base)).detach().requires_grad_(True)
+        values = score(x, e)
+        if not torch.isfinite(values).all():
+            raise ValueError("Nonfinite attribution score")
+        for c in range(len(values)):
+            gx, ge = torch.autograd.grad(values[c], (x, e), retain_graph=c + 1 < len(values))
+            ig_image[c] += gx.detach().float() / steps
+            ig_text[c] += ge.detach().float() / steps
+        completed += 1
+    if completed != steps:
+        return dict(complete=False, steps_completed=completed, steps=steps)
+    image_values = (ig_image * (image - image_base)).sum(dim=(1, 2))
+    text_values = (ig_text * (embeddings - text_base)).sum(dim=(1, 3))
+    residual = before - base - image_values.sum(dim=(1, 2)) - text_values.sum(dim=1)
+    if not all(torch.isfinite(v).all() for v in (image_values, text_values, before, base, residual)):
+        raise ValueError("Nonfinite attribution")
+    return dict(
+        complete=True,
+        steps=steps,
+        steps_completed=completed,
+        image_values=image_values.cpu().numpy(),
+        text_values=text_values.cpu().numpy(),
+        logits=before.cpu().numpy(),
+        baseline=base.cpu().numpy(),
+        residual=residual.cpu().numpy(),
+    )
+
+
+def scorer(service, task):
+    """Use frozen production parameters, with no new classifier fitting."""
+    import torch
+
+    from .binary import group_anchors
+    from .zero_demo import FrozenPromptHead
+
+    head = service.head
+    if isinstance(head, FrozenPromptHead):
+        anchors = {k: group_anchors(v) if task == "2way" else v for k, v in head.anchors.items()}
+
+        def forward(v, t):
+            def tensor(a):
+                return torch.as_tensor(a, device=v.device, dtype=v.dtype)
+
+            return (0.75 * v @ tensor(anchors["image"]).T + 0.25 * t @ tensor(anchors["title"]).T)[0]
+
+        return forward
+    if getattr(head, "method", None) == "fewshot_flat":
+        model = head.models[task]
+
+        def forward(v, t):
+            h = torch.cat([v, t, (v - t).abs(), v * t, (v * t).sum(1, keepdim=True)], dim=1)
+            weight = torch.as_tensor(model["weight"], device=h.device, dtype=h.dtype)
+            bias = torch.as_tensor(model["bias"], device=h.device, dtype=h.dtype)
+            return (h @ weight.T + bias)[0]
+
+        return forward
+    raise ValueError("ATTRIBUTION_SCORER_UNSUPPORTED")
+
+
+def explain_relevance(service, image, text, task, expected_logits, *, seconds=30, steps=16):
+    """Input pixels and token embeddings -> all-class signed contributions."""
+    import torch
+    import torch.nn.functional as F
+
+    from .dataset import normalize_title
+
+    out = dict(
+        method="joint_integrated_gradients_v1",
+        evidence_status="insufficient",
+        evidence_reason_codes=["ATTRIBUTION_NOT_VALIDATED"],
+        target=int(np.argmax(expected_logits)),
+    )
+    handle = None
+    try:
+        head_score = scorer(service, task)
+        encoder = service.encoder
+        model = encoder.model
+        hf = encoder.tokenizer.tokenizer
+        text = normalize_title(text)
+        cleaned = encoder.tokenizer.clean_fn(text)
+        # Offset maps must refer to the exact displayed original title.
+        if cleaned != text:
+            raise ValueError("ATTRIBUTION_TEXT_NORMALIZATION_UNSUPPORTED")
+        packed = hf(
+            [text],
+            add_special_tokens=True,
+            truncation=False,
+            padding="max_length",
+            max_length=encoder.context,
+            return_offsets_mapping=True,
+            return_tensors="pt",
+        )
+        ids = encoder.tokenizer([text], context_length=encoder.context).to(encoder.device)
+        if not torch.equal(packed["input_ids"].to(ids.device), ids):
+            raise ValueError("ATTRIBUTION_TOKEN_PARITY_FAILED")
+        embedding_layer = model.text.transformer.get_input_embeddings()
+        with torch.no_grad():
+            actual_e = embedding_layer(ids).detach()
+        offsets = packed["offset_mapping"][0].tolist()
+        base_e = actual_e.clone()
+        for i, (a, b) in enumerate(offsets):
+            if b > a:
+                base_e[:, i] = 0
+        x = encoder.preprocess(ImageOps.exif_transpose(image).convert("RGB")).unsqueeze(0).to(encoder.device)
+        x = x.detach().float()
+        base_x = torch.zeros_like(x)
+        current = [actual_e]
+        handle = embedding_layer.register_forward_hook(lambda module, args, output: current[0])
+
+        def score(pixels, embeddings):
+            current[0] = embeddings
+            v = F.normalize(model.encode_image(pixels).float(), dim=-1)
+            t = F.normalize(model.encode_text(ids).float(), dim=-1)
+            return head_score(v, t)
+
+        with torch.enable_grad():
+            with torch.no_grad():
+                native = score(x, actual_e).cpu().numpy()
+            if not np.allclose(native, expected_logits, atol=2e-4, rtol=2e-4):
+                raise ValueError("ATTRIBUTION_CLASSIFIER_PARITY_FAILED")
+            result = integrate(score, x, actual_e, base_x, base_e, steps=steps, seconds=seconds)
+        if not result["complete"]:
+            out.update(evidence_reason_codes=["ATTRIBUTION_TIME_BUDGET"], **result)
+            return out
+        height, width = x.shape[-2:]
+        # Display the exact raster seen by the encoder, including its crop.
+        mean = torch.tensor(model.visual.image_mean, device=x.device).view(1, 3, 1, 1)
+        std = torch.tensor(model.visual.image_std, device=x.device).view(1, 3, 1, 1)
+        rgb = ((x * std + mean).clamp(0, 1)[0].permute(1, 2, 0).cpu().numpy() * 255).round().astype("uint8")
+        stream = BytesIO()
+        Image.fromarray(rgb).save(stream, format="PNG")
+        regions = []
+        for y1, y2 in zip(range(0, height, 14), range(14, height + 14, 14), strict=True):
+            for x1, x2 in zip(range(0, width, 14), range(14, width + 14, 14), strict=True):
+                regions.append(
+                    dict(
+                        x1=x1,
+                        y1=y1,
+                        x2=min(x2, width),
+                        y2=min(y2, height),
+                        values=result["image_values"][:, y1:y2, x1:x2].sum((1, 2)).tolist(),
+                    )
+                )
+        words = []
+        for match in re.finditer(r"\S+", text):
+            # Allocate tokens that cross word boundaries by character overlap.
+            values = np.zeros(len(expected_logits))
+            for i, (a, b) in enumerate(offsets):
+                if b > a:
+                    overlap = max(0, min(b, match.end()) - max(a, match.start()))
+                    values += result["text_values"][:, i] * overlap / (b - a)
+            words.append(dict(start=match.start(), end=match.end(), text=match[0], values=values.tolist()))
+        image_sum = result["image_values"].sum((1, 2))
+        text_sum = np.sum([w["values"] for w in words], axis=0)
+        unassigned = result["text_values"].sum(1) - text_sum
+        out.update(
+            complete=True,
+            steps=steps,
+            steps_completed=steps,
+            score_units="model_logit",
+            baseline=result["baseline"].tolist(),
+            logits=result["logits"].tolist(),
+            image_total=image_sum.tolist(),
+            text_total=text_sum.tolist(),
+            unassigned_text=unassigned.tolist(),
+            residual=result["residual"].tolist(),
+            regions=regions,
+            words=words,
+            title=text,
+            image_size=[width, height],
+            display_image="data:image/png;base64," + base64.b64encode(stream.getvalue()).decode(),
+            baseline_description="Ảnh màu trung bình chuẩn hóa; vector từ bằng 0, giữ token đặc biệt.",
+            completeness="logit = baseline + image_total + text_total + unassigned_text + residual",
+        )
+        return out
+    except (ValueError, AttributeError, RuntimeError, TypeError, KeyError, NotImplementedError) as error:
+        # Classifier output remains valid even when attribution is unavailable.
+        code = str(error) if str(error).startswith("ATTRIBUTION_") else "ATTRIBUTION_RUNTIME_UNSUPPORTED"
+        out["evidence_reason_codes"] = [code]
+        return out
+    finally:
+        if handle is not None:
+            handle.remove()
+
+
+def validate_attribution(evidence, logits):
+    """Reject broken all-class sums and maps before returning a prediction record."""
+    if not evidence.get("complete"):
+        return
+    classes = len(logits)
+    names = ("baseline", "logits", "image_total", "text_total", "unassigned_text", "residual")
+    arrays = {name: np.asarray(evidence[name], dtype=float) for name in names}
+    if any(a.shape != (classes,) or not np.isfinite(a).all() for a in arrays.values()):
+        raise ValueError("Invalid attribution class vectors")
+    if not np.allclose(arrays["logits"], logits, atol=2e-4, rtol=2e-4):
+        raise ValueError("Attribution classifier mismatch")
+    total = sum(arrays[k] for k in names if k != "logits")
+    if not np.allclose(total, arrays["logits"], atol=2e-5, rtol=2e-5):
+        raise ValueError("Attribution completeness mismatch")
+    width, height = evidence["image_size"]
+    if not all(type(n) is int and 0 < n <= 2048 for n in (width, height)):
+        raise ValueError("Invalid attribution raster")
+    occupied = np.zeros((height, width), dtype=np.uint8)
+    sums = np.zeros(classes)
+    for row in evidence["regions"]:
+        a, b, c, d = (row[k] for k in ("x1", "y1", "x2", "y2"))
+        values = np.asarray(row["values"], dtype=float)
+        if (
+            not all(type(n) is int for n in (a, b, c, d))
+            or not 0 <= a < c <= width
+            or not 0 <= b < d <= height
+            or values.shape != (classes,)
+            or not np.isfinite(values).all()
+        ):
+            raise ValueError("Invalid attribution region")
+        if occupied[b:d, a:c].any():
+            raise ValueError("Overlapping attribution regions")
+        occupied[b:d, a:c] = 1
+        sums += values
+    if not occupied.all() or not np.allclose(sums, arrays["image_total"], atol=2e-5, rtol=2e-5):
+        raise ValueError("Attribution image sum mismatch")
+    sums = np.zeros(classes)
+    last = 0
+    for row in evidence["words"]:
+        a, b = row["start"], row["end"]
+        values = np.asarray(row["values"], dtype=float)
+        if (
+            type(a) is not int
+            or type(b) is not int
+            or not last <= a < b <= len(evidence["title"])
+            or evidence["title"][a:b] != row["text"]
+            or values.shape != (classes,)
+            or not np.isfinite(values).all()
+        ):
+            raise ValueError("Invalid attribution word")
+        sums += values
+        last = b
+    if not np.allclose(sums, arrays["text_total"], atol=2e-5, rtol=2e-5):
+        raise ValueError("Attribution word sum mismatch")
