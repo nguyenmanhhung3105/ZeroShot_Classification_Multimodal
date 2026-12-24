@@ -62,20 +62,43 @@
     const root=el('div',undefined,'evidence-view'),evidence=record?.evidence||{},rows=measurements(record);
     const title=record?.metadata?.title||'',chars=Array.from(title),target=record?.labels?.[evidence.target]||record?.predicted_name||'—';
     const available=record?.evidence_status==='available';
-    root.append(el('h3',`Ảnh hưởng đến điểm của nhãn ${target}`));
+    root.append(el('h3','Vùng ảnh và cụm chữ ảnh hưởng đến dự đoán'));
+    root.append(el('p',`Đang giải thích dự đoán “${target}”`,'evidence-target'));
     const badges=el('div',undefined,'evidence-badges');
     badges.append(el('span',available?'Bằng chứng đạt quy tắc đã kiểm định':rows.length?'Đã đo ảnh hưởng · bằng chứng chưa được xác nhận':'Chưa có phép đo','chip '+(available?'success':'neutral')));
     if(record?.execution_mode!=='live_inference')badges.append(el('span',record?.execution_mode==='saved_result'?'Kết quả đã lưu':'Dữ liệu kiểm thử · không phải dự đoán GPU thật','chip neutral'));
     root.append(badges);
+    root.append(el('p',evidence.score_kind==='fixed_rival_margin'?'Điểm đang xem là chênh lệch giữa nhãn được giải thích và lớp đối thủ cố định.':'Điểm đang xem là điểm thô của nhãn được giải thích, không phải phần trăm xác suất.','field-note'));
     const reasons=evidence.evidence_reason_codes||record?.evidence_reason_codes||[];
-    if(reasons.length)root.append(el('p',reasons.map(code=>reasonLabels[code]||code).join(' '),'field-note'));
-    if(!rows.length){root.append(el('p','Bật phân tích ảnh/cụm chữ trong Cấu hình suy luận rồi chạy lại với worker hỗ trợ chức năng này.'));return root;}
-    root.append(el('p',`${evidence.evaluations??'—'}/${evidence.budget??49} lượt model · ${(evidence.latency_seconds||0).toFixed(2)} s · ${evidence.score_kind==='fixed_rival_margin'?'chênh lệch margin với lớp đối thủ cố định':'chênh lệch điểm thô của nhãn cố định'} (${evidence.score_units||'model_logit'}).`,'field-note'));
-    root.append(el('p','Đỏ đậm: ảnh hưởng lớn; đỏ nhạt: ảnh hưởng nhỏ. Dấu + là thành phần nâng điểm nhãn, dấu − là thành phần làm giảm điểm nhãn. Xám: chưa đo được thay đổi. Đây là phép đo ảnh hưởng, không phải bản đồ attention.','evidence-legend'));
-    const readout=el('p','Chọn một vùng hoặc cụm để xem điểm trước và sau.','evidence-readout');readout.setAttribute('role','status');readout.setAttribute('aria-live','polite');
-    const select=(row,label)=>{root.querySelectorAll('.evidence-image g[role=button]').forEach(group=>group.classList.toggle('is-selected',row.kind==='image'&&group.dataset.pair===row.pair));root.classList.toggle('has-selection',row.kind==='image');readout.classList.remove('flash');void readout.offsetWidth;readout.classList.add('flash');readout.textContent=`${label}: trước ${signed(row.before)}, sau ${signed(row.after)}; Δ = ${signed(row.delta)}. ${row.delta>0?'Thành phần này góp phần nâng điểm nhãn.':row.delta<0?'Thành phần này làm giảm điểm nhãn.':'Chưa đo được thay đổi điểm.'}`;};
+    if(!rows.length){root.append(el('p','Chưa có phép đo. Bật phân tích ảnh/cụm chữ trong Cấu hình suy luận rồi chạy lại.'));return root;}
+    const legend=el('div',undefined,'evidence-legend');
+    legend.append(el('span','Góp phần tăng điểm','legend-item supports'),el('span','Góp phần giảm điểm','legend-item opposes'),el('span','Điểm không đổi','legend-item unchanged'));
+    root.append(legend,el('p','Màu càng đậm: ảnh hưởng càng lớn trong từng nhóm ảnh hoặc chữ. Phần gạch chân nét đứt chưa được đo. Màu không xác định vùng bị chỉnh sửa.','field-note'));
+    const readout=el('section',undefined,'evidence-readout');readout.setAttribute('role','status');readout.setAttribute('aria-live','polite');
+    readout.append(el('p','Chọn một vùng ảnh hoặc cụm chữ để xem điều gì thay đổi khi che hoặc bỏ phần đó.'));
+    const select=(row,label)=>{
+      root.querySelectorAll('[data-pair]').forEach(node=>{const selected=node.dataset.pair===row.pair;node.classList.toggle('is-selected',selected);node.setAttribute('aria-pressed',String(selected));});
+      root.classList.toggle('has-selection',row.kind==='image');
+      readout.replaceChildren();
+      const action=row.kind==='image'?'Che vùng này':'Bỏ cụm này',change=row.after>row.before?'tăng':row.after<row.before?'giảm':'giữ nguyên';
+      readout.append(el('h4',`${label} ${row.delta>0?'góp phần tăng':row.delta<0?'góp phần giảm':'chưa làm thay đổi'} điểm “${target}”.`));
+      readout.append(el('p',`${action} → điểm ${change}${row.delta===0?'':` ${Math.abs(row.delta).toFixed(4)}`}.`,'evidence-impact-sentence'));
+      const scores=el('div',undefined,'evidence-score-comparison');
+      for(const [name,value] of [['Trước can thiệp',row.before],['Sau can thiệp',row.after]]){const item=el('div');item.append(el('span',name),el('strong',signed(value)));scores.append(item);}readout.append(scores);
+      const before=row.logits_before,after=row.logits_after;
+      if(Array.isArray(before)&&Array.isArray(after)&&before.length===record.labels?.length&&after.length===before.length&&before.every(Number.isFinite)&&after.every(Number.isFinite)){
+        const winner=values=>values.indexOf(Math.max(...values)),old=record.labels[winner(before)],next=record.labels[winner(after)];
+        readout.append(el('p',old===next?`Dự đoán vẫn là “${next}”.`:`Mô hình đổi dự đoán: ${old} → ${next}.`,'evidence-verdict-change'));
+      }
+      if(row.kind==='text'){
+        const compare=el('div',undefined,'evidence-title-comparison'),full=el('div'),removed=el('div');full.append(el('strong','Tiêu đề đầy đủ'),el('p',title));removed.append(el('strong','Sau khi bỏ cụm đã chọn'),el('p',chars.slice(0,row.start).join('')+chars.slice(row.end).join('')));compare.append(full,removed);readout.append(compare);
+      }else if(validImage(row)&&/^data:image\/(?:png|jpeg|webp);base64,[a-z0-9+/=\s]+$/i.test(display||'')){
+        const preview=el('figure',undefined,'evidence-mask-preview'),stage=el('div',undefined,'evidence-image'),img=el('img');img.src=display;img.alt=`Minh họa vị trí vùng bị che: ${label}`;stage.append(img);
+        const mask=el('span',undefined,'evidence-mask');Object.assign(mask.style,{left:`${row.x1/width*100}%`,top:`${row.y1/height*100}%`,width:`${(row.x2-row.x1)/width*100}%`,height:`${(row.y2-row.y1)/height*100}%`});stage.append(mask);preview.append(stage,el('figcaption','Minh họa vị trí can thiệp; điểm trên lấy từ phép đo của worker.'));readout.append(preview);
+      }
+    };
     const grid=el('div',undefined,'evidence-grid'),imagePanel=el('section',undefined,'evidence-image-panel'),textPanel=el('section',undefined,'evidence-text-panel');
-    imagePanel.append(el('h4','Các vùng ảnh đã đo'));
+    imagePanel.append(el('h4','Ảnh · chọn vùng để xem ảnh hưởng'));
     const imageRows=rows.filter(row=>row.kind==='image'),size=record.metadata?.image_size||[];
     const [width,height]=size,display=record.metadata?.display_image;
     const validImage=row=>[row.x1,row.y1,row.x2,row.y2].every(Number.isFinite)&&0<=row.x1&&row.x1<row.x2&&row.x2<=width&&0<=row.y1&&row.y1<row.y2&&row.y2<=height;
@@ -84,32 +107,38 @@
       const figure=el('div',undefined,'evidence-image');const image=el('img');image.src=display;image.alt='Ảnh đầu vào đã xoay đúng hướng và các vùng được đo ảnh hưởng';image.style.aspectRatio=`${width} / ${height}`;
       const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('aria-label','Các vùng ảnh được đo bằng occlusion');
       regions.forEach((row,index)=>{
-        const group=document.createElementNS(NS,'g'),rect=document.createElementNS(NS,'rect'),label=document.createElementNS(NS,'text'),color=row.delta===0?'#6d7c8b':'#d32f2f';
-        group.setAttribute('role','button');group.setAttribute('tabindex','0');group.setAttribute('aria-label',`Vùng ${index+1}, thay đổi ${signed(row.delta)}`);group.dataset.pair=row.pair;
+        const group=document.createElementNS(NS,'g'),rect=document.createElementNS(NS,'rect'),label=document.createElementNS(NS,'text'),color=row.delta>0?'#087f72':row.delta<0?'#b45309':'#6d7c8b';
+        group.setAttribute('role','button');group.setAttribute('aria-pressed','false');group.setAttribute('tabindex','0');group.setAttribute('aria-label',`Vùng ${index+1}: ${row.delta>0?'góp phần tăng điểm':row.delta<0?'góp phần giảm điểm':'điểm không đổi'}`);group.dataset.pair=row.pair;
         for(const [key,value] of Object.entries({x:row.x1,y:row.y1,width:row.x2-row.x1,height:row.y2-row.y1,fill:color,'fill-opacity':.07+.43*Math.abs(row.delta)/maxDelta,stroke:color,'stroke-width':2,'vector-effect':'non-scaling-stroke'}))rect.setAttribute(key,value);
         // SVG units are image pixels, not screen pixels. A fixed minimum font can
         // escape a tiny upload and move the group's click target over its heading.
         const cellWidth=row.x2-row.x1,cellHeight=row.y2-row.y1;
         const labelSize=Math.min(width/28,cellWidth*.25,cellHeight*.18);
-        label.setAttribute('x',row.x1+cellWidth*.08);label.setAttribute('y',row.y1+cellHeight*.25);label.setAttribute('font-size',labelSize);label.setAttribute('fill','#12263b');label.setAttribute('paint-order','stroke');label.setAttribute('stroke','white');label.setAttribute('stroke-width',labelSize*.12);label.setAttribute('pointer-events','none');label.setAttribute('aria-hidden','true');label.textContent=(row.delta>0?'+':row.delta<0?'−':'')+String(index+1);
+        label.setAttribute('x',row.x1+cellWidth*.08);label.setAttribute('y',row.y1+cellHeight*.25);label.setAttribute('font-size',labelSize);label.setAttribute('fill','#12263b');label.setAttribute('paint-order','stroke');label.setAttribute('stroke','white');label.setAttribute('stroke-width',labelSize*.12);label.setAttribute('pointer-events','none');label.setAttribute('aria-hidden','true');label.textContent=String(index+1);
         group.append(rect,label);group.onclick=()=>select(row,`Vùng ${index+1}`);group.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select(row,`Vùng ${index+1}`);}};svg.append(group);
       });
       figure.append(image,svg);imagePanel.append(figure);
     }else imagePanel.append(el('p','Không có ảnh hiển thị phù hợp; tọa độ các vùng vẫn có trong bảng và JSON.','field-note'));
     const ranked=el('div',undefined,'evidence-region-list');
-    [...regions].sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).slice(0,8).forEach(row=>{const index=regions.indexOf(row)+1,button=el('button',`Vùng ${index} · Δ ${signed(row.delta)}`,'influence-chip '+tone(row.delta));button.type='button';button.onclick=()=>select(row,`Vùng ${index}`);ranked.append(button);});imagePanel.append(ranked);
-    textPanel.append(el('h4','Cụm chữ đã đo'));
+    [...regions].sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).slice(0,8).forEach(row=>{const index=regions.indexOf(row)+1,button=el('button',`Vùng ${index} · ${row.delta>0?'tăng điểm':row.delta<0?'giảm điểm':'không đổi'}`,'influence-chip '+tone(row.delta));button.type='button';button.dataset.pair=row.pair;button.setAttribute('aria-pressed','false');button.onclick=()=>select(row,`Vùng ${index}`);ranked.append(button);});imagePanel.append(ranked);
+    textPanel.append(el('h4','Tiêu đề · chọn cụm để xem ảnh hưởng'));
     const spans=rows.filter(row=>row.kind==='text'&&Number.isInteger(row.start)&&Number.isInteger(row.end)&&row.start>=0&&row.end<=chars.length&&row.end>row.start&&chars.slice(row.start,row.end).join('')===row.text).sort((a,b)=>a.start-b.start);
+    const textMax=Math.max(...spans.map(row=>Math.abs(row.delta)),1e-12);
     const marked=el('p',undefined,'evidence-marked-title');let cursor=0;
-    for(const row of spans){if(row.start<cursor)continue;marked.append(el('span',chars.slice(cursor,row.start).join('')));const button=el('button',row.text,'evidence-word '+tone(row.delta));button.type='button';button.title=`Δ ${signed(row.delta)}`;button.onclick=()=>select(row,`Cụm “${row.text}”`);marked.append(button);cursor=row.end;}
-    marked.append(el('span',chars.slice(cursor).join('')));textPanel.append(marked);
+    for(const row of spans){if(row.start<cursor)continue;marked.append(el('span',chars.slice(cursor,row.start).join(''),'evidence-unmeasured'));const button=el('button',row.text,'evidence-word '+tone(row.delta));button.type='button';button.title=row.delta>0?'Góp phần tăng điểm':row.delta<0?'Góp phần giảm điểm':'Điểm không đổi';button.style.setProperty('--influence',String(.12+.30*Math.abs(row.delta)/textMax));button.dataset.pair=row.pair;button.setAttribute('aria-pressed','false');button.onclick=()=>select(row,`Cụm “${row.text}”`);marked.append(button);cursor=row.end;}
+    marked.append(el('span',chars.slice(cursor).join(''),'evidence-unmeasured'));textPanel.append(marked);
     if(!spans.length)textPanel.append(el('p','Không có cụm chữ đã đo. Chọn cụm ở trang Cấu hình suy luận để đo cùng ảnh.','field-note'));
     const list=el('div',undefined,'evidence-text-list');
-    [...spans].sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).forEach(row=>{const button=el('button',`${row.text} · Δ ${signed(row.delta)}`,'influence-chip '+tone(row.delta));button.type='button';button.onclick=()=>select(row,`Cụm “${row.text}”`);list.append(button);});textPanel.append(list);
+    [...spans].sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).forEach(row=>{const button=el('button',`${row.text} · ${row.delta>0?'tăng điểm':row.delta<0?'giảm điểm':'không đổi'}`,'influence-chip '+tone(row.delta));button.type='button';button.dataset.pair=row.pair;button.setAttribute('aria-pressed','false');button.onclick=()=>select(row,`Cụm “${row.text}”`);list.append(button);});textPanel.append(list);
     grid.append(imagePanel,textPanel);root.append(grid,readout);
+    root.append(el('p',available?'Đã đo mức thay đổi điểm; các vùng/cụm đạt quy tắc xác nhận được ghi trong chi tiết.':'Đã đo mức thay đổi điểm. Chưa đủ cơ sở xác nhận các vùng/cụm là bằng chứng giải thích đáng tin cậy.','field-note'));
+    const details=el('details',undefined,'evidence-technical');details.append(el('summary','Chi tiết phép đo'));
+    if(reasons.length)details.append(el('p',reasons.map(code=>reasonLabels[code]||code).join(' '),'field-note'));
+    details.append(el('p',`${evidence.evaluations??'—'}/${evidence.budget??49} lượt dự đoán · ${(evidence.latency_seconds||0).toFixed(2)} s · ${evidence.score_kind==='fixed_rival_margin'?'chênh lệch với lớp đối thủ cố định':'điểm thô của nhãn cố định'} (${evidence.score_units||'model_logit'}). Điểm này không phải phần trăm xác suất. Δ = trước − sau.`,'field-note'));
+    const table=el('table'),thead=el('thead'),hr=el('tr');['Phép thử','Trước','Sau','Δ'].forEach(text=>hr.append(el('th',text)));thead.append(hr);const tbody=el('tbody');(evidence.interventions||[]).filter(row=>Number.isFinite(row.delta)).forEach(row=>{const tr=el('tr');[(row.control?'Đối chứng · ':'')+(row.kind==='image'?`Vùng ảnh ${row.pair}`:row.text),signed(row.before),signed(row.after),signed(row.delta)].forEach(text=>tr.append(el('td',text)));tbody.append(tr);});table.append(thead,tbody);details.append(table);
     const actions=el('div',undefined,'evidence-actions'),download=el('button','Tải bảng phép đo CSV','button secondary small');download.type='button';download.onclick=()=>{
       const url=URL.createObjectURL(new Blob(['\ufeff'+csv(record)],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download=`influence-${record.task||'task'}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-    };actions.append(download,el('span','JSON của yêu cầu chứa đầy đủ phép đo, đối chứng và metadata.','field-note'));root.append(actions);
+    };actions.append(download,el('span','JSON của yêu cầu chứa đầy đủ phép đo, đối chứng và metadata.','field-note'));details.append(actions);root.append(details);
     return root;
   }
   window.EvidenceUI={initEditor,refreshTitle:editor,options,render,cpSpan,measurements,csv};

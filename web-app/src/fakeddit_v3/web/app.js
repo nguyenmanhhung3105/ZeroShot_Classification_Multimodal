@@ -550,59 +550,19 @@ function bindHome() {
   };
   $('title').addEventListener('input', () => { homeJobId = null; renderHome(); });
 }
-const fmtDelta = value => Number.isFinite(value) ? `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value).toFixed(4).replace('.', ',')}` : '—';
-function homeRegions(job) {
-  const rows = (job?.rows || []).filter(row => row.status === 'complete' && row.record && window.EvidenceUI);
-  for (const row of rows) {
-    const record = row.record, size = record.metadata?.image_size || [], [width, height] = size;
-    if (!(width > 0 && height > 0)) continue;
-    const regions = window.EvidenceUI.measurements(record).filter(item => item.kind === 'image' && [item.x1, item.y1, item.x2, item.y2].every(Number.isFinite) && item.x1 >= 0 && item.y1 >= 0 && item.x2 > item.x1 && item.y2 > item.y1 && item.x2 <= width && item.y2 <= height);
-    if (regions.length) return {row, regions, width, height};
-  }
-  return null;
-}
 function renderHomeEvidence(job, state) {
-  const overlay = $('home-regions'), card = $('home-evidence');
-  overlay.replaceChildren(); card.replaceChildren();
-  overlay.dataset.selected = '';
-  if (state !== 'result') { card.hidden = true; $('home-photo').classList.remove('has-regions'); return; }
-  const found = homeRegions(job);
-  card.hidden = false;
-  card.append(el('h2', 'Bằng chứng ảnh hưởng'));
-  if (!found) {
-    $('home-photo').classList.remove('has-regions');
-    card.append(el('p', 'Lần chạy này chưa có phép đo vùng ảnh. Bật phân tích ảnh ở Cấu hình suy luận và dùng worker hỗ trợ để xem vùng nào ảnh hưởng đến nhãn.', 'home-sub'));
-    return;
-  }
-  $('home-photo').classList.add('has-regions');
-  const {row, regions, width, height} = found, maxDelta = Math.max(...regions.map(item => Math.abs(item.delta)), 1e-12);
-  const readout = el('p', 'Chọn một vùng trên ảnh hoặc trong danh sách để xem điểm trước và sau.', 'home-readout'); readout.setAttribute('role', 'status'); readout.setAttribute('aria-live', 'polite');
-  const chips = el('div', undefined, 'home-region-chips'), cells = [], buttons = [];
-  const choose = index => {
-    homeRegion = index; overlay.dataset.selected = String(index);
-    const item = regions[index];
-    cells.forEach((cell, i) => cell.classList.toggle('sel', i === index)); buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
-    overlay.classList.add('has-selection');
-    readout.textContent = `Vùng ${index + 1}: trước ${fmtDelta(item.before).replace('+', '')}, sau ${fmtDelta(item.after).replace('+', '')}; Δ = ${fmtDelta(item.delta)}. ${item.delta > 0 ? 'Thành phần này nâng điểm nhãn.' : item.delta < 0 ? 'Thành phần này làm giảm điểm nhãn.' : 'Chưa đo được thay đổi điểm.'}`;
-    readout.classList.remove('flash'); void readout.offsetWidth; readout.classList.add('flash');
-  };
-  regions.forEach((item, index) => {
-    const cell = el('button', undefined, 'home-region'); cell.type = 'button';
-    Object.assign(cell.style, {left: `${item.x1 / width * 100}%`, top: `${item.y1 / height * 100}%`, width: `${(item.x2 - item.x1) / width * 100}%`, height: `${(item.y2 - item.y1) / height * 100}%`});
-    cell.style.setProperty('--w', (0.06 + 0.34 * Math.abs(item.delta) / maxDelta).toFixed(3));
-    cell.setAttribute('aria-label', `Vùng ${index + 1}, thay đổi ${fmtDelta(item.delta)}`);
-    cell.append(el('span', `${item.delta > 0 ? '+' : item.delta < 0 ? '−' : ''}${index + 1}`));
-    cell.onclick = () => choose(index); overlay.append(cell); cells.push(cell);
-  });
-  [...regions.keys()].sort((a, b) => Math.abs(regions[b].delta) - Math.abs(regions[a].delta)).slice(0, 6).forEach(index => {
-    const button = el('button', `Vùng ${index + 1} · Δ ${fmtDelta(regions[index].delta)}`, 'home-chip'); button.type = 'button'; button.setAttribute('aria-pressed', 'false');
-    button.onclick = () => choose(index); chips.append(button); buttons[index] = button;
-  });
-  card.append(el('p', `Phương pháp: ${row.name}. Đỏ đậm là ảnh hưởng lớn; dấu + nâng điểm nhãn, dấu − làm giảm điểm nhãn.`, 'home-sub'), chips, readout);
-  card.append(el('a', 'Xem cả cụm chữ và bảng đo đầy đủ', 'home-link-plain')); card.lastChild.href = '#view-results';
-  const top = [...regions.keys()].sort((a, b) => Math.abs(regions[b].delta) - Math.abs(regions[a].delta))[0];
-  if (homeRegion !== null && homeRegion < regions.length) choose(homeRegion); else choose(top);
+  const overlay=$('home-regions'),card=$('home-evidence');
+  overlay.replaceChildren();card.replaceChildren();$('home-photo').classList.remove('has-regions');
+  card.hidden=state!=='result';if(card.hidden)return;
+  const rows=(job?.rows||[]).filter(row=>row.record&&row.status==='complete');
+  if(!rows.length){card.append(el('p','Chưa có kết quả để giải thích.'));return;}
+  const label=el('label','Phương pháp đang giải thích'),select=el('select');
+  select.setAttribute('aria-label','Phương pháp đang giải thích');
+  rows.forEach(row=>{const option=el('option',row.name||row.method);option.value=row.method;select.append(option);});
+  const content=el('div');const show=()=>{const row=rows.find(item=>item.method===select.value)||rows[0];content.replaceChildren(window.EvidenceUI.render(row.record));};
+  label.append(select);card.append(label,content);select.onchange=show;show();
 }
+
 function renderHome() {
   const home = $('home'); if (!home) return;
   const task = $('task').value, samples = currentSamples();
