@@ -94,6 +94,23 @@ def scorer(service, task):
     raise ValueError("ATTRIBUTION_SCORER_UNSUPPORTED")
 
 
+def text_embedding_layer(model):
+    """Resolve native CLIP, CustomTextCLIP or an HF text tower via public APIs."""
+    for tower in (model, getattr(model, "text", None)):
+        if tower is None:
+            continue
+        layer = getattr(tower, "token_embedding", None)
+        if callable(getattr(layer, "register_forward_hook", None)):
+            return layer
+        transformer = getattr(tower, "transformer", None)
+        getter = getattr(transformer, "get_input_embeddings", None)
+        if callable(getter):
+            layer = getter()
+            if callable(getattr(layer, "register_forward_hook", None)):
+                return layer
+    raise ValueError("ATTRIBUTION_TEXT_EMBEDDING_UNSUPPORTED")
+
+
 def explain_relevance(service, image, text, task, expected_logits, *, seconds=30, steps=16):
     """Input pixels and token embeddings -> all-class signed contributions."""
     import torch
@@ -108,8 +125,10 @@ def explain_relevance(service, image, text, task, expected_logits, *, seconds=30
         target=int(np.argmax(expected_logits)),
     )
     handle = None
+    stage = "scorer"
     try:
         head_score = scorer(service, task)
+        stage = "encoder_contract"
         encoder = service.encoder
         model = encoder.model
         hf = encoder.tokenizer.tokenizer
@@ -118,6 +137,7 @@ def explain_relevance(service, image, text, task, expected_logits, *, seconds=30
         # Offset maps must refer to the exact displayed original title.
         if cleaned != text:
             raise ValueError("ATTRIBUTION_TEXT_NORMALIZATION_UNSUPPORTED")
+        stage = "token_offsets"
         packed = hf(
             [text],
             add_special_tokens=True,
@@ -130,7 +150,8 @@ def explain_relevance(service, image, text, task, expected_logits, *, seconds=30
         ids = encoder.tokenizer([text], context_length=encoder.context).to(encoder.device)
         if not torch.equal(packed["input_ids"].to(ids.device), ids):
             raise ValueError("ATTRIBUTION_TOKEN_PARITY_FAILED")
-        embedding_layer = model.text.transformer.get_input_embeddings()
+        stage = "text_embedding"
+        embedding_layer = text_embedding_layer(model)
         with torch.no_grad():
             actual_e = embedding_layer(ids).detach()
         offsets = packed["offset_mapping"][0].tolist()
@@ -150,15 +171,18 @@ def explain_relevance(service, image, text, task, expected_logits, *, seconds=30
             t = F.normalize(model.encode_text(ids).float(), dim=-1)
             return head_score(v, t)
 
+        stage = "score_parity"
         with torch.enable_grad():
             with torch.no_grad():
                 native = score(x, actual_e).cpu().numpy()
             if not np.allclose(native, expected_logits, atol=2e-4, rtol=2e-4):
                 raise ValueError("ATTRIBUTION_CLASSIFIER_PARITY_FAILED")
+            stage = "integrated_gradients"
             result = integrate(score, x, actual_e, base_x, base_e, steps=steps, seconds=seconds)
         if not result["complete"]:
             out.update(evidence_reason_codes=["ATTRIBUTION_TIME_BUDGET"], **result)
             return out
+        stage = "display_raster"
         height, width = x.shape[-2:]
         # Display the exact raster seen by the encoder, including its crop.
         mean = torch.tensor(model.visual.image_mean, device=x.device).view(1, 3, 1, 1)
@@ -178,6 +202,7 @@ def explain_relevance(service, image, text, task, expected_logits, *, seconds=30
                         values=result["image_values"][:, y1:y2, x1:x2].sum((1, 2)).tolist(),
                     )
                 )
+        stage = "word_aggregation"
         words = []
         for match in re.finditer(r"\S+", text):
             # Allocate tokens that cross word boundaries by character overlap.
@@ -213,7 +238,12 @@ def explain_relevance(service, image, text, task, expected_logits, *, seconds=30
     except (ValueError, AttributeError, RuntimeError, TypeError, KeyError, NotImplementedError) as error:
         # Classifier output remains valid even when attribution is unavailable.
         code = str(error) if str(error).startswith("ATTRIBUTION_") else "ATTRIBUTION_RUNTIME_UNSUPPORTED"
+        if isinstance(error, torch.OutOfMemoryError):
+            code = "ATTRIBUTION_OUT_OF_MEMORY"
         out["evidence_reason_codes"] = [code]
+        # Only static stage/type identifiers. Never return exception strings,
+        # input text, file paths or runtime credentials to the browser.
+        out["diagnostic"] = {"stage": stage, "error_type": type(error).__name__}
         return out
     finally:
         if handle is not None:

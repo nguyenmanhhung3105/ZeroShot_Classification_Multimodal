@@ -156,7 +156,19 @@
         'Phương pháp này chưa hỗ trợ phân rã đóng góp bằng gradient. Kết quả phân loại vẫn hiển thị ở trên.':
         codes.includes('ATTRIBUTION_TIME_BUDGET')?'Phân tích chưa hoàn tất trong thời gian cho phép. Chưa hiển thị bản đồ đóng góp.':
         'Chưa tính được đóng góp trên runtime này. Kết quả phân loại vẫn được giữ nguyên.'));
-      const details=el('details');details.append(el('summary','Thông tin kỹ thuật'),el('p',codes.join(', ')));root.append(details);return root;
+      const messages={
+        ATTRIBUTION_TEXT_EMBEDDING_UNSUPPORTED:'Chưa xác định được lớp embedding chữ của mô hình.',
+        ATTRIBUTION_OUT_OF_MEMORY:'GPU không đủ bộ nhớ để tính bản đồ đóng góp.',
+        ATTRIBUTION_TOKEN_PARITY_FAILED:'Token dùng để giải thích chưa khớp token dùng để dự đoán.',
+        ATTRIBUTION_CLASSIFIER_PARITY_FAILED:'Điểm của đường giải thích chưa khớp bộ phân loại.',
+        ATTRIBUTION_TEXT_NORMALIZATION_UNSUPPORTED:'Tiêu đề đã được chuẩn hóa; chưa ánh xạ được vị trí từ để giải thích.'
+      };
+      for(const code of codes){if(messages[code])root.append(el('p',messages[code],'field-note'));}
+      const details=el('details');details.append(el('summary','Thông tin kỹ thuật'),el('p',codes.join(', ')));
+      const diagnostic=ev.diagnostic||{};
+      if(diagnostic.stage)details.append(el('p',`Giai đoạn: ${diagnostic.stage}`));
+      if(diagnostic.error_type)details.append(el('p',`Loại lỗi: ${diagnostic.error_type}`));
+      root.append(details);return root;
     }
     root.append(el('p','Tự động phân bổ điểm thô về vùng ảnh và các từ bằng Integrated Gradients. Đây là phân rã so với đầu vào nền đã chọn, không phải điểm phân loại độc lập của từng vùng.','field-note'));
     const picker=el('select');picker.setAttribute('aria-label','Chọn nhãn để xem đóng góp');

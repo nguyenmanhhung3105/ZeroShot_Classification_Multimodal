@@ -170,3 +170,92 @@ class EncoderPathTests(unittest.TestCase):
             self.assertEqual([w["text"] for w in r["words"]], ["🙂", "chữ"])
             self.assertFalse(model.embedding._forward_hooks)
             self.assertTrue(all(p.grad is None for p in model.parameters()))
+
+
+class OpenCLIPRuntimeTests(unittest.TestCase):
+    def test_native_clip_and_custom_text_clip_without_checkpoint(self):
+        try:
+            from open_clip.model import CLIP, CustomTextCLIP
+        except ImportError:
+            self.skipTest("OpenCLIP encoder extra not installed")
+        import torch.nn.functional as F
+        from PIL import Image
+
+        from fakeddit_v3.attribution import text_embedding_layer
+        from fakeddit_v3.encoding import unit
+
+        class Tokenizer:
+            clean_fn = staticmethod(lambda text: text)
+
+            def __init__(self):
+                self.tokenizer = self
+
+            def __call__(self, texts, context_length=None, **kwargs):
+                ids = torch.tensor([[1, 2, 3, 4]])
+                if context_length:
+                    return ids
+                return {"input_ids": ids, "offset_mapping": torch.tensor([[[0, 0], [0, 1], [2, 5], [0, 0]]])}
+
+        def preprocess(image):
+            return torch.tensor(np.asarray(image).copy()).permute(2, 0, 1).float() / 127.5 - 1
+
+        previous_threads = torch.get_num_threads()
+        torch.set_num_threads(2)
+        try:
+            for model_class in (CLIP, CustomTextCLIP):
+                with self.subTest(model=model_class.__name__), torch.random.fork_rng():
+                    torch.manual_seed(19)
+                    model = (
+                        model_class(
+                            embed_dim=4,
+                            vision_cfg=dict(layers=1, width=32, head_width=8, patch_size=14, image_size=28),
+                            text_cfg=dict(context_length=4, vocab_size=8, width=16, heads=2, layers=1),
+                        )
+                        .eval()
+                        .requires_grad_(False)
+                    )
+                    model.visual.image_mean = (0.5, 0.5, 0.5)
+                    model.visual.image_std = (0.5, 0.5, 0.5)
+                    embedding = text_embedding_layer(model)
+                    if model_class is CLIP:
+                        self.assertFalse(hasattr(model, "text"))
+                        self.assertIs(embedding, model.token_embedding)
+                    else:
+                        self.assertIs(embedding, model.text.token_embedding)
+                    tokenizer = Tokenizer()
+                    encoder = SimpleNamespace(
+                        model=model, tokenizer=tokenizer, device="cpu", context=4, preprocess=preprocess
+                    )
+                    rng = np.random.default_rng(7)
+                    anchors = unit(rng.normal(size=(6, 4)).astype(np.float32))[:, None, :]
+                    head = FrozenPromptHead({"image": anchors, "title": anchors[::-1].copy()})
+                    service = SimpleNamespace(encoder=encoder, head=head)
+                    image = Image.new("RGB", (28, 28), (180, 80, 30))
+                    with torch.no_grad():
+                        v = F.normalize(model.encode_image(preprocess(image)[None]), dim=-1).numpy()
+                        t = F.normalize(
+                            model.encode_text(tokenizer(["🙂 chữ"], context_length=4)), dim=-1
+                        ).numpy()
+                    for task in ("2way", "6way"):
+                        expected = head.predict(v, t, task)["logits"][0]
+                        result = explain_relevance(
+                            service, image, "🙂 chữ", task, expected, steps=4, seconds=20
+                        )
+                        self.assertTrue(result.get("complete"), result)
+                        validate_attribution(result, expected)
+                        self.assertEqual(len(result["regions"]), 4)
+                        self.assertFalse(embedding._forward_hooks)
+                        self.assertTrue(all(p.grad is None for p in model.parameters()))
+        finally:
+            torch.set_num_threads(previous_threads)
+
+    def test_safe_stage_diagnostic_does_not_expose_exception(self):
+        from unittest.mock import patch
+
+        service = SimpleNamespace(head=SimpleNamespace(method="fewshot_flat", models={}))
+        with patch(
+            "fakeddit_v3.attribution.scorer", side_effect=RuntimeError("/private/secret=do-not-return")
+        ):
+            result = explain_relevance(service, None, "title", "2way", [0, 1])
+        self.assertEqual(result["diagnostic"], dict(stage="scorer", error_type="RuntimeError"))
+        self.assertNotIn("do-not-return", str(result))
