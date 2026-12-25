@@ -14,7 +14,7 @@ from PIL import Image, ImageOps
 
 
 def integrate(score, image, embeddings, image_base, text_base, *, steps=16, seconds=30):
-    """Midpoint path integral for every class. Residuals are never redistributed."""
+    """Gauss-Legendre path integral for every class. Residuals are never redistributed."""
     import torch
 
     if type(steps) is not int or not 2 <= steps <= 128 or seconds <= 0:
@@ -30,10 +30,11 @@ def integrate(score, image, embeddings, image_base, text_base, *, steps=16, seco
     completed = 0
     # Each completed step is a prefix of the fixed integration grid. A timeout
     # returns unavailable rather than rescaling that prefix into a false integral.
-    for step in range(steps):
+    nodes, weights = np.polynomial.legendre.leggauss(steps)
+    for node, weight in zip(nodes, weights, strict=True):
         if time.monotonic() - start >= seconds:
             break
-        alpha = (step + 0.5) / steps
+        alpha = float((node + 1) / 2)
         x = (image_base + alpha * (image - image_base)).detach().requires_grad_(True)
         e = (text_base + alpha * (embeddings - text_base)).detach().requires_grad_(True)
         values = score(x, e)
@@ -41,8 +42,8 @@ def integrate(score, image, embeddings, image_base, text_base, *, steps=16, seco
             raise ValueError("Nonfinite attribution score")
         for c in range(len(values)):
             gx, ge = torch.autograd.grad(values[c], (x, e), retain_graph=c + 1 < len(values))
-            ig_image[c] += gx.detach().float() / steps
-            ig_text[c] += ge.detach().float() / steps
+            ig_image[c].add_(gx.detach().float(), alpha=float(weight / 2))
+            ig_text[c].add_(ge.detach().float(), alpha=float(weight / 2))
         completed += 1
     if completed != steps:
         return dict(complete=False, steps_completed=completed, steps=steps)
@@ -60,6 +61,45 @@ def integrate(score, image, embeddings, image_base, text_base, *, steps=16, seco
         logits=before.cpu().numpy(),
         baseline=base.cpu().numpy(),
         residual=residual.cpu().numpy(),
+    )
+
+
+def refine_integral(score, x, e, x0, e0, *, steps, seconds):
+    """Keep a complete grid on timeout. Never add the residual to a feature."""
+    start = time.monotonic()
+    best = None
+    best_error = float("inf")
+    remaining = seconds
+    while True:
+        grid_start = time.monotonic()
+        result = integrate(score, x, e, x0, e0, steps=steps, seconds=remaining)
+        if not result["complete"]:
+            return best if best is not None else result
+        # Numerical display tolerance, not a statistical confidence test.
+        limit = 0.001 + 0.05 * np.abs(result["logits"] - result["baseline"])
+        error = float(np.max(np.abs(result["residual"]) / limit))
+        if error < best_error:
+            best, best_error = result, error
+        remaining = seconds - (time.monotonic() - start)
+        if error <= 1 or steps >= 128 or remaining <= 0:
+            return best
+        next_steps = min(128, steps * 2)
+        if remaining < (time.monotonic() - grid_start) * next_steps / steps:
+            return best
+        steps = next_steps
+
+
+def feature_scores(model, v, t):
+    """Exact affine head terms, independent of the IG path and its baseline."""
+    v, t = v.detach().cpu().numpy()[0], t.detach().cpu().numpy()[0]
+    d = len(v)
+    w = np.asarray(model["weight"], dtype=float)
+    relation = np.concatenate([np.abs(v - t), v * t, [v @ t]])
+    return dict(
+        image=(w[:, :d] @ v).tolist(),
+        title=(w[:, d : 2 * d] @ t).tolist(),
+        relation=(w[:, 2 * d :] @ relation).tolist(),
+        bias=np.asarray(model["bias"]).reshape(-1).tolist(),
     )
 
 
@@ -111,7 +151,9 @@ def text_embedding_layer(model):
     raise ValueError("ATTRIBUTION_TEXT_EMBEDDING_UNSUPPORTED")
 
 
-def explain_relevance(service, image, text, task, expected_logits, *, seconds=30, steps=16):
+def explain_relevance(
+    service, image, text, task, expected_logits, *, seconds=30, steps=16, context_stages=None
+):
     """Input pixels and token embeddings -> all-class signed contributions."""
     import torch
     import torch.nn.functional as F
@@ -127,7 +169,20 @@ def explain_relevance(service, image, text, task, expected_logits, *, seconds=30
     handle = None
     stage = "scorer"
     try:
-        head_score = scorer(service, task)
+        if context_stages is None:
+            head_score = scorer(service, task)
+        else:
+            # StatA includes discrete neighbour selection. Explain only the
+            # actual anchor cosine, never pass it off as the final decision.
+            context = service.head.contexts[task]
+            out.update(context_stages=context_stages, score_scope="anchor_cosine")
+            expected_logits = context_stages["anchor_scores"]
+
+            def head_score(v, t):
+                anchors = torch.as_tensor(context.anchors, device=v.device, dtype=v.dtype)
+                q = torch.cat([np.sqrt(0.75) * v, np.sqrt(0.25) * t], dim=1)
+                return (q @ anchors.T)[0]
+
         stage = "encoder_contract"
         encoder = service.encoder
         model = encoder.model
@@ -174,11 +229,17 @@ def explain_relevance(service, image, text, task, expected_logits, *, seconds=30
         stage = "score_parity"
         with torch.enable_grad():
             with torch.no_grad():
-                native = score(x, actual_e).cpu().numpy()
+                v = F.normalize(model.encode_image(x).float(), dim=-1)
+                t = F.normalize(model.encode_text(ids).float(), dim=-1)
+                native = head_score(v, t).cpu().numpy()
             if not np.allclose(native, expected_logits, atol=2e-4, rtol=2e-4):
                 raise ValueError("ATTRIBUTION_CLASSIFIER_PARITY_FAILED")
+            if getattr(service.head, "method", None) == "fewshot_flat":
+                parts = feature_scores(service.head.models[task], v, t)
+                if np.allclose(np.sum(list(parts.values()), axis=0), expected_logits, atol=2e-4, rtol=2e-4):
+                    out["feature_scores"] = parts
             stage = "integrated_gradients"
-            result = integrate(score, x, actual_e, base_x, base_e, steps=steps, seconds=seconds)
+            result = refine_integral(score, x, actual_e, base_x, base_e, steps=steps, seconds=seconds)
         if not result["complete"]:
             out.update(evidence_reason_codes=["ATTRIBUTION_TIME_BUDGET"], **result)
             return out
@@ -217,9 +278,10 @@ def explain_relevance(service, image, text, task, expected_logits, *, seconds=30
         unassigned = result["text_values"].sum(1) - text_sum
         out.update(
             complete=True,
-            steps=steps,
-            steps_completed=steps,
-            score_units="model_logit",
+            steps=result["steps"],
+            steps_completed=result["steps_completed"],
+            quadrature="gauss_legendre",
+            score_units="anchor_cosine" if context_stages is not None else "model_logit",
             baseline=result["baseline"].tolist(),
             logits=result["logits"].tolist(),
             image_total=image_sum.tolist(),
@@ -232,7 +294,7 @@ def explain_relevance(service, image, text, task, expected_logits, *, seconds=30
             image_size=[width, height],
             display_image="data:image/png;base64," + base64.b64encode(stream.getvalue()).decode(),
             baseline_description="Ảnh màu trung bình chuẩn hóa; vector từ bằng 0, giữ token đặc biệt.",
-            completeness="logit = baseline + image_total + text_total + unassigned_text + residual",
+            completeness="score = baseline + image_total + text_total + unassigned_text + residual",
         )
         return out
     except (ValueError, AttributeError, RuntimeError, TypeError, KeyError, NotImplementedError) as error:
@@ -252,6 +314,19 @@ def explain_relevance(service, image, text, task, expected_logits, *, seconds=30
 
 def validate_attribution(evidence, logits):
     """Reject broken all-class sums and maps before returning a prediction record."""
+    if "feature_scores" in evidence:
+        parts = np.asarray([evidence["feature_scores"][k] for k in ("image", "title", "relation", "bias")])
+        if parts.shape != (4, len(logits)) or not np.allclose(parts.sum(0), logits, atol=2e-4, rtol=2e-4):
+            raise ValueError("Head decomposition mismatch")
+    if "context_stages" in evidence:
+        stages = evidence["context_stages"]
+        weight = stages["weight"]
+        pred = np.asarray(stages["posterior"])
+        if stages["reference"] is not None:
+            pred = weight * pred + (1 - weight) * np.asarray(stages["reference"])
+        if pred.shape != (len(logits),) or not np.allclose(pred, np.exp(logits), atol=2e-6):
+            raise ValueError("Contextual decision mismatch")
+        logits = stages["anchor_scores"]
     if not evidence.get("complete"):
         return
     classes = len(logits)

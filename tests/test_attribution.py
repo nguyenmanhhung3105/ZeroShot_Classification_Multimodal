@@ -38,6 +38,19 @@ class AttributionTests(unittest.TestCase):
         np.testing.assert_allclose(r["text_values"].reshape(2), [3, -3])
         np.testing.assert_allclose(r["residual"], 0)
 
+    def test_refinement_near_baseline(self):
+        from fakeddit_v3.attribution import refine_integral
+
+        x = torch.ones(1, 1, 1, 1)
+        e = torch.ones(1, 1, 1)
+
+        def score(x, e):
+            return (torch.exp(-100 * x.sum()) + 0 * e.sum()).reshape(1)
+
+        r = refine_integral(score, x, e, x * 0, e * 0, steps=4, seconds=5)
+        self.assertGreater(r["steps"], 4)
+        self.assertLess(abs(r["residual"][0]), 0.051)
+
     def test_timeout_does_not_publish_partial_maps(self):
         x = torch.ones(1, 1, 1, 1)
         e = torch.ones(1, 1, 1)
@@ -170,6 +183,50 @@ class EncoderPathTests(unittest.TestCase):
             self.assertEqual([w["text"] for w in r["words"]], ["🙂", "chữ"])
             self.assertFalse(model.embedding._forward_hooks)
             self.assertTrue(all(p.grad is None for p in model.parameters()))
+
+        from fakeddit_v3.serving import ServingHead
+        from fakeddit_v3.zero_context import ContextualZeroHead
+
+        rng = np.random.default_rng(27)
+        cv, ct = [unit(rng.normal(size=(149, 4))) for _ in range(2)]
+        for task, n in (("2way", 2), ("6way", 6)):
+            prior = SimpleNamespace(predict=lambda v, t, n=n: {"scores": np.full((len(v), n), 1 / n)})
+            context = ContextualZeroHead(
+                prior,
+                unit(rng.normal(size=(n, 8))),
+                task,
+                batch_size=150 if n == 2 else 75,
+                fusion_head=prior if n == 6 else None,
+                context_weight=0.1,
+            )
+            head = ServingHead("contextual_zero", {}, {task: context}, cv, ct)
+            orig = head.predict(v, t, task)
+            r = explain_relevance(
+                SimpleNamespace(encoder=encoder, head=head),
+                image,
+                "🙂 chữ",
+                task,
+                orig["logits"][0],
+                context_stages=orig["context_stages"],
+                steps=4,
+            )
+            self.assertTrue(r.get("complete"), r)
+            self.assertEqual(r["score_units"], "anchor_cosine")
+            validate_attribution(r, orig["logits"][0])
+            bad = copy.deepcopy(r)
+            bad["context_stages"]["posterior"][0] += 1
+            with self.assertRaises(ValueError):
+                validate_attribution(bad, orig["logits"][0])
+            params = {"weight": rng.normal(size=(n, 17)), "bias": rng.normal(size=n)}
+            head = ServingHead("fewshot_flat", {task: params}, {}, None, None)
+            expected = head.predict(v, t, task)["logits"][0]
+            r = explain_relevance(
+                SimpleNamespace(encoder=encoder, head=head), image, "🙂 chữ", task, expected, steps=4
+            )
+            np.testing.assert_allclose(
+                np.sum(list(r["feature_scores"].values()), axis=0), expected, atol=1e-5
+            )
+            validate_attribution(r, expected)
 
 
 class OpenCLIPRuntimeTests(unittest.TestCase):

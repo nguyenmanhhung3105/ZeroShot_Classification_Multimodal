@@ -85,7 +85,7 @@ console.log('PASS: home method switching and idle visibility');
 // All-class gradient maps use original Unicode spans and additive score tables.
 const relevance={labels:['Real','Fake'],evidence:{method:'joint_integrated_gradients_v1',complete:true,target:1,
   title:'🙂 chữ',image_size:[14,14],display_image:'data:image/png;base64,AAAA',
-  baseline:[1,2],logits:[7,8],image_total:[2,3],text_total:[3,2],unassigned_text:[0,0],residual:[1,1],steps:16,
+  baseline:[1,2],logits:[6,7],image_total:[2,3],text_total:[3,2],unassigned_text:[0,0],residual:[0,0],steps:16,
   baseline_description:'Toy baseline',regions:[{x1:0,y1:0,x2:14,y2:14,values:[2,3]}],
   words:[{start:0,end:1,text:'🙂',values:[1,-1]},{start:2,end:5,text:'chữ',values:[2,3]}]}};
 const relevanceView=ui.render(relevance),relevanceNodes=walk(relevanceView);
@@ -103,3 +103,22 @@ const unsupported=ui.render({evidence:{method:'joint_integrated_gradients_v1',ev
 assert.match(unsupported.textContent,/chưa hỗ trợ/);
 assert.doesNotMatch(unsupported.textContent,/Che vùng/);
 console.log('PASS: all-class relevance, automatic Unicode words, group sums, label switching and explicit unsupported state');
+
+const unstable=structuredClone(relevance);
+unstable.evidence.residual=[0,6.9949];
+const hiddenView=ui.render(unstable);
+assert.match(hiddenView.textContent,/Tạm ẩn bản đồ/);
+assert.equal(walk(hiddenView).some(n=>n.tagName==='svg'),false);
+const chosen=walk(hiddenView).find(n=>n.attributes['aria-label']==='Chọn nhãn để xem đóng góp');
+chosen.value='0';chosen.onchange();
+assert.ok(walk(hiddenView).some(n=>n.tagName==='svg'));
+const contextual=structuredClone(relevance);
+contextual.raw_scores=[.23,.77];
+contextual.evidence.context_stages={status:'adapted',prior:[.4,.6],posterior:[.5,.5],reference:[.2,.8],weight:.1,count:74};
+const contextView=ui.render(contextual);
+assert.match(contextView.textContent,/77.00%/);
+assert.match(contextView.textContent,/vector neo/);
+const few=structuredClone(unstable);
+few.raw_logits=[6,7];few.evidence.feature_scores={image:[2,2],title:[3,3],relation:[1,1],bias:[0,1]};
+assert.match(ui.render(few).textContent,/Quan hệ ảnh–chữ/);
+console.log('PASS: failed residual guard, contextual stages and affine feature breakdown');

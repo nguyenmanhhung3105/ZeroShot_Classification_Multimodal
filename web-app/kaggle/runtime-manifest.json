@@ -1,5 +1,5 @@
 {
-  "sha256": "9fd848cedc74ce498b0649a7db56b888f7ef2a9ca7e8d742e98bd96cf02b6ede",
+  "sha256": "64efd6ea01e5779f43ce8345d2a21d4e916aa55c1e434991416d99f795f805b6",
   "modules": [
     "__init__",
     "adaptation",
@@ -16,7 +16,6 @@
     "demo_worker",
     "encoding",
     "evaluation",
-    "evidence",
     "graph_reference",
     "head_trials",
     "legacy_fusion",

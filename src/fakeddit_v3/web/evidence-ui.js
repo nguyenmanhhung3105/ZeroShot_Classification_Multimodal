@@ -149,7 +149,33 @@
       return old;
     }
     const root=el('section',undefined,'evidence-view relevance-view');
-    root.append(el('h3','Vùng ảnh và từ đóng góp vào từng nhãn'));
+    const stages=ev.context_stages;
+    const summary=(names,rows)=>{
+      const table=el('table',undefined,'relevance-totals'),head=el('tr');
+      for(const h of names)head.append(el('th',h));
+      table.append(head);
+      record.labels.forEach((label,i)=>{
+        const tr=el('tr');tr.append(el('th',i===ev.target?'✓ '+label:label));
+        for(const value of rows(i))tr.append(el('td',value));
+        table.append(tr);
+      });
+      const wrap=el('div',undefined,'relevance-table-wrap');wrap.append(table);root.append(wrap);
+    };
+    if(stages){
+      const pct=v=>(100*v).toFixed(2)+'%';
+      root.append(el('h3','Điểm trước và sau StatA'));
+      root.append(el('p',stages.status==='adapted'?'So sánh với '+stages.count+' bài tham chiếu không nhãn.':'StatA không cập nhật được nhóm này. Dùng điểm dự phòng.'));
+      if(stages.reference)root.append(el('p','Điểm cuối = '+pct(1-stages.weight)+' điểm tham chiếu + '+pct(stages.weight)+' điểm sau StatA. Điểm ban đầu chỉ dùng để khởi tạo StatA.'));
+      summary(['Nhãn','Ban đầu','Sau StatA',...(stages.reference?['Tham chiếu']:[]),'Cuối cùng'],i=>
+        [stages.prior[i],stages.posterior[i],...(stages.reference?[stages.reference[i]]:[]),record.raw_scores[i]].map(pct));
+      root.append(el('h3','Ảnh và chữ giống mẫu đại diện của lớp ở đâu?'),
+        el('p','Bản đồ chỉ giải thích độ tương đồng với vector neo của lớp. Điểm quyết định sau StatA nằm trong bảng trên.'));
+    }else if(ev.feature_scores){
+      const f=ev.feature_scores;
+      root.append(el('h3','Các phần tạo nên điểm Few-shot'),el('p','Cộng bốn cột thành phần để ra điểm thô. Quan hệ ảnh–chữ gồm độ lệch và tích giữa hai vector. Dấu ✓ là nhãn dự đoán.'));
+      summary(['Nhãn','Ảnh','Tiêu đề','Quan hệ ảnh–chữ','Hệ số chặn','Điểm thô'],i=>
+        [f.image[i],f.title[i],f.relation[i],f.bias[i],record.raw_logits[i]].map(signed));
+    }else root.append(el('h3','Vùng ảnh và từ đóng góp vào từng nhãn'));
     if(!ev.complete){
       const codes=ev.evidence_reason_codes||[];
       root.append(el('p',codes.includes('ATTRIBUTION_SCORER_UNSUPPORTED')?
@@ -170,18 +196,28 @@
       if(diagnostic.error_type)details.append(el('p',`Loại lỗi: ${diagnostic.error_type}`));
       root.append(details);return root;
     }
-    root.append(el('p','Tự động phân bổ điểm thô về vùng ảnh và các từ bằng Integrated Gradients. Đây là phân rã so với đầu vào nền đã chọn, không phải điểm phân loại độc lập của từng vùng.','field-note'));
+    root.append(el('p',stages?'Integrated Gradients so sánh với đầu vào nền. Dấu cộng làm tăng độ tương đồng với điểm neo.':'Tự động phân bổ điểm thô về vùng ảnh và các từ bằng Integrated Gradients. Đây là phân rã so với đầu vào nền đã chọn, không phải điểm phân loại độc lập của từng vùng.','field-note'));
     const picker=el('select');picker.setAttribute('aria-label','Chọn nhãn để xem đóng góp');
     for(const [i,label] of record.labels.entries()){const option=el('option',label);option.value=String(i);picker.append(option);}
     picker.value=String(ev.target);root.append(picker);
     const body=el('div');root.append(body);
     const rebuild=()=>{
       body.replaceChildren();const c=Number(picker.value),label=record.labels[c];
+      const limit=i=>.001+.05*Math.abs(ev.logits[i]-ev.baseline[i]);
+      const valid=i=>Math.abs(ev.residual[i])<=limit(i);
+      if(!valid(c)){
+        const warning=el('div',undefined,'evidence-readout');
+        warning.append(el('strong','Tạm ẩn bản đồ của '+label+' vì sai số tích phân lớn.'),
+          el('p','Sai số '+Math.abs(ev.residual[c]).toFixed(5)+' vượt ngưỡng hiển thị '+limit(c).toFixed(5)+' sau '+ev.steps+' bước. Kết quả phân loại vẫn giữ nguyên.'),
+          el('p','Ngưỡng kỹ thuật = 0,001 + 5% độ lệch tuyệt đối giữa điểm đang giải thích và điểm nền. Có thể chọn nhãn khác để kiểm tra.','field-note'));
+        body.append(warning);return;
+      }
+      if(!stages)body.append(el('h4','Đóng góp theo vùng và từ so với đầu vào nền'));
       const legend=el('div',undefined,'evidence-legend');legend.append(el('span','Nâng điểm '+label,'legend-item supports'),el('span','Hạ điểm '+label,'legend-item opposes'));body.append(legend);
       const readout=el('div',undefined,'evidence-readout');readout.setAttribute('role','status');readout.setAttribute('aria-live','polite');
       readout.append(el('p','Chọn vùng ảnh hoặc từ để xem đóng góp cho tất cả các nhãn.'));
       const inspect=(row,name)=>{readout.replaceChildren(el('strong',name));const table=el('table');
-        for(const [i,l] of record.labels.entries()){const tr=el('tr');tr.append(el('th',l),el('td',signed(row.values[i])));table.append(tr);}readout.append(table);};
+        for(const [i,l] of record.labels.entries()){const tr=el('tr');tr.append(el('th',l),el('td',valid(i)?signed(row.values[i]):'Sai số lớn'));table.append(tr);}readout.append(table);};
       const grid=el('div',undefined,'evidence-grid'),left=el('section'),right=el('section');
       left.append(el('h4','Ảnh · đóng góp theo vùng 14 × 14 pixel'));
       const figure=el('div',undefined,'evidence-image'),img=el('img');
@@ -189,10 +225,10 @@
       const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${ev.image_size.join(' ')}`);
       const scale=Math.max(...ev.regions.map(r=>Math.abs(r.values[c])),1e-12);
       ev.regions.forEach((r,i)=>{const rect=document.createElementNS(NS,'rect'),v=r.values[c];
-        for(const [k,val] of Object.entries({x:r.x1,y:r.y1,width:r.x2-r.x1,height:r.y2-r.y1,fill:v>=0?'#087f72':'#b45309','fill-opacity':.65*Math.abs(v)/scale}))rect.setAttribute(k,val);
+        for(const [k,val] of Object.entries({x:r.x1,y:r.y1,width:r.x2-r.x1,height:r.y2-r.y1,fill:v>=0?'#087f72':'#b45309','fill-opacity':.75*Math.sqrt(Math.abs(v)/scale)}))rect.setAttribute(k,val);
         rect.setAttribute('role','button');rect.setAttribute('tabindex','0');rect.setAttribute('aria-label',`Vùng ${i+1}, đóng góp ${signed(v)}`);
         rect.onclick=()=>inspect(r,`Vùng ${i+1}`);rect.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rect.onclick();}};svg.append(rect);
-      });figure.append(svg);left.append(figure,el('p','Hiển thị đúng ảnh đã resize/crop đưa vào encoder. Màu mô tả đóng góp, không xác định nơi bị chỉnh sửa.','field-note'));
+      });figure.append(svg);left.append(figure,el('p','Hiển thị đúng ảnh đã resize/crop đưa vào encoder. Độ đậm theo căn bậc hai của độ lớn đóng góp. Bấm từng vùng để xem số. Màu không xác định nơi bị chỉnh sửa.','field-note'));
       right.append(el('h4','Tiêu đề · đóng góp theo từ'));
       const text=el('p',undefined,'evidence-marked-title'),chars=Array.from(ev.title),textScale=Math.max(...ev.words.map(w=>Math.abs(w.values[c])),1e-12);let cursor=0;
       const selectedWords=new Set();
@@ -200,9 +236,9 @@
       text.append(el('span',chars.slice(cursor).join('')));right.append(text,el('p','Các từ được tính tự động. Bấm nhiều từ để cộng đóng góp của một nhóm. Đổi nhãn ở phía trên để xem bản đồ tương ứng. Độ đậm được chuẩn hóa riêng trong ảnh và chữ.','field-note'));
       grid.append(left,right);body.append(grid,readout);
       const table=el('table',undefined,'relevance-totals'),heading=el('tr');for(const name of ['Thành phần',...record.labels])heading.append(el('th',name));table.append(heading);
-      for(const [name,values] of [['Điểm nền',ev.baseline],['Tổng vùng ảnh',ev.image_total],['Tổng từ',ev.text_total],['Phần token chưa gán vào từ',ev.unassigned_text],['Sai số tích phân',ev.residual],['Điểm dự đoán',ev.logits]]){const tr=el('tr');tr.append(el('th',name));for(const value of values)tr.append(el('td',signed(value)));table.append(tr);}
+      for(const [name,values] of [['Điểm nền',ev.baseline],['Tổng vùng ảnh',ev.image_total],['Tổng từ',ev.text_total],['Phần token chưa gán vào từ',ev.unassigned_text],['Sai số tích phân',ev.residual],[stages?'Tương đồng với điểm neo':'Điểm dự đoán',ev.logits]]){const tr=el('tr');tr.append(el('th',name));values.forEach((value,i)=>tr.append(el('td',valid(i)||name==='Sai số tích phân'?signed(value):'—')));table.append(tr);}
       const wrap=el('div',undefined,'relevance-table-wrap');wrap.append(table);body.append(el('h4','Tổng đóng góp theo từng nhãn'),wrap);
-      body.append(el('p','Điểm nền + vùng ảnh + từ + phần chưa gán + sai số = điểm dự đoán. Sai số được báo riêng, không chia ngược vào vùng ảnh hoặc từ.','field-note'));
+      body.append(el('p','Điểm nền + vùng ảnh + từ + phần chưa gán + sai số = điểm đang giải thích. Sai số được báo riêng, không chia ngược vào vùng ảnh hoặc từ.','field-note'));
       const maxResidual=Math.max(...ev.residual.map(Math.abs));body.append(el('p',`Sai số tuyệt đối lớn nhất: ${maxResidual.toFixed(6)}. Bản đồ cần được đánh giá thêm về độ ổn định. Điểm không phải phần trăm xác suất.`,'field-note'));
       const details=el('details');details.append(el('summary','Phương pháp và đầu vào nền'),el('p',ev.baseline_description),el('p',`${ev.steps} bước tích phân. Mốc nền là lựa chọn kỹ thuật và có thể ảnh hưởng đến bản đồ.`));body.append(details);
     };picker.onchange=rebuild;rebuild();return root;

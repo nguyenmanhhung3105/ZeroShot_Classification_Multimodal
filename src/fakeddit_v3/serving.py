@@ -47,6 +47,7 @@ class ServingHead:
             raise ValueError("Independent 2way/6way task required")
         if len(v) != 1 or len(t) != 1:
             raise ValueError("One uploaded pair per request")
+        breakdown = {}
         count = 0
         if self.method == "fewshot_flat":
             model = self.models[task]
@@ -57,11 +58,24 @@ class ServingHead:
                 v, t, self.context_v[:count], self.context_t[:count], grouping_seed=11
             )
             logits = np.asarray(result["logits"])[None, :]
+            if "posterior_scores" in result:
+                context = self.contexts[task]
+                q = np.concatenate([np.sqrt(.75)*v, np.sqrt(.25)*t], axis=1)
+                ref = result["reference_scores"]
+                breakdown["context_stages"] = dict(
+                    prior=result["prior_scores"].tolist(),
+                    posterior=result["posterior_scores"].tolist(),
+                    reference=None if ref is None else ref.tolist(),
+                    weight=1.0 if ref is None else float(context.context_weight),
+                    count=count,
+                    status=result["adaptation_status"],
+                    anchor_scores=(q @ context.anchors.T)[0].tolist(),
+                )
         logits = np.asarray(logits, dtype=float)
         if logits.shape != (1, 2 if task == "2way" else 6) or not np.isfinite(logits).all():
             raise ValueError("Classifier returned invalid task logits")
         return dict(
-            logits=logits, scores=softmax(logits, axis=1), alpha=None, branches=None, context_samples=count
+            logits=logits, scores=softmax(logits, axis=1), alpha=None, branches=None, context_samples=count, **breakdown
         )
 
 
@@ -84,7 +98,8 @@ class ServingService(InferenceService):
         result = self.head.predict(
             self.encoder.encode_images([image]), self.encoder.encode_texts([normalize_title(text)]), task
         )
-        return dict(logits=result["logits"][0], scores=result["scores"][0], alpha=None, branches=None)
+        return dict(logits=result["logits"][0], scores=result["scores"][0], alpha=None, branches=None,
+                    context_stages=result.get("context_stages"))
 
 
 def load_services(bundle, encoder):
