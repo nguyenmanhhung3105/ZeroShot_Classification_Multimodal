@@ -32,4 +32,11 @@ def explanation_options(value, title):
     reviewed, protected = spans("spans", 8), spans("protected_spans", 16)
     if any(a < y and b > x for a, b in reviewed for x, y in protected):
         raise ValueError("Cụm cần đo trùng với cụm được bảo vệ")
-    return dict(explain=enabled, language=language, spans=reviewed, protected_spans=protected)
+    grid = value.get("occlusion_grid", 6)
+    group_size = value.get("text_group_size", 1)
+    if type(grid) is not int or grid not in (4, 6, 8):
+        raise ValueError("Lưới ảnh phải là 4, 6 hoặc 8")
+    if type(group_size) is not int or group_size not in (1, 2):
+        raise ValueError("Cụm chữ phải gồm 1 hoặc 2 từ")
+    return dict(explain=enabled, language=language, spans=reviewed, protected_spans=protected,
+                occlusion_grid=grid, text_group_size=group_size)

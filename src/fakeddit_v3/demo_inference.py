@@ -42,7 +42,7 @@ class Engine:
                             status="running",
                             rows=rows,
                             message=(
-                                f"{name}: đang dự đoán và phân rã đóng góp ảnh/chữ (tối đa 120 giây/phương pháp)"
+                                f"{name}: đang đo ảnh hưởng vùng ảnh và cụm chữ"
                                 if requested
                                 else f"{name}: đang dự đoán"
                             ),
@@ -60,6 +60,8 @@ class Engine:
                             spans=payload.get("spans", []),
                             protected_spans=payload.get("protected_spans", []),
                             display_max_side=1024,
+                            occlusion_grid=payload.get("occlusion_grid", 6),
+                            text_group_size=payload.get("text_group_size", 1),
                             explanation_seconds=120.0,
                         )
                     )

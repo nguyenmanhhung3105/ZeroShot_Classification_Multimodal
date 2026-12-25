@@ -2053,6 +2053,10 @@ body[data-view=overview] .mode-banner { display:none; }
 /* All-class gradient contribution table. */
 .relevance-table-wrap{overflow-x:auto}.relevance-totals{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.relevance-totals td,.relevance-totals th{padding:10px;border-bottom:1px solid #d9e2ec;text-align:right;white-space:nowrap}.relevance-totals th:first-child{text-align:left}.relevance-view select{min-height:44px;max-width:100%;margin-bottom:16px}.relevance-view [role=button]:focus{outline:2px solid #173d65}.relevance-view .evidence-readout table th,.relevance-view .evidence-readout table td{padding:8px 18px;text-align:left}
 
+.influence-view > select { max-width:100%; min-height:44px; margin-bottom:12px; }
+.influence-view rect[role=button] { cursor:pointer; }
+.influence-view rect[role=button]:focus,.influence-view rect.is-selected { stroke:#193753; stroke-width:2; vector-effect:non-scaling-stroke; outline:none; }
+
 /* Automatic connection popup; existing page layout stays unchanged. */
 #connection-progress {
   display:grid;

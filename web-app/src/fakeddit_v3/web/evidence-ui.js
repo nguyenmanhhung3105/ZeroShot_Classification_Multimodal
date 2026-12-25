@@ -44,7 +44,7 @@
     };
     $('evidence-clear-spans').onclick=()=>{reviewed=[];editor();};editor();
   }
-  function options(){if($('title').value!==original)editor();return {explain:$('explain').checked,language:$('explanation-language').value,spans:[],protected_spans:[]};}
+  function options(){if($('title').value!==original)editor();return {explain:$('explain').checked,language:$('explanation-language').value,spans:[],protected_spans:[],occlusion_grid:Number($('occlusion-grid')?.value||6),text_group_size:Number($('text-group-size')?.value||1)};}
   const reasonLabels={
     EXPLANATION_NOT_RUN:'Chưa yêu cầu đo ảnh hưởng.',EXPLANATION_RULES_NOT_VALIDATED:'Quy tắc xác nhận bằng chứng chưa được kiểm định cho classifier này.',
     NO_STABLE_LOCAL_EVIDENCE:'Chưa có vùng/cụm vượt điều kiện đối chứng.',UNSUPPORTED_SPAN_SEGMENTATION:'Chưa chọn cụm chữ để đo.',
@@ -141,8 +141,57 @@
     };actions.append(download,el('span','JSON của yêu cầu chứa đầy đủ phép đo, đối chứng và metadata.','field-note'));details.append(actions);root.append(details);
     return root;
   }
+  function renderInfluence(record){
+    const root=el('section',undefined,'evidence-view influence-view'),ev=record.evidence;
+    const rows=measurements(record),labels=record.labels||[],title=record.metadata?.title||'',chars=Array.from(title);
+    const picker=el('select');picker.setAttribute('aria-label','Nhãn cần xem ảnh hưởng');
+    labels.forEach((name,i)=>{const option=el('option',name);option.value=String(i);picker.append(option);});picker.value=String(ev.target);
+    root.append(picker);const body=el('div');root.append(body);
+    const rebuild=()=>{
+      body.replaceChildren();const c=Number(picker.value);
+      const effect=row=>row.logits_before[c]-row.logits_after[c];
+      const legend=el('div',undefined,'evidence-legend');legend.append(el('span','Nâng điểm '+labels[c],'legend-item supports'),el('span','Hạ điểm '+labels[c],'legend-item opposes'));body.append(legend);
+      if(!ev.complete)body.append(el('p',`Đã đo ${ev.evaluations-1}/${ev.planned_evaluations-1} phần · ${ev.evidence_reason_codes?.includes("EXPLANATION_MEASUREMENT_FAILED")?"phép đo chưa hoàn tất":"hết thời gian"}. Vùng chưa đo không được tô màu.`,'notice'));
+      const grid=el('div',undefined,'evidence-grid'),left=el('section'),right=el('section'),readout=el('section',undefined,'evidence-readout');
+      readout.setAttribute('aria-live','polite');readout.append(el('p','Chọn vùng ảnh hoặc cụm chữ để xem điểm trước–sau.'));
+      const choose=(row,name)=>{
+        readout.replaceChildren(el('h4',name));
+        const delta=effect(row),action=row.kind==='image'?'Che vùng':'Bỏ cụm';
+        readout.append(el('p',`${action} → điểm ${labels[c]} ${delta>0?'giảm':delta<0?'tăng':'không đổi'}${delta?' '+Math.abs(delta).toFixed(4):''}.`));
+        const scores=el('div',undefined,'evidence-score-comparison');
+        [['Trước',row.logits_before[c]],['Sau',row.logits_after[c]]].forEach(([name,value])=>{const item=el('div');item.append(el('span',name),el('strong',signed(value)));scores.append(item);});readout.append(scores);
+        const before=labels[row.logits_before.indexOf(Math.max(...row.logits_before))],after=labels[row.logits_after.indexOf(Math.max(...row.logits_after))];
+        readout.append(el('p',before===after?'Nhãn dự đoán vẫn là '+after+'.':`Nhãn dự đoán: ${before} → ${after}.`));
+        root.querySelectorAll('[data-pair]').forEach(node=>{const active=node.dataset.pair===row.pair;node.classList.toggle('is-selected',active);node.setAttribute('aria-pressed',String(active));});
+      };
+      left.append(el('h4','Ảnh'));const stage=el('div',undefined,'evidence-image');
+      const display=record.metadata?.display_image,size=record.metadata?.image_size||[],[width,height]=size;
+      if(width>0&&height>0&&/^data:image\/(?:png|jpeg|webp);base64,[a-z0-9+/=\s]+$/i.test(display||'')){
+        const image=el('img');image.src=display;image.alt='Ảnh đầu vào và điểm ảnh hưởng';image.style.aspectRatio=`${width} / ${height}`;stage.append(image);
+        const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+        const imageRows=rows.filter(r=>r.kind==='image'&&[r.x1,r.y1,r.x2,r.y2].every(Number.isFinite)&&r.x1>=0&&r.y1>=0&&r.x1<r.x2&&r.y1<r.y2&&r.x2<=width&&r.y2<=height),scale=Math.max(...imageRows.map(r=>Math.abs(effect(r))),1e-12);
+        imageRows.forEach((row,i)=>{const delta=effect(row),rect=document.createElementNS(NS,'rect');
+          for(const [key,value] of Object.entries({x:row.x1,y:row.y1,width:row.x2-row.x1,height:row.y2-row.y1,fill:delta>=0?'#087f72':'#b45309','fill-opacity':.65*Math.abs(delta)/scale}))rect.setAttribute(key,value);
+          rect.setAttribute('role','button');rect.setAttribute('tabindex','0');rect.setAttribute('aria-pressed','false');rect.setAttribute('aria-label',`Vùng ${i+1}: ${signed(delta)}`);rect.dataset.pair=row.pair;
+          rect.onclick=()=>choose(row,`Vùng ${i+1}`);rect.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rect.onclick();}};svg.append(rect);
+        });stage.append(svg);
+      }else stage.append(el('p','Không có ảnh hiển thị.'));
+      left.append(stage);right.append(el('h4','Tiêu đề'));
+      const text=el('p',undefined,'evidence-marked-title');let cursor=0;
+      const words=rows.filter(r=>r.kind==='text'&&Number.isInteger(r.start)&&Number.isInteger(r.end)&&r.start>=0&&r.end<=chars.length&&r.end>r.start&&chars.slice(r.start,r.end).join('')===r.text).sort((a,b)=>a.start-b.start);
+      const textScale=Math.max(...words.map(r=>Math.abs(effect(r))),1e-12);
+      for(const row of words){if(row.start<cursor)continue;text.append(el('span',chars.slice(cursor,row.start).join(''),'evidence-unmeasured'));const delta=effect(row),button=el('button',row.text,'evidence-word '+tone(delta));button.type='button';button.dataset.pair=row.pair;button.setAttribute('aria-pressed','false');button.style.setProperty('--influence',String(delta===0?0:.08+.35*Math.abs(delta)/textScale));button.onclick=()=>choose(row,`Cụm “${row.text}”`);text.append(button);cursor=row.end;}
+      text.append(el('span',chars.slice(cursor).join(''),'evidence-unmeasured'));right.append(text);
+      if(!words.length)right.append(el('p','Chưa có cụm chữ được đo.'));
+      grid.append(left,right);body.append(grid,readout);
+      body.append(el('p','Màu biểu thị ảnh hưởng khi che/xóa, không xác định vùng giả.','field-note'));
+    };
+    picker.onchange=rebuild;rebuild();return root;
+  }
+
   function render(record){
     const ev=record?.evidence||{};
+    if(ev.method==='occlusion_deletion_v1')return renderInfluence(record);
     if(ev.method!=='joint_integrated_gradients_v1'){
       const old=renderLegacy(record);
       old.append(el('p','Kết quả cũ dùng phép che/xóa. Chạy lại với worker mới để xem phân rã đóng góp.','field-note'));

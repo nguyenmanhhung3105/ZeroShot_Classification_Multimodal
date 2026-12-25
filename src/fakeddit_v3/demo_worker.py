@@ -145,7 +145,7 @@ def run(runtime_lock, bank, bundle=None, max_seconds=14400):
                 },
                 "regime": "complete_serving" if services else "native_zero_shot",
                 "explanations": True,
-                "explanation_limits": {"spans": 8, "evaluations": 49, "seconds": 120, "grid_size": 4},
+                "explanation_limits": {"spans": 8, "automatic_spans": 24, "evaluations": 89, "seconds": 120, "grid_size": 6, "grid_sizes": [4, 6, 8]},
                 "bank_sha256": digest(prompt_bank),
             },
         )

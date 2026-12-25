@@ -12,11 +12,11 @@ from urllib.parse import urlsplit
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from .attribution import explain_relevance
 from .common import digest, file_hash, read_json, safe_path
 from .dataset import normalize_title
 from .encoding import MetaCLIPEncoder, SyntheticEncoder, validate_training_runtime
 from .models import HeadModel, load_head
+from .occlusion import explain_occlusion
 from .output import prediction_record, validate_record
 from .protocol import verify_lock
 
@@ -223,8 +223,12 @@ class InferenceService:
                     raise
                 evidence = None
                 if payload.get("explain"):
-                    evidence = explain_relevance(
-                        self, image, title, task, result["logits"], context_stages=result.get("context_stages"),
+                    evidence = explain_occlusion(
+                        pair, image, title, result,
+                        grid=payload.get("occlusion_grid", 6),
+                        group_size=payload.get("text_group_size", 1),
+                        spans=payload.get("spans", ()),
+                        protected_spans=payload.get("protected_spans", ()),
                         seconds=min(120.0, float(payload.get("explanation_seconds", 120.0))),
                     )
                     if result.get("feature_scores") is not None:

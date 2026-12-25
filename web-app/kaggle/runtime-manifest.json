@@ -1,5 +1,5 @@
 {
-  "sha256": "4756be0fa32a4f29dfc35dcbdfe0faa9476c550880ee155de2d31c92bcc178df",
+  "sha256": "ddf32040680c888b5b1a6c7f9d4c7cbd292a436af142ed79ee781c381c0f9cdc",
   "modules": [
     "__init__",
     "adaptation",
@@ -20,6 +20,7 @@
     "head_trials",
     "legacy_fusion",
     "models",
+    "occlusion",
     "output",
     "protocol",
     "pseudo_memory",

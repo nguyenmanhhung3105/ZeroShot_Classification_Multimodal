@@ -145,3 +145,20 @@ timedRefinement.evidence.integration_diagnostic={stop_reason:'time_budget',attem
 assert.match(ui.render(timedRefinement).textContent,/Hết thời gian tính/);
 assert.match(ui.render(timedRefinement).textContent,/16\/16 bước → 9\/32 bước/);
 console.log('PASS: refinement timeout is distinct from retained integration steps');
+
+const occluded=structuredClone(record);
+occluded.evidence={method:'occlusion_deletion_v1',target:0,complete:true,evaluations:5,planned_evaluations:5,interventions:record.evidence.interventions.filter(r=>!r.control).map(r=>({...r,logits_before:[3,2],logits_after:[r.after,5-r.after]}))};
+const influence=ui.render(occluded);
+assert.doesNotMatch(influence.textContent,/Integrated Gradients|Sai số tích phân|Thông tin kỹ thuật|Tổng đóng góp/);
+assert.equal(walk(influence).filter(n=>n.tagName==='rect').length,2);
+assert.equal(walk(influence).filter(n=>n.className?.includes('evidence-word ')).length,2);
+walk(influence).find(n=>n.tagName==='rect').onclick();
+assert.match(influence.textContent,/điểm Real giảm/);
+const chooseLabel=walk(influence).find(n=>n.tagName==='select');chooseLabel.value='1';chooseLabel.onchange();
+walk(influence).find(n=>n.tagName==='rect').onclick();
+assert.match(influence.textContent,/điểm Fake tăng/);
+assert.equal(walk(influence).filter(n=>n.tagName==='img'&&n.attributes.onerror).length,0);
+occluded.evidence.complete=false;occluded.evidence.planned_evaluations=40;
+assert.match(ui.render(occluded).textContent,/4\/39 phần/);
+assert.doesNotMatch(fs.readFileSync('web-app/src/fakeddit_v3/web/index.html','utf8'),/Quy ước đọc kết quả/);
+console.log('PASS: concise occlusion UI, both-label signed effects, truthful partial progress, removed interpretation section');

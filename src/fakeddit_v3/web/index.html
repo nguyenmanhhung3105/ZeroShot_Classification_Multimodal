@@ -366,8 +366,10 @@
 <div class="explanation-settings">
 <label class="explanation-toggle"><input id="explain" type="checkbox" checked> Phân tích vùng ảnh và cụm chữ ảnh hưởng đến nhãn</label>
 <div id="explanation-controls">
-<p class="field-note">Tự động tính đóng góp của các vùng ảnh và từ vào điểm từng nhãn. Không cần chọn cụm chữ. Zero-shot cố định và Few-shot được hỗ trợ; Contextual chưa có bản đồ gradient.</p>
-<label for="explanation-language">Ngôn ngữ tiêu đề</label><select id="explanation-language"><option value="en">English · mẫu Fakeddit</option><option value="vi">Tiếng Việt</option><option value="und">Khác / chưa xác định</option></select>
+<p class="field-note">Chọn độ chi tiết của vùng ảnh và cụm chữ.</p>
+<label for="occlusion-grid">Vùng ảnh</label><select id="occlusion-grid"><option value="4">4 × 4 · 16 vùng</option><option value="6" selected>6 × 6 · 36 vùng</option><option value="8">8 × 8 · 64 vùng</option></select>
+<label for="text-group-size">Tiêu đề</label><select id="text-group-size"><option value="1">Từng từ</option><option value="2">Cụm hai từ</option></select>
+<label for="explanation-language" hidden>Ngôn ngữ tiêu đề</label><select id="explanation-language" hidden><option value="en">English · mẫu Fakeddit</option><option value="vi">Tiếng Việt</option><option value="und">Khác / chưa xác định</option></select>
 <div id="evidence-words" class="evidence-word-choices" hidden role="group" aria-label="Chọn từ trong tiêu đề để đo ảnh hưởng"></div>
 <div class="evidence-editor-actions" hidden><button id="evidence-add-span" type="button" class="text-button">Thêm cụm đang bôi đen</button><button id="evidence-clear-spans" type="button" class="text-button">Bỏ các cụm đã chọn</button></div>
 <div id="evidence-selected" class="evidence-word-choices" hidden aria-label="Các cụm đã chọn"></div>
@@ -534,23 +536,6 @@
 <div class="panel-heading"><h2 id="evidence-heading">Vùng ảnh &amp; cụm chữ ảnh hưởng</h2><div><label for="evidence-method">Phương pháp</label><select id="evidence-method"></select></div></div>
 <div id="evidence-content"></div>
 </section>
-<details class="panel interpretation">
-<summary>Quy ước đọc kết quả</summary>
-<div class="interpretation-grid">
-<div>
-<h3>Điểm và chỉ số đánh giá</h3>
-<p>Điểm mô hình chưa được hiệu chuẩn thành xác suất tin cậy. Một ảnh chưa có nhãn đối chiếu không đủ để tính Accuracy hoặc Macro-F1.</p>
-</div>
-<div>
-<h3>Thời gian xử lý</h3>
-<p>Thời gian worker không bao gồm thời gian chờ và truyền dữ liệu. Thời gian mỗi phương pháp gồm suy luận và các phép đo ảnh hưởng nếu bật phân tích.</p>
-</div>
-<div>
-<h3>Giới hạn so sánh</h3>
-<p>Phương pháp thiếu bộ phân loại hoặc nhóm tham chiếu sẽ không được thực thi. Cần kết quả trên tập đánh giá để so sánh chất lượng giữa các phương pháp.</p>
-</div>
-</div>
-</details>
 </section>
 <section id="view-experiments" class="page-view" aria-labelledby="experiments-title" hidden>
 <div class="page-heading compact"><div><p class="eyebrow">KẾT QUẢ ĐÃ LƯU VÀ KIỂM TRA</p><h1 id="experiments-title" tabindex="-1">Kết quả thực nghiệm</h1><p class="lead">Biểu đồ sử dụng kết quả đánh giá đã lưu. Có thể xem khi chưa kết nối GPU.</p></div><button type="button" id="exp-download-json" class="button secondary" disabled>Tải dữ liệu thí nghiệm</button></div>
