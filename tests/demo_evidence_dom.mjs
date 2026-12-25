@@ -122,3 +122,32 @@ const few=structuredClone(unstable);
 few.raw_logits=[6,7];few.evidence.feature_scores={image:[2,2],title:[3,3],relation:[1,1],bias:[0,1]};
 assert.match(ui.render(few).textContent,/Quan hệ ảnh–chữ/);
 console.log('PASS: failed residual guard, contextual stages and affine feature breakdown');
+
+assert.match(hiddenView.textContent,/Nâng điểm Real/);
+const fallback=structuredClone(few);
+fallback.evidence.residual=[0,4.18065];
+fallback.evidence.baseline=[1,2.224];
+fallback.evidence.sensitivity={method:'input_gradient_l2',
+  regions:[{x1:0,y1:0,x2:14,y2:14,values:[0,2]}],
+  words:fallback.evidence.words.map(w=>({...w,values:[0,1]}))};
+for(const completed of [true,false]){
+  fallback.evidence.complete=completed;
+  const localView=ui.render(fallback);
+  assert.match(localView.textContent,/Độ nhạy của điểm thô/);
+  assert.match(localView.textContent,/Hệ số chặn/);
+  assert.doesNotMatch(localView.textContent,/Nâng điểm Fake/);
+  const rect=walk(localView).find(n=>n.tagName==='rect');
+  assert.equal(rect.attributes.fill,'#7927cc');
+  rect.onclick();assert.match(localView.textContent,/Vùng 1 · độ nhạy/);
+  walk(localView).find(n=>n.tagName==='button'&&n.textContent==='chữ').onclick();
+  assert.match(localView.textContent,/chữ · độ nhạy/);
+  if(completed)assert.match(localView.textContent,/4.18065.*0.23980/);
+}
+assert.match(ui.render(unstable).textContent,/chưa có dữ liệu độ nhạy/);
+console.log('PASS: local sensitivity for inaccurate and timed-out integrations, legacy explanation state');
+
+const oldContextual={...record,method_version:'final9000-contextual_zero-seed11-online-v1',evidence:{method:'joint_integrated_gradients_v1',complete:false,evidence_reason_codes:['ATTRIBUTION_SCORER_UNSUPPORTED']}};
+assert.match(ui.render(oldContextual).textContent,/Khởi động lại worker/);
+assert.match(ui.render(oldContextual).textContent,/kết quả đã lưu không tự cập nhật/);
+assert.doesNotMatch(ui.render(oldContextual).textContent,/Phương pháp này chưa hỗ trợ/);
+console.log('PASS: stale contextual record explains runtime refresh without inventing stages');

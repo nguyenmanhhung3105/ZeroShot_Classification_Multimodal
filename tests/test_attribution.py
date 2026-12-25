@@ -51,6 +51,20 @@ class AttributionTests(unittest.TestCase):
         self.assertGreater(r["steps"], 4)
         self.assertLess(abs(r["residual"][0]), 0.051)
 
+    def test_local_sensitivity_uses_actual_input_and_not_integrated_scores(self):
+        from fakeddit_v3.attribution import local_sensitivity
+
+        x = torch.tensor([[[[3.0]], [[4.0]]]])
+        e = torch.tensor([[[1.0, 2.0]]])
+
+        def score(x, e):
+            value = x.square().sum() + e.sum()
+            return torch.stack([value, -value])
+
+        local = local_sensitivity(score, x, e)
+        np.testing.assert_allclose(local["image_values"].ravel(), [100, 100])
+        np.testing.assert_allclose(local["text_values"].ravel(), [2, 2])
+
     def test_timeout_does_not_publish_partial_maps(self):
         x = torch.ones(1, 1, 1, 1)
         e = torch.ones(1, 1, 1)
@@ -219,7 +233,19 @@ class EncoderPathTests(unittest.TestCase):
                 validate_attribution(bad, orig["logits"][0])
             params = {"weight": rng.normal(size=(n, 17)), "bias": rng.normal(size=n)}
             head = ServingHead("fewshot_flat", {task: params}, {}, None, None)
-            expected = head.predict(v, t, task)["logits"][0]
+            native = head.predict(v, t, task)
+            expected = native["logits"][0]
+            np.testing.assert_allclose(
+                np.sum(list(native["feature_scores"].values()), axis=0), expected, atol=1e-5
+            )
+            timed = explain_relevance(
+                SimpleNamespace(encoder=encoder, head=head), image, "🙂 chữ", task, expected, seconds=1e-12
+            )
+            self.assertFalse(timed.get("complete"))
+            self.assertEqual(timed["sensitivity"]["method"], "input_gradient_l2")
+            self.assertEqual(len(timed["sensitivity"]["words"]), 2)
+            validate_attribution(timed, expected)
+            self.assertFalse(model.embedding._forward_hooks)
             r = explain_relevance(
                 SimpleNamespace(encoder=encoder, head=head), image, "🙂 chữ", task, expected, steps=4
             )

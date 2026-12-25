@@ -141,6 +141,45 @@
     };actions.append(download,el('span','JSON của yêu cầu chứa đầy đủ phép đo, đối chứng và metadata.','field-note'));details.append(actions);root.append(details);
     return root;
   }
+  function renderSensitivity(body,ev,c,label){
+    const local=ev.sensitivity;
+    if(!local){
+      body.append(el('p','Kết quả này chưa có dữ liệu độ nhạy. Cần chạy lại với worker đã cập nhật.','field-note'));
+      return;
+    }
+    const metric=ev.context_stages?'độ giống với điểm neo':'điểm thô';
+    body.append(el('h4','Độ nhạy của '+metric+' · '+label),
+      el('p','Màu tím đậm hơn cho biết nơi một thay đổi nhỏ có thể ảnh hưởng mạnh hơn. Độ nhạy không cho biết chiều tăng giảm. Ảnh và chữ có thang màu riêng.','field-note'));
+    const grid=el('div',undefined,'evidence-grid'),left=el('section'),right=el('section');
+    const figure=el('div',undefined,'evidence-image'),img=el('img');
+    img.src=ev.display_image;img.alt='Ảnh đầu vào sau tiền xử lý';figure.append(img);
+    const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+ev.image_size.join(' '));
+    const peak=rows=>Math.max(0,...rows.map(r=>r.values[c]));
+    const strength=(row,max)=>max>0?Math.sqrt(row.values[c]/max):0;
+    const info=el('div','Chọn vùng hoặc từ để xem độ nhạy tại đầu vào.','evidence-readout');
+    info.setAttribute('aria-live','polite');
+    const describe=(row,name)=>name+' · độ nhạy '+row.values[c].toPrecision(4);
+    const imax=peak(local.regions),tmax=peak(local.words);
+    local.regions.forEach((r,i)=>{
+      const rect=document.createElementNS(NS,'rect'),note=describe(r,'Vùng '+(i+1));
+      for(const [key,value] of Object.entries({x:r.x1,y:r.y1,width:r.x2-r.x1,height:r.y2-r.y1,fill:'#7927cc','fill-opacity':.8*strength(r,imax),role:'button',tabindex:0,'aria-label':note}))rect.setAttribute(key,value);
+      rect.onclick=()=>{info.textContent=note;};
+      rect.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rect.onclick();}};
+      svg.append(rect);
+    });
+    figure.append(svg);left.append(el('h4','Ảnh · vùng 14 × 14 pixel'),figure);
+    const title=el('p',undefined,'evidence-marked-title'),chars=Array.from(ev.title);let at=0;
+    for(const w of local.words){
+      const btn=el('button',w.text,'evidence-word');btn.type='button';
+      btn.style.backgroundColor='rgba(121,39,204,'+.34*strength(w,tmax)+')';
+      btn.title=describe(w,w.text);btn.onclick=()=>{info.textContent=btn.title;};
+      title.append(el('span',chars.slice(at,w.start).join('')),btn);at=w.end;
+    }
+    title.append(el('span',chars.slice(at).join('')));
+    right.append(el('h4','Tiêu đề · độ nhạy theo từ'),title,info,
+      el('p','Đo độ lớn gradient tại ảnh và vector từ hiện tại. Các giá trị này không cộng thành điểm dự đoán.','field-note'));
+    grid.append(left,right);body.append(grid);
+  }
   function render(record){
     const ev=record?.evidence||{};
     if(ev.method!=='joint_integrated_gradients_v1'){
@@ -176,10 +215,14 @@
       summary(['Nhãn','Ảnh','Tiêu đề','Quan hệ ảnh–chữ','Hệ số chặn','Điểm thô'],i=>
         [f.image[i],f.title[i],f.relation[i],f.bias[i],record.raw_logits[i]].map(signed));
     }else root.append(el('h3','Vùng ảnh và từ đóng góp vào từng nhãn'));
-    if(!ev.complete){
+    if(!ev.complete && !ev.sensitivity){
       const codes=ev.evidence_reason_codes||[];
+      const contextualRecord=/contextual/i.test(String(record.method_version||record.method||record.metadata?.regime||''));
+      if(contextualRecord&&codes.includes('ATTRIBUTION_SCORER_UNSUPPORTED')){
+        root.append(el('p','Kết quả Contextual này chưa có dữ liệu điểm trước/sau StatA và bản đồ theo vector đại diện lớp. Khởi động lại worker với runtime mới rồi chạy lại mẫu; kết quả đã lưu không tự cập nhật.','field-note'));
+      }
       root.append(el('p',codes.includes('ATTRIBUTION_SCORER_UNSUPPORTED')?
-        'Phương pháp này chưa hỗ trợ phân rã đóng góp bằng gradient. Kết quả phân loại vẫn hiển thị ở trên.':
+        (contextualRecord?'Chưa có phần giải thích Contextual trong bản ghi này. Kết quả phân loại vẫn được giữ nguyên.':'Phương pháp này chưa hỗ trợ phân rã đóng góp bằng gradient. Kết quả phân loại vẫn hiển thị ở trên.'):
         codes.includes('ATTRIBUTION_TIME_BUDGET')?'Phân tích chưa hoàn tất trong thời gian cho phép. Chưa hiển thị bản đồ đóng góp.':
         'Chưa tính được đóng góp trên runtime này. Kết quả phân loại vẫn được giữ nguyên.'));
       const messages={
@@ -196,7 +239,6 @@
       if(diagnostic.error_type)details.append(el('p',`Loại lỗi: ${diagnostic.error_type}`));
       root.append(details);return root;
     }
-    root.append(el('p',stages?'Integrated Gradients so sánh với đầu vào nền. Dấu cộng làm tăng độ tương đồng với điểm neo.':'Tự động phân bổ điểm thô về vùng ảnh và các từ bằng Integrated Gradients. Đây là phân rã so với đầu vào nền đã chọn, không phải điểm phân loại độc lập của từng vùng.','field-note'));
     const picker=el('select');picker.setAttribute('aria-label','Chọn nhãn để xem đóng góp');
     for(const [i,label] of record.labels.entries()){const option=el('option',label);option.value=String(i);picker.append(option);}
     picker.value=String(ev.target);root.append(picker);
@@ -205,14 +247,19 @@
       body.replaceChildren();const c=Number(picker.value),label=record.labels[c];
       const limit=i=>.001+.05*Math.abs(ev.logits[i]-ev.baseline[i]);
       const valid=i=>Math.abs(ev.residual[i])<=limit(i);
+      if(!ev.complete){
+        body.append(el('p','Chưa tính xong điểm đóng góp. Bên dưới là độ nhạy tại đầu vào.'));
+        renderSensitivity(body,ev,c,label);return;
+      }
       if(!valid(c)){
         const warning=el('div',undefined,'evidence-readout');
-        warning.append(el('strong','Tạm ẩn bản đồ của '+label+' vì sai số tích phân lớn.'),
+        warning.append(el('strong','Tạm ẩn bản đồ đóng góp của '+label+' vì sai số tích phân lớn.'),
           el('p','Sai số '+Math.abs(ev.residual[c]).toFixed(5)+' vượt ngưỡng hiển thị '+limit(c).toFixed(5)+' sau '+ev.steps+' bước. Kết quả phân loại vẫn giữ nguyên.'),
           el('p','Ngưỡng kỹ thuật = 0,001 + 5% độ lệch tuyệt đối giữa điểm đang giải thích và điểm nền. Có thể chọn nhãn khác để kiểm tra.','field-note'));
-        body.append(warning);return;
+        body.append(warning);
+        renderSensitivity(body,ev,c,label);return;
       }
-      if(!stages)body.append(el('h4','Đóng góp theo vùng và từ so với đầu vào nền'));
+      body.append(el('h4','Đóng góp theo vùng và từ so với đầu vào nền · Integrated Gradients'));
       const legend=el('div',undefined,'evidence-legend');legend.append(el('span','Nâng điểm '+label,'legend-item supports'),el('span','Hạ điểm '+label,'legend-item opposes'));body.append(legend);
       const readout=el('div',undefined,'evidence-readout');readout.setAttribute('role','status');readout.setAttribute('aria-live','polite');
       readout.append(el('p','Chọn vùng ảnh hoặc từ để xem đóng góp cho tất cả các nhãn.'));

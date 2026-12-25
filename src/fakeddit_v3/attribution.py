@@ -91,7 +91,7 @@ def refine_integral(score, x, e, x0, e0, *, steps, seconds):
 
 def feature_scores(model, v, t):
     """Exact affine head terms, independent of the IG path and its baseline."""
-    v, t = v.detach().cpu().numpy()[0], t.detach().cpu().numpy()[0]
+    v, t = np.asarray(v)[0], np.asarray(t)[0]
     d = len(v)
     w = np.asarray(model["weight"], dtype=float)
     relation = np.concatenate([np.abs(v - t), v * t, [v @ t]])
@@ -151,6 +151,50 @@ def text_embedding_layer(model):
     raise ValueError("ATTRIBUTION_TEXT_EMBEDDING_UNSUPPORTED")
 
 
+def _group_values(result, text, offsets, height, width):
+    regions = []
+    for y1, y2 in zip(range(0, height, 14), range(14, height + 14, 14), strict=True):
+        for x1, x2 in zip(range(0, width, 14), range(14, width + 14, 14), strict=True):
+            regions.append(
+                dict(
+                    x1=x1,
+                    y1=y1,
+                    x2=min(x2, width),
+                    y2=min(y2, height),
+                    values=result["image_values"][:, y1:y2, x1:x2].sum((1, 2)).tolist(),
+                )
+            )
+
+    words = []
+    for match in re.finditer(r"\S+", text):
+        # Allocate tokens that cross word boundaries by character overlap.
+        values = np.zeros(len(result["text_values"]))
+        for i, (a, b) in enumerate(offsets):
+            if b > a:
+                overlap = max(0, min(b, match.end()) - max(a, match.start()))
+                values += result["text_values"][:, i] * overlap / (b - a)
+        words.append(dict(start=match.start(), end=match.end(), text=match[0], values=values.tolist()))
+    return regions, words
+
+
+def local_sensitivity(score, x, embeddings):
+    """Squared gradient norms per pixel/token at the actual input, before pooling."""
+    import torch
+
+    pixels = x.detach().requires_grad_(True)
+    tokens = embeddings.detach().requires_grad_(True)
+    scores = score(pixels, tokens)
+    image_energy, token_energy = [], []
+    for i, scalar in enumerate(scores):
+        gx, ge = torch.autograd.grad(scalar, (pixels, tokens), retain_graph=i + 1 < len(scores))
+        image_energy.append(gx.float().square().sum((0, 1)))
+        token_energy.append(ge.float().square().sum((0, 2)))
+    return dict(
+        image_values=torch.stack(image_energy).cpu().numpy(),
+        text_values=torch.stack(token_energy).cpu().numpy(),
+    )
+
+
 def explain_relevance(
     service, image, text, task, expected_logits, *, seconds=30, steps=16, context_stages=None
 ):
@@ -166,6 +210,7 @@ def explain_relevance(
         evidence_reason_codes=["ATTRIBUTION_NOT_VALIDATED"],
         target=int(np.argmax(expected_logits)),
     )
+    started = time.monotonic()
     handle = None
     stage = "scorer"
     try:
@@ -226,6 +271,13 @@ def explain_relevance(
             t = F.normalize(model.encode_text(ids).float(), dim=-1)
             return head_score(v, t)
 
+        height, width = x.shape[-2:]
+        # Display the exact raster seen by the encoder, including its crop.
+        mean = torch.tensor(model.visual.image_mean, device=x.device).view(1, 3, 1, 1)
+        std = torch.tensor(model.visual.image_std, device=x.device).view(1, 3, 1, 1)
+        rgb = ((x * std + mean).clamp(0, 1)[0].permute(1, 2, 0).cpu().numpy() * 255).round().astype("uint8")
+        stream = BytesIO()
+        Image.fromarray(rgb).save(stream, format="PNG")
         stage = "score_parity"
         with torch.enable_grad():
             with torch.no_grad():
@@ -235,44 +287,33 @@ def explain_relevance(
             if not np.allclose(native, expected_logits, atol=2e-4, rtol=2e-4):
                 raise ValueError("ATTRIBUTION_CLASSIFIER_PARITY_FAILED")
             if getattr(service.head, "method", None) == "fewshot_flat":
-                parts = feature_scores(service.head.models[task], v, t)
+                parts = feature_scores(
+                    service.head.models[task], v.detach().cpu().numpy(), t.detach().cpu().numpy()
+                )
                 if np.allclose(np.sum(list(parts.values()), axis=0), expected_logits, atol=2e-4, rtol=2e-4):
                     out["feature_scores"] = parts
+            stage = "local_sensitivity"
+            energy = local_sensitivity(score, x, actual_e)
+            if all(np.isfinite(v).all() for v in energy.values()):
+                regions, words = _group_values(energy, text, offsets, height, width)
+                # A token crossing words splits its squared norm by overlap.
+                for item in regions + words:
+                    item["values"] = np.sqrt(item["values"]).tolist()
+                out["sensitivity"] = dict(method="input_gradient_l2", regions=regions, words=words)
+                out.update(
+                    title=text,
+                    image_size=[width, height],
+                    display_image="data:image/png;base64," + base64.b64encode(stream.getvalue()).decode(),
+                )
             stage = "integrated_gradients"
-            result = refine_integral(score, x, actual_e, base_x, base_e, steps=steps, seconds=seconds)
+            remaining = seconds - (time.monotonic() - started)
+            if remaining <= 0:
+                raise ValueError("ATTRIBUTION_TIME_BUDGET")
+            result = refine_integral(score, x, actual_e, base_x, base_e, steps=steps, seconds=remaining)
         if not result["complete"]:
             out.update(evidence_reason_codes=["ATTRIBUTION_TIME_BUDGET"], **result)
             return out
-        stage = "display_raster"
-        height, width = x.shape[-2:]
-        # Display the exact raster seen by the encoder, including its crop.
-        mean = torch.tensor(model.visual.image_mean, device=x.device).view(1, 3, 1, 1)
-        std = torch.tensor(model.visual.image_std, device=x.device).view(1, 3, 1, 1)
-        rgb = ((x * std + mean).clamp(0, 1)[0].permute(1, 2, 0).cpu().numpy() * 255).round().astype("uint8")
-        stream = BytesIO()
-        Image.fromarray(rgb).save(stream, format="PNG")
-        regions = []
-        for y1, y2 in zip(range(0, height, 14), range(14, height + 14, 14), strict=True):
-            for x1, x2 in zip(range(0, width, 14), range(14, width + 14, 14), strict=True):
-                regions.append(
-                    dict(
-                        x1=x1,
-                        y1=y1,
-                        x2=min(x2, width),
-                        y2=min(y2, height),
-                        values=result["image_values"][:, y1:y2, x1:x2].sum((1, 2)).tolist(),
-                    )
-                )
-        stage = "word_aggregation"
-        words = []
-        for match in re.finditer(r"\S+", text):
-            # Allocate tokens that cross word boundaries by character overlap.
-            values = np.zeros(len(expected_logits))
-            for i, (a, b) in enumerate(offsets):
-                if b > a:
-                    overlap = max(0, min(b, match.end()) - max(a, match.start()))
-                    values += result["text_values"][:, i] * overlap / (b - a)
-            words.append(dict(start=match.start(), end=match.end(), text=match[0], values=values.tolist()))
+        regions, words = _group_values(result, text, offsets, height, width)
         image_sum = result["image_values"].sum((1, 2))
         text_sum = np.sum([w["values"] for w in words], axis=0)
         unassigned = result["text_values"].sum(1) - text_sum
@@ -327,6 +368,14 @@ def validate_attribution(evidence, logits):
         if pred.shape != (len(logits),) or not np.allclose(pred, np.exp(logits), atol=2e-6):
             raise ValueError("Contextual decision mismatch")
         logits = stages["anchor_scores"]
+    if "sensitivity" in evidence:
+        local = evidence["sensitivity"]
+        if local["method"] != "input_gradient_l2":
+            raise ValueError("Invalid sensitivity method")
+        for row in local["regions"] + local["words"]:
+            values = np.asarray(row["values"], dtype=float)
+            if values.shape != (len(logits),) or not np.isfinite(values).all() or (values < 0).any():
+                raise ValueError("Invalid local sensitivity")
     if not evidence.get("complete"):
         return
     classes = len(logits)

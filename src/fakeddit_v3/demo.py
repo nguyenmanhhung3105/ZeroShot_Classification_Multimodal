@@ -227,6 +227,8 @@ class InferenceService:
                         self, image, title, task, result["logits"], context_stages=result.get("context_stages"),
                         seconds=min(60.0, float(payload.get("explanation_seconds", 30.0))),
                     )
+                    if result.get("feature_scores") is not None:
+                        evidence["feature_scores"] = result["feature_scores"]
             contributions = None
             if result["alpha"] is not None:
                 contributions = (result["alpha"] * result["branches"][:, result["logits"].argmax()]).tolist()

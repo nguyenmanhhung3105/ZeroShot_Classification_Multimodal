@@ -51,7 +51,14 @@ class ServingHead:
         count = 0
         if self.method == "fewshot_flat":
             model = self.models[task]
-            logits = probe_features(v, t, "vtr_raw") @ model["weight"].T + model["bias"]
+            features = probe_features(v, t, "vtr_raw")
+            logits = features @ model["weight"].T + model["bias"]
+            # Keep the native head terms available even when token offsets or IG fail.
+            from .attribution import feature_scores
+
+            parts = feature_scores(model, v, t)
+            if np.allclose(np.sum(list(parts.values()),axis=0),logits[0],atol=2e-4,rtol=2e-4):
+                breakdown["feature_scores"] = parts
         else:
             count = 149 if task == "2way" else 74
             result = self.contexts[task].predict_pair(
@@ -99,7 +106,7 @@ class ServingService(InferenceService):
             self.encoder.encode_images([image]), self.encoder.encode_texts([normalize_title(text)]), task
         )
         return dict(logits=result["logits"][0], scores=result["scores"][0], alpha=None, branches=None,
-                    context_stages=result.get("context_stages"))
+                    context_stages=result.get("context_stages"),feature_scores=result.get("feature_scores"))
 
 
 def load_services(bundle, encoder):
