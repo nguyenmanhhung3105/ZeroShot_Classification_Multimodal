@@ -133,21 +133,9 @@ fallback.evidence.sensitivity={method:'input_gradient_l2',
 for(const completed of [true,false]){
   fallback.evidence.complete=completed;
   const localView=ui.render(fallback);
-  assert.match(localView.textContent,/Độ nhạy của điểm thô/);
+  assert.equal(walk(localView).some(n=>n.tagName==="svg"),false);
   assert.match(localView.textContent,/Hệ số chặn/);
   assert.doesNotMatch(localView.textContent,/Nâng điểm Fake/);
-  const rect=walk(localView).find(n=>n.tagName==='rect');
-  assert.equal(rect.attributes.fill,'#7927cc');
-  rect.onclick();assert.match(localView.textContent,/Vùng 1 · độ nhạy/);
-  walk(localView).find(n=>n.tagName==='button'&&n.textContent==='chữ').onclick();
-  assert.match(localView.textContent,/chữ · độ nhạy/);
   if(completed)assert.match(localView.textContent,/4.18065.*0.23980/);
 }
-assert.match(ui.render(unstable).textContent,/chưa có dữ liệu độ nhạy/);
-console.log('PASS: local sensitivity for inaccurate and timed-out integrations, legacy explanation state');
-
-const oldContextual={...record,method_version:'final9000-contextual_zero-seed11-online-v1',evidence:{method:'joint_integrated_gradients_v1',complete:false,evidence_reason_codes:['ATTRIBUTION_SCORER_UNSUPPORTED']}};
-assert.match(ui.render(oldContextual).textContent,/Khởi động lại worker/);
-assert.match(ui.render(oldContextual).textContent,/kết quả đã lưu không tự cập nhật/);
-assert.doesNotMatch(ui.render(oldContextual).textContent,/Phương pháp này chưa hỗ trợ/);
-console.log('PASS: stale contextual record explains runtime refresh without inventing stages');
+console.log('PASS: no misleading sensitivity overlay when integration fails');

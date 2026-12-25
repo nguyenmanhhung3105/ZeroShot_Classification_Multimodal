@@ -34,7 +34,11 @@ def integrate(score, image, embeddings, image_base, text_base, *, steps=16, seco
     for node, weight in zip(nodes, weights, strict=True):
         if time.monotonic() - start >= seconds:
             break
-        alpha = float((node + 1) / 2)
+        # alpha=u² concentrates samples near the zero baseline. The
+        # Jacobian 2u preserves the original straight-line integral.
+        u = float((node + 1) / 2)
+        alpha = u * u
+        weight *= 2 * u
         x = (image_base + alpha * (image - image_base)).detach().requires_grad_(True)
         e = (text_base + alpha * (embeddings - text_base)).detach().requires_grad_(True)
         values = score(x, e)
@@ -68,24 +72,29 @@ def refine_integral(score, x, e, x0, e0, *, steps, seconds):
     """Keep a complete grid on timeout. Never add the residual to a feature."""
     start = time.monotonic()
     best = None
-    best_error = float("inf")
+    pending = None
     remaining = seconds
     while True:
-        grid_start = time.monotonic()
-        result = integrate(score, x, e, x0, e0, steps=steps, seconds=remaining)
+        selected = score if pending is None else lambda a, b, indices=pending: score(a, b)[indices]
+        result = integrate(selected, x, e, x0, e0, steps=steps, seconds=remaining)
         if not result["complete"]:
             return best if best is not None else result
-        # Numerical display tolerance, not a statistical confidence test.
-        limit = 0.001 + 0.05 * np.abs(result["logits"] - result["baseline"])
-        error = float(np.max(np.abs(result["residual"]) / limit))
-        if error < best_error:
-            best, best_error = result, error
+        if best is None:
+            best = result
+            best["class_steps"] = [steps] * len(best["logits"])
+        else:
+            for j, c in enumerate(pending):
+                if abs(result["residual"][j]) < abs(best["residual"][c]):
+                    for key in ("image_values", "text_values", "residual"):
+                        best[key][c] = result[key][j]
+                    best["class_steps"][c] = steps
+            best["steps"] = best["steps_completed"] = max(best["class_steps"])
+        limit = 0.001 + 0.05 * np.abs(best["logits"] - best["baseline"])
+        pending = np.flatnonzero(np.abs(best["residual"]) > limit).tolist()
         remaining = seconds - (time.monotonic() - start)
-        if error <= 1 or steps >= 128 or remaining <= 0:
+        if not pending or steps >= 128 or remaining <= 0:
             return best
         next_steps = min(128, steps * 2)
-        if remaining < (time.monotonic() - grid_start) * next_steps / steps:
-            return best
         steps = next_steps
 
 
@@ -320,6 +329,7 @@ def explain_relevance(
         out.update(
             complete=True,
             steps=result["steps"],
+            class_steps=result["class_steps"],
             steps_completed=result["steps_completed"],
             quadrature="gauss_legendre",
             score_units="anchor_cosine" if context_stages is not None else "model_logit",

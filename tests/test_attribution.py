@@ -36,7 +36,21 @@ class AttributionTests(unittest.TestCase):
         r = integrate(score, x, e, x * 0, e * 0, steps=4)
         np.testing.assert_allclose(r["image_values"].reshape(2), [3, -3])
         np.testing.assert_allclose(r["text_values"].reshape(2), [3, -3])
-        np.testing.assert_allclose(r["residual"], 0)
+        np.testing.assert_allclose(r["residual"], 0, atol=5e-7)
+
+    def test_refine_only_unresolved_classes(self):
+        from fakeddit_v3.attribution import refine_integral
+
+        x = torch.ones(1, 1, 1, 1)
+        e = torch.ones(1, 1, 1)
+
+        def score(x, e):
+            return torch.stack([x.sum() + e.sum(), torch.exp(-100 * x.sum()) + e.sum()])
+
+        r = refine_integral(score, x, e, x * 0, e * 0, steps=4, seconds=5)
+        self.assertEqual(r["class_steps"][0], 4)
+        self.assertGreater(r["class_steps"][1], 4)
+        np.testing.assert_allclose(r["residual"], 0, atol=0.001)
 
     def test_refinement_near_baseline(self):
         from fakeddit_v3.attribution import refine_integral
