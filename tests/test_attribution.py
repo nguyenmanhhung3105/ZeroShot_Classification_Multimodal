@@ -85,7 +85,111 @@ class AttributionTests(unittest.TestCase):
         np.testing.assert_array_equal(result["residual"], completed["residual"])
         diagnostic = result["integration_diagnostic"]
         self.assertEqual(diagnostic["stop_reason"], "time_budget")
-        self.assertEqual(diagnostic["attempts"][-1], dict(steps=32, steps_completed=9, complete=False))
+        self.assertEqual(diagnostic["attempts"][-1], dict(
+            steps=32, steps_completed=9, complete=False, quadrature="gauss_legendre"
+        ))
+
+    def test_adaptive_quadrature_resolves_sharp_normalized_feature(self):
+        from fakeddit_v3.attribution import refine_integral
+
+        x = torch.ones(1, 1, 1, 1)
+        e = torch.ones(1, 1, 1)
+
+        def score(x, e):
+            z = x.sum() - .37
+            value = z / torch.sqrt(z.square() + .003 ** 2) + .5 * e.sum()
+            return torch.stack([value, -value])
+
+        fixed = integrate(score, x, e, x * 0, e * 0, steps=128)
+        self.assertGreater(abs(fixed["residual"][0]), 1.0)
+        result = refine_integral(score, x, e, x * 0, e * 0, steps=16, seconds=5)
+        self.assertEqual(result["integration_diagnostic"]["stop_reason"], "converged")
+        self.assertLess(np.max(np.abs(result["residual"])), .01)
+        np.testing.assert_array_equal(result["logits"], fixed["logits"])
+        np.testing.assert_allclose(result["text_values"], [[.5], [-.5]], atol=1e-6)
+        image_exact = float(score(x, e * 0)[0] - score(x * 0, e * 0)[0])
+        self.assertAlmostEqual(float(result["image_values"][0].sum()), image_exact, delta=.01)
+        self.assertIn("adaptive_gauss_legendre", [a["quadrature"] for a in result["integration_diagnostic"]["attempts"]])
+
+    def test_adaptive_timeout_discards_half_finished_split(self):
+        from unittest.mock import patch
+
+        from fakeddit_v3.attribution import integrate_adaptive
+
+        x = torch.ones(1, 1, 1, 1)
+        e = torch.ones(1, 1, 1)
+        calls = [0]
+
+        def score(x, e):
+            calls[0] += 1
+            return (torch.tanh(100 * (x.sum() - .37)) + .5 * e.sum()).reshape(1)
+
+        baseline = integrate_adaptive(score, x, e, x * 0, e * 0, steps=8, seconds=5)
+        calls[0] = 0
+        with patch("fakeddit_v3.attribution.time.monotonic", side_effect=lambda: 2 if calls[0] >= 11 else 0):
+            timed = integrate_adaptive(score, x, e, x * 0, e * 0, steps=16, seconds=1)
+        self.assertTrue(timed["complete"])
+        self.assertEqual(timed["adaptive_stop_reason"], "time_budget")
+        self.assertEqual(timed["interval_count"], 1)
+        self.assertLessEqual(timed["steps_completed"], 16)
+        np.testing.assert_array_equal(timed["image_values"], baseline["image_values"])
+        np.testing.assert_array_equal(timed["residual"], baseline["residual"])
+
+    def test_known_spatial_regions_and_unicode_words_match_actual_score_changes(self):
+        from fakeddit_v3.attribution import _group_values, integrate_adaptive
+
+        x = torch.ones(1, 3, 29, 43)
+        e = torch.ones(1, 4, 2)
+        weights = torch.zeros_like(x)
+        weights[:, :, :14, :14] = 3 / (3 * 14 * 14)
+        weights[:, :, 14:28, 28:42] = -2 / (3 * 14 * 14)
+        token_weights = torch.tensor([[[0., 0.], [2., 2.], [-.5, -.5], [0., 0.]]])
+
+        def score(x, e):
+            z = (x * weights).sum() + (e * token_weights).sum() + 7
+            return torch.stack([z, -z])
+
+        r = integrate_adaptive(score, x, e, x * 0, e * 0)
+        regions, words = _group_values(r, '🙂 chữ', [(0, 0), (0, 1), (2, 5), (0, 0)], 29, 43)
+        observed = {(q['x1'], q['y1'], q['x2'], q['y2']): q['values'][0] for q in regions}
+        self.assertEqual(len(observed), 12)  # Partial bottom/right edge cells included.
+        self.assertAlmostEqual(observed[(0, 0, 14, 14)], 3, places=5)
+        self.assertAlmostEqual(observed[(28, 14, 42, 28)], -2, places=5)
+        for box, value in observed.items():
+            if box not in [(0, 0, 14, 14), (28, 14, 42, 28)]:
+                self.assertEqual(value, 0)
+        np.testing.assert_allclose([w['values'][0] for w in words], [4, -1], atol=1e-6)
+        for region in regions:
+            deleted = x.clone()
+            deleted[:, :, region['y1']:region['y2'], region['x1']:region['x2']] = 0
+            measured = float((score(x, e) - score(deleted, e))[0])
+            self.assertAlmostEqual(region['values'][0], measured, places=5)
+        for token, word in enumerate(words, start=1):
+            deleted = e.clone()
+            deleted[:, token] = 0
+            self.assertAlmostEqual(word['values'][0], float((score(x, e)-score(x, deleted))[0]), places=5)
+        # This equality is guaranteed only by this additive fixture, not arbitrary VLMs.
+        np.testing.assert_allclose(r['residual'], 0, atol=1e-6)
+
+    def test_region_partition_conserves_pixels_in_small_and_partial_edge_images(self):
+        from fakeddit_v3.attribution import _group_values
+
+        rng = np.random.default_rng(23)
+        for height, width in [(1, 1), (13, 17), (28, 28), (224, 224), (225, 229)]:
+            with self.subTest(size=(width, height)):
+                values = rng.normal(size=(2, height, width))
+                tokens = rng.normal(size=(2, 4))
+                result = {'image_values': values, 'text_values': tokens}
+                regions, words = _group_values(result, '🙂 chữ', [(0, 0), (0, 1), (2, 5), (0, 0)], height, width)
+                coverage = np.zeros((height, width), dtype=int)
+                for r in regions:
+                    self.assertTrue(0 <= r['x1'] < r['x2'] <= width)
+                    self.assertTrue(0 <= r['y1'] < r['y2'] <= height)
+                    coverage[r['y1']:r['y2'], r['x1']:r['x2']] += 1
+                np.testing.assert_array_equal(coverage, 1)
+                np.testing.assert_allclose(np.sum([r['values'] for r in regions], axis=0), values.sum((1, 2)))
+                self.assertEqual([w['text'] for w in words], ['🙂', 'chữ'])
+                np.testing.assert_allclose(np.sum([w['values'] for w in words], axis=0), tokens[:, 1:3].sum(1))
 
     def test_local_sensitivity_uses_actual_input_and_not_integrated_scores(self):
         from fakeddit_v3.attribution import local_sensitivity

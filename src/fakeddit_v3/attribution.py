@@ -68,6 +68,91 @@ def integrate(score, image, embeddings, image_base, text_base, *, steps=16, seco
     )
 
 
+def integrate_adaptive(score, image, embeddings, image_base, text_base, *, steps=128, seconds=30):
+    """Split intervals with large local completeness error; never correct residuals."""
+    import torch
+
+    if type(steps) is not int or not 8 <= steps <= 128 or seconds <= 0:
+        raise ValueError("Invalid adaptive attribution budget")
+    started = time.monotonic()
+    evaluations = 0
+    endpoints = {}
+    nodes, weights = np.polynomial.legendre.leggauss(4)
+    dx, de = image - image_base, embeddings - text_base
+
+    def endpoint(alpha):
+        if alpha not in endpoints:
+            with torch.no_grad():
+                values = score(image_base + alpha * dx, text_base + alpha * de).detach().float()
+            if values.ndim != 1 or not torch.isfinite(values).all():
+                raise ValueError("Invalid adaptive attribution score")
+            endpoints[alpha] = values.cpu().numpy().astype(np.float64)
+        return endpoints[alpha]
+
+    before, base = endpoint(1.0), endpoint(0.0)
+    tolerance = .0001 + .005 * np.abs(before - base)
+
+    def interval(a, b):
+        nonlocal evaluations
+        left, right = endpoint(a), endpoint(b)
+        gi = torch.zeros((len(before), *image.shape), device=image.device)
+        gt = torch.zeros((len(before), *embeddings.shape), device=embeddings.device)
+        for node, weight in zip(nodes, weights, strict=True):
+            if time.monotonic() - started >= seconds:
+                return None
+            alpha = a + (float(node) + 1) * (b - a) / 2
+            x = (image_base + alpha * dx).detach().requires_grad_(True)
+            e = (text_base + alpha * de).detach().requires_grad_(True)
+            values = score(x, e)
+            if not torch.isfinite(values).all():
+                raise ValueError("Nonfinite attribution score")
+            for c in range(len(values)):
+                gx, ge = torch.autograd.grad(values[c], (x, e), retain_graph=c + 1 < len(values))
+                gi[c].add_(gx.detach().float(), alpha=float(weight * (b - a) / 2))
+                gt[c].add_(ge.detach().float(), alpha=float(weight * (b - a) / 2))
+            evaluations += 1
+        vi = (gi * dx).sum((1, 2)).cpu().numpy().astype(np.float64)
+        vt = (gt * de).sum((1, 3)).cpu().numpy().astype(np.float64)
+        error = right - left - vi.sum((1, 2)) - vt.sum(1)
+        if not all(np.isfinite(v).all() for v in (vi, vt, error)):
+            raise ValueError("Nonfinite adaptive attribution")
+        return dict(a=a, b=b, image_values=vi, text_values=vt, error=error)
+
+    first = interval(0.0, 1.0)
+    if first is None:
+        return dict(complete=False, steps=steps, steps_completed=evaluations)
+    leaves = [first]
+    reason = "max_steps"
+    while True:
+        local_error = np.sum([np.abs(leaf["error"]) for leaf in leaves], axis=0)
+        if np.all(local_error <= tolerance):
+            reason = "converged"
+            break
+        if time.monotonic() - started >= seconds:
+            reason = "time_budget"
+            break
+        if evaluations + 8 > steps:
+            break
+        index = max(range(len(leaves)), key=lambda i: float(np.max(np.abs(leaves[i]["error"]) / tolerance)))
+        parent = leaves[index]
+        mid = (parent["a"] + parent["b"]) / 2
+        left = interval(parent["a"], mid)
+        right = interval(mid, parent["b"]) if left is not None else None
+        if right is None:
+            reason = "time_budget"
+            break  # A half-finished split never replaces its complete parent.
+        leaves[index:index + 1] = [left, right]
+    vi = np.sum([leaf["image_values"] for leaf in leaves], axis=0)
+    vt = np.sum([leaf["text_values"] for leaf in leaves], axis=0)
+    return dict(
+        complete=True, steps=evaluations, steps_completed=evaluations,
+        image_values=vi, text_values=vt, logits=before, baseline=base,
+        residual=before - base - vi.sum((1, 2)) - vt.sum(1),
+        adaptive_stop_reason=reason, interval_count=len(leaves),
+        local_error_bound=local_error,
+    )
+
+
 def refine_integral(score, x, e, x0, e0, *, steps, seconds):
     """Keep a complete grid on timeout. Never add the residual to a feature."""
     start = time.monotonic()
@@ -87,19 +172,24 @@ def refine_integral(score, x, e, x0, e0, *, steps, seconds):
 
     while True:
         selected = score if pending is None else lambda a, b, indices=pending: score(a, b)[indices]
-        result = integrate(selected, x, e, x0, e0, steps=steps, seconds=remaining)
-        attempts.append(dict(steps=steps, steps_completed=result["steps_completed"], complete=result["complete"]))
+        adaptive = steps >= 64
+        quadrature = integrate_adaptive if adaptive else integrate
+        result = quadrature(selected, x, e, x0, e0, steps=steps, seconds=remaining)
+        attempts.append(dict(
+            steps=steps, steps_completed=result["steps_completed"], complete=result["complete"],
+            quadrature="adaptive_gauss_legendre" if adaptive else "gauss_legendre",
+        ))
         if not result["complete"]:
             return finish(best if best is not None else result, "time_budget")
         if best is None:
             best = result
-            best["class_steps"] = [steps] * len(best["logits"])
+            best["class_steps"] = [result["steps_completed"]] * len(best["logits"])
         else:
             for j, c in enumerate(pending):
                 if abs(result["residual"][j]) < abs(best["residual"][c]):
                     for key in ("image_values", "text_values", "residual"):
                         best[key][c] = result[key][j]
-                    best["class_steps"][c] = steps
+                    best["class_steps"][c] = result["steps_completed"]
             best["steps"] = best["steps_completed"] = max(best["class_steps"])
         limit = 0.001 + 0.05 * np.abs(best["logits"] - best["baseline"])
         pending = np.flatnonzero(np.abs(best["residual"]) > limit).tolist()
@@ -335,7 +425,10 @@ def explain_relevance(
             steps=result["steps"],
             class_steps=result["class_steps"],
             steps_completed=result["steps_completed"],
-            quadrature="gauss_legendre",
+            quadrature=("adaptive_gauss_legendre" if any(
+                attempt.get("quadrature") == "adaptive_gauss_legendre"
+                for attempt in result["integration_diagnostic"]["attempts"]
+            ) else "gauss_legendre"),
             score_units="anchor_cosine" if context_stages is not None else "model_logit",
             baseline=result["baseline"].tolist(),
             logits=result["logits"].tolist(),
