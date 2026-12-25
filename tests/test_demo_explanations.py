@@ -64,6 +64,23 @@ def payload(task="2way", explain=True):
 
 
 class DemoExplanationTests(unittest.TestCase):
+    def test_worker_passes_120_second_budget_and_service_caps_at_120(self):
+        from unittest.mock import patch
+
+        native = service()
+        def unavailable(*args, **kwargs):
+            return dict(method='joint_integrated_gradients_v1', evidence_status='insufficient',
+                        evidence_reason_codes=['ATTRIBUTION_SCORER_UNSUPPORTED'], target=0)
+        with patch('fakeddit_v3.demo.explain_relevance', side_effect=unavailable) as explain:
+            result = Engine(native).run(validate_request(payload()), lambda event: None)
+            self.assertEqual(result['rows'][0]['status'], 'complete')
+            self.assertEqual(explain.call_args.kwargs['seconds'], 120.0)
+            request = validate_request(payload())
+            for budget in [120.0, 999.0]:
+                request['explanation_seconds'] = budget
+                native.infer(request)
+                self.assertEqual(explain.call_args.kwargs['seconds'], 120.0)
+
     def test_request_queue_preserves_original_unicode_offsets(self):
         request = validate_request(payload())
         self.assertEqual(request["title"], payload()["title"])

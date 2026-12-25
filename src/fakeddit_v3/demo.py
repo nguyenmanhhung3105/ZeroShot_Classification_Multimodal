@@ -225,7 +225,7 @@ class InferenceService:
                 if payload.get("explain"):
                     evidence = explain_relevance(
                         self, image, title, task, result["logits"], context_stages=result.get("context_stages"),
-                        seconds=min(60.0, float(payload.get("explanation_seconds", 30.0))),
+                        seconds=min(120.0, float(payload.get("explanation_seconds", 120.0))),
                     )
                     if result.get("feature_scores") is not None:
                         evidence["feature_scores"] = result["feature_scores"]

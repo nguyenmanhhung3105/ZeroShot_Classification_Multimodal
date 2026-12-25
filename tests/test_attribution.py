@@ -191,6 +191,16 @@ class AttributionTests(unittest.TestCase):
                 self.assertEqual([w['text'] for w in words], ['🙂', 'chữ'])
                 np.testing.assert_allclose(np.sum([w['values'] for w in words], axis=0), tokens[:, 1:3].sum(1))
 
+    def test_live_path_starts_adaptive_without_waiting_for_64_step_round(self):
+        from fakeddit_v3.attribution import refine_integral
+
+        x = torch.ones(1, 1, 1, 1)
+        e = torch.ones(1, 1, 1)
+        result = refine_integral(lambda x, e: (x.sum()+e.sum()).reshape(1),
+                                 x, e, x*0, e*0, steps=16, seconds=5, adaptive_first=True)
+        self.assertEqual(result['integration_diagnostic']['attempts'][0]['quadrature'], 'adaptive_gauss_legendre')
+        self.assertEqual(result['integration_diagnostic']['stop_reason'], 'converged')
+
     def test_local_sensitivity_uses_actual_input_and_not_integrated_scores(self):
         from fakeddit_v3.attribution import local_sensitivity
 

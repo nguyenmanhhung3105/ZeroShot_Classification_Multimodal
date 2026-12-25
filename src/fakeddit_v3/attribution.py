@@ -153,7 +153,7 @@ def integrate_adaptive(score, image, embeddings, image_base, text_base, *, steps
     )
 
 
-def refine_integral(score, x, e, x0, e0, *, steps, seconds):
+def refine_integral(score, x, e, x0, e0, *, steps, seconds, adaptive_first=False):
     """Keep a complete grid on timeout. Never add the residual to a feature."""
     start = time.monotonic()
     best = None
@@ -172,7 +172,7 @@ def refine_integral(score, x, e, x0, e0, *, steps, seconds):
 
     while True:
         selected = score if pending is None else lambda a, b, indices=pending: score(a, b)[indices]
-        adaptive = steps >= 64
+        adaptive = steps >= 64 or adaptive_first and steps >= 8
         quadrature = integrate_adaptive if adaptive else integrate
         result = quadrature(selected, x, e, x0, e0, steps=steps, seconds=remaining)
         attempts.append(dict(
@@ -411,7 +411,9 @@ def explain_relevance(
             remaining = seconds - (time.monotonic() - started)
             if remaining <= 0:
                 raise ValueError("ATTRIBUTION_TIME_BUDGET")
-            result = refine_integral(score, x, actual_e, base_x, base_e, steps=steps, seconds=remaining)
+            result = refine_integral(
+                score, x, actual_e, base_x, base_e, steps=steps, seconds=remaining, adaptive_first=True
+            )
         if not result["complete"]:
             out.update(evidence_reason_codes=["ATTRIBUTION_TIME_BUDGET"], **result)
             return out

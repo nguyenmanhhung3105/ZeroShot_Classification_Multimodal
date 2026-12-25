@@ -36,3 +36,11 @@ Kiểm tra có đáp án tọa độ: ảnh 43×29, vùng trái trên +3, vùng 
 Chưa thể xếp hạng mẫu demo live trên MetaCLIP2. Sáu bản ghi demo có sẵn đều là `saved_result`, evidence chưa tính; không dùng chúng chứng nhận runtime mới. Hai mẫu để ưu tiên chạy xác nhận trên Kaggle: `58wpoj` (ảnh nhà tù, câu ngắn, đối chứng Real/True), `cq1fpso` (ảnh chiếc thang ghép, Fake/Manipulated Content, dễ mô tả trực quan). Đây là ứng viên, chưa phải mẫu được chứng nhận hội tụ hay giải thích đúng trên mô hình thật.
 
 Kết quả chi tiết: `outputs/attribution_local_validation_20261226/matrix-results.json` và `numerics-results.json`. Script chỉ dùng ảnh đóng gói web và ảnh tự tạo, không đọc dataraw/data_process hoặc trọng số. Báo cáo không cam kết heatmap phải tập trung vào vật thể người xem mong đợi.
+
+## Cập nhật chạy live: thích nghi ngay và 120 giây
+
+Theo xác nhận của người dùng: ưu tiên sửa luồng hết giờ, sau đó tăng thời gian. Đường live gọi `refine_integral(..., adaptive_first=True)`, dùng chia đoạn từ lượt đầu (16), không đợi hết lượt cố định 16/32 để đến 64. Engine cấp 120 giây mỗi phương pháp; InferenceService mặc định và giới hạn tối đa 120; capability worker báo 120. Không thay ngưỡng sai số, checkpoint, trọng số hoặc điểm phân loại.
+
+Heartbeat worker mỗi 10 giây tiếp tục gia hạn lease 120 giây; kiểm thử đồng hồ giả 400 giây giữ phiên web và worker hoạt động, kết thúc job thành công. Không tăng lease để che worker chết. Kiểm thử không mô phỏng nghẽn mạng hoặc hành vi CUDA thực.
+
+18 test attribution, 8 demo explanation, 12 broker đạt; DOM và Ruff đạt. Runtime có adaptive-first và 120s ở đúng mã đóng gói, source parity/SHA256 hợp lệ. Chưa triển khai hoặc chạy lại ảnh Kaggle. Khi cập nhật phải khởi động lại worker; ba phương pháp có thể cần khoảng 6 phút cộng thời gian phân loại và trao đổi dữ liệu.

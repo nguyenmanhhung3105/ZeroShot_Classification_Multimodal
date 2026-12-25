@@ -84,6 +84,19 @@ class BrokerTests(unittest.TestCase):
         self.broker.update(auth, job["id"], claimed["lease"], {"status": "complete", "rows": []})
         self.assertEqual(self.broker.get_job(a, job["id"])["status"], "complete")
 
+    def test_long_three_method_run_keeps_lease_with_heartbeats(self):
+        token = self.connect()
+        auth = self.ready()
+        job = self.broker.submit(token, dict(title='x', task='6way', methods=['clip_image_title'], image='x'))
+        claimed = self.broker.claim(auth, 'w')['job']
+        for _ in range(40):  # 400 simulated seconds; no real waiting/GPU work.
+            self.now[0] += 10
+            self.broker.status(token, touch=True)
+            self.broker.worker_heartbeat(auth, {'state': 'busy'})
+            self.broker.update(auth, job['id'], claimed['lease'], {})
+        self.broker.update(auth, job['id'], claimed['lease'], {'status': 'complete', 'rows': []})
+        self.assertEqual(self.broker.get_job(token, job['id'])['status'], 'complete')
+
     def test_cancel_rejects_late_worker_result(self):
         token = self.connect()
         auth = self.ready()

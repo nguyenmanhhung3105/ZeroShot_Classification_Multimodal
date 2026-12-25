@@ -42,7 +42,7 @@ class Engine:
                             status="running",
                             rows=rows,
                             message=(
-                                f"{name}: đang dự đoán và phân rã đóng góp ảnh/chữ"
+                                f"{name}: đang dự đoán và phân rã đóng góp ảnh/chữ (tối đa 120 giây/phương pháp)"
                                 if requested
                                 else f"{name}: đang dự đoán"
                             ),
@@ -60,7 +60,7 @@ class Engine:
                             spans=payload.get("spans", []),
                             protected_spans=payload.get("protected_spans", []),
                             display_max_side=1024,
-                            explanation_seconds=30.0,
+                            explanation_seconds=120.0,
                         )
                     )
                     if record["execution_mode"] != "live_inference":
