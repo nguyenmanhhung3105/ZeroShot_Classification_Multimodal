@@ -74,11 +74,23 @@ def refine_integral(score, x, e, x0, e0, *, steps, seconds):
     best = None
     pending = None
     remaining = seconds
+    attempts = []
+
+    def finish(result, reason):
+        result["integration_diagnostic"] = dict(
+            stop_reason=reason,
+            elapsed_seconds=time.monotonic() - start,
+            budget_seconds=seconds,
+            attempts=attempts,
+        )
+        return result
+
     while True:
         selected = score if pending is None else lambda a, b, indices=pending: score(a, b)[indices]
         result = integrate(selected, x, e, x0, e0, steps=steps, seconds=remaining)
+        attempts.append(dict(steps=steps, steps_completed=result["steps_completed"], complete=result["complete"]))
         if not result["complete"]:
-            return best if best is not None else result
+            return finish(best if best is not None else result, "time_budget")
         if best is None:
             best = result
             best["class_steps"] = [steps] * len(best["logits"])
@@ -92,8 +104,12 @@ def refine_integral(score, x, e, x0, e0, *, steps, seconds):
         limit = 0.001 + 0.05 * np.abs(best["logits"] - best["baseline"])
         pending = np.flatnonzero(np.abs(best["residual"]) > limit).tolist()
         remaining = seconds - (time.monotonic() - start)
-        if not pending or steps >= 128 or remaining <= 0:
-            return best
+        if not pending:
+            return finish(best, "converged")
+        if remaining <= 0:
+            return finish(best, "time_budget")
+        if steps >= 128:
+            return finish(best, "max_steps")
         next_steps = min(128, steps * 2)
         steps = next_steps
 
@@ -301,19 +317,6 @@ def explain_relevance(
                 )
                 if np.allclose(np.sum(list(parts.values()), axis=0), expected_logits, atol=2e-4, rtol=2e-4):
                     out["feature_scores"] = parts
-            stage = "local_sensitivity"
-            energy = local_sensitivity(score, x, actual_e)
-            if all(np.isfinite(v).all() for v in energy.values()):
-                regions, words = _group_values(energy, text, offsets, height, width)
-                # A token crossing words splits its squared norm by overlap.
-                for item in regions + words:
-                    item["values"] = np.sqrt(item["values"]).tolist()
-                out["sensitivity"] = dict(method="input_gradient_l2", regions=regions, words=words)
-                out.update(
-                    title=text,
-                    image_size=[width, height],
-                    display_image="data:image/png;base64," + base64.b64encode(stream.getvalue()).decode(),
-                )
             stage = "integrated_gradients"
             remaining = seconds - (time.monotonic() - started)
             if remaining <= 0:
@@ -322,6 +325,7 @@ def explain_relevance(
         if not result["complete"]:
             out.update(evidence_reason_codes=["ATTRIBUTION_TIME_BUDGET"], **result)
             return out
+        out["integration_diagnostic"] = result["integration_diagnostic"]
         regions, words = _group_values(result, text, offsets, height, width)
         image_sum = result["image_values"].sum((1, 2))
         text_sum = np.sum([w["values"] for w in words], axis=0)

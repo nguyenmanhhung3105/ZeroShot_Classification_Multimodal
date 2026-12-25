@@ -139,3 +139,9 @@ for(const completed of [true,false]){
   if(completed)assert.match(localView.textContent,/4.18065.*0.23980/);
 }
 console.log('PASS: no misleading sensitivity overlay when integration fails');
+
+const timedRefinement=structuredClone(unstable);
+timedRefinement.evidence.integration_diagnostic={stop_reason:'time_budget',attempts:[{steps:16,steps_completed:16},{steps:32,steps_completed:9}]};
+assert.match(ui.render(timedRefinement).textContent,/Hết thời gian tính/);
+assert.match(ui.render(timedRefinement).textContent,/16\/16 bước → 9\/32 bước/);
+console.log('PASS: refinement timeout is distinct from retained integration steps');

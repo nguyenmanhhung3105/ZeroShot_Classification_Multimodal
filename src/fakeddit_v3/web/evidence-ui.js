@@ -149,6 +149,12 @@
       return old;
     }
     const root=el('section',undefined,'evidence-view relevance-view');
+    const integration=ev.integration_diagnostic;
+    if(integration){
+      const reasons={converged:'Đạt ngưỡng sai số',time_budget:'Hết thời gian tính',max_steps:'Đạt giới hạn số bước'};
+      const attempts=(integration.attempts||[]).map(a=>`${a.steps_completed}/${a.steps} bước`).join(' → ');
+      root.append(el('p',`${reasons[integration.stop_reason]||'Đã dừng tích phân'}. Các lượt tính: ${attempts}.`,'field-note'));
+    }
     const stages=ev.context_stages;
     const summary=(names,rows)=>{
       const table=el('table',undefined,'relevance-totals'),head=el('tr');

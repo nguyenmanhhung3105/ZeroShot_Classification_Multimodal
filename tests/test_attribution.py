@@ -65,6 +65,28 @@ class AttributionTests(unittest.TestCase):
         self.assertGreater(r["steps"], 4)
         self.assertLess(abs(r["residual"][0]), 0.051)
 
+    def test_timeout_records_attempted_32_steps_without_relabelling_16_step_result(self):
+        from unittest.mock import patch
+
+        from fakeddit_v3.attribution import refine_integral
+
+        completed = dict(
+            complete=True, steps=16, steps_completed=16,
+            logits=np.array([1.0]), baseline=np.array([0.0]),
+            residual=np.array([0.3]), image_values=np.array([[[0.4]]]),
+            text_values=np.array([[0.3]]),
+        )
+        interrupted = dict(complete=False, steps=32, steps_completed=9)
+        with patch("fakeddit_v3.attribution.integrate", side_effect=[copy.deepcopy(completed), interrupted]) as run:
+            result = refine_integral(None, None, None, None, None, steps=16, seconds=30)
+        self.assertEqual([call.kwargs["steps"] for call in run.call_args_list], [16, 32])
+        self.assertEqual(result["class_steps"], [16])
+        np.testing.assert_array_equal(result["image_values"], completed["image_values"])
+        np.testing.assert_array_equal(result["residual"], completed["residual"])
+        diagnostic = result["integration_diagnostic"]
+        self.assertEqual(diagnostic["stop_reason"], "time_budget")
+        self.assertEqual(diagnostic["attempts"][-1], dict(steps=32, steps_completed=9, complete=False))
+
     def test_local_sensitivity_uses_actual_input_and_not_integrated_scores(self):
         from fakeddit_v3.attribution import local_sensitivity
 
@@ -256,8 +278,8 @@ class EncoderPathTests(unittest.TestCase):
                 SimpleNamespace(encoder=encoder, head=head), image, "🙂 chữ", task, expected, seconds=1e-12
             )
             self.assertFalse(timed.get("complete"))
-            self.assertEqual(timed["sensitivity"]["method"], "input_gradient_l2")
-            self.assertEqual(len(timed["sensitivity"]["words"]), 2)
+            self.assertNotIn("sensitivity", timed)
+            self.assertIn("feature_scores", timed)
             validate_attribution(timed, expected)
             self.assertFalse(model.embedding._forward_hooks)
             r = explain_relevance(
