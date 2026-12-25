@@ -25,6 +25,12 @@ class BrokerTests(unittest.TestCase):
         )
         return auth
 
+    def test_old_daily_counter_does_not_block_new_launch(self):
+        day = str(int(self.now[0] // 86400))
+        self.broker._control(lambda state: state.update(starts={day: 999}))
+        self.assertEqual(self.broker.connect(None, 'test-ip')['phase'], 'queued')
+        self.launcher.launch.assert_called_once()
+
     def test_reading_status_never_starts_notebook(self):
         self.assertEqual(self.broker.status(None)["phase"], "disconnected")
         self.launcher.launch.assert_not_called()

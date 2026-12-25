@@ -49,7 +49,6 @@ def create_app(broker=None):
                 ),
                 KaggleLauncher(),
                 os.environ["SESSION_SIGNING_KEY"],
-                max_starts_day=int(os.environ.get("MAX_KAGGLE_STARTS_PER_DAY", "3")),
             )
         return broker
 

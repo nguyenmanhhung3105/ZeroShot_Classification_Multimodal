@@ -26,9 +26,9 @@ class Broker:
     HEARTBEAT_TTL = 40
     JOB_LEASE = 120
 
-    def __init__(self, repository, launcher, signing_key, *, clock=time.time, max_starts_day=3):
+    def __init__(self, repository, launcher, signing_key, *, clock=time.time):
         self.repo, self.launcher, self.key = repository, launcher, signing_key
-        self.clock, self.max_starts_day = clock, max_starts_day
+        self.clock = clock
 
     def _base(self):
         return dict(phase="disconnected", sessions={}, queue=[], starts={}, worker={}, run=None)
@@ -139,11 +139,6 @@ class Broker:
                 prior = state.get("run")
                 if prior and self.clock() - prior["started"] < self.START_TIMEOUT:
                     raise Problem("Lần khởi động trước đang được xử lý; vui lòng chờ.", 409)
-                day = str(int(self.clock() // 86400))
-                state["starts"] = {day: state["starts"].get(day, 0)}
-                if state["starts"][day] >= self.max_starts_day:
-                    raise Problem("Đã đạt giới hạn khởi chạy Kaggle hôm nay.", 429)
-                state["starts"][day] += 1
                 state.pop("stop_seen", None)
                 state.update(
                     phase="starting",

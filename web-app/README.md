@@ -96,3 +96,5 @@ Gói miễn phí có hạn mức. Chưa deploy hoặc chạy notebook thật tro
 Có thể dùng toàn bộ nội dung thư mục này làm gốc repo web riêng.
 Không cần thư mục src nghiên cứu, outputs, reports, bundles hay trọng số từ repo cha.
 Không đưa API key hoặc token vào Git. Chưa tự tạo Git repo, commit, push hoặc deploy.
+
+Khởi chạy worker không giới hạn số lần mỗi ngày ở gateway. Biến cũ `MAX_KAGGLE_STARTS_PER_DAY` không còn được sử dụng. Quota Kaggle vẫn áp dụng; chống khởi chạy trùng, cooldown và tự dừng phiên không hoạt động được giữ nguyên.
